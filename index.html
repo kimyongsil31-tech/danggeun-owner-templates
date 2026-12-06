@@ -237,15 +237,6 @@
   footer{background:var(--navy);color:#98A2B6;padding:38px 0 40px;font-size:13.5px}
   footer .wrap{display:grid;gap:14px}
   footer strong{color:#fff;font-size:15px}
-  .admin-toggle{background:none;border:1px solid rgba(255,255,255,.2);color:#AEB7C8;font-size:12px;padding:6px 11px;border-radius:8px;cursor:pointer;justify-self:start}
-  .admin{display:grid;gap:12px;border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:14px;background:rgba(255,255,255,.04);color:#D6DCE8}
-  .admin[hidden]{display:none}
-  .admin table{width:100%;border-collapse:collapse;font-size:12.5px}
-  .admin th,.admin td{text-align:left;padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.1);white-space:nowrap}
-  .admin .scroll{overflow-x:auto}
-  .admin-row{display:flex;flex-wrap:wrap;gap:8px}
-  .admin button{background:#2C3852;border:1px solid rgba(255,255,255,.16);color:#E7ECF5;font-size:12.5px;font-weight:700;padding:8px 12px;border-radius:8px;cursor:pointer}
-  .admin small{color:#98A2B6;font-size:11.5px;line-height:1.6}
 
   /* mobile sticky cta */
   .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:45;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(251,248,243,.95);border-top:1px solid var(--line);backdrop-filter:blur(8px);display:none}
@@ -519,18 +510,6 @@
     <div>
       <strong>동네 사장님 광고 문구 10종</strong>
       <p style="margin-top:6px">동네 가게의 당근 비즈프로필 홍보를 돕는 무료 자료입니다. 문구에 적힌 혜택과 영업시간은 각 매장에서 확인해 주세요.</p>
-    </div>
-    <button class="admin-toggle" type="button" id="adminToggle" aria-expanded="false" aria-controls="adminPanel">관리자용</button>
-    <div class="admin" id="adminPanel" hidden>
-      <div class="admin-row">
-        <span id="adminCount" style="font-weight:800;color:#fff">신청 내역 0건</span>
-      </div>
-      <div class="scroll"><table id="adminTable"><thead><tr><th>신청 시각</th><th>상호명</th><th>업종</th><th>연락처</th><th>무료 시안</th></tr></thead><tbody></tbody></table></div>
-      <div class="admin-row">
-        <button type="button" id="csvBtn">CSV 다운로드</button>
-        <button type="button" id="clearBtn">내역 비우기</button>
-      </div>
-      <small>이 파일은 서버 없이 브라우저(localStorage)에만 신청 내역을 저장합니다. 실제로 배포해 신청을 받으실 때는 신청 내역이 사장님께 전달되도록 별도 저장 수단(구글폼·메일 등)을 연결해야 합니다.</small>
     </div>
   </div>
 </footer>
@@ -946,9 +925,10 @@
     writeLeads(leads);
     try { localStorage.setItem(UNLOCK_KEY, "1"); } catch (err) {}
 
+    sendLead(shop, cat, contact, !!(sampleEl && sampleEl.checked));
+
     showDone(shop);
     unlock(shop, false);
-    renderAdmin();
     var doneCard = document.getElementById("doneCard");
     if (doneCard) {
       window.setTimeout(function () {
@@ -958,52 +938,28 @@
     announce("신청이 저장되었습니다. 10종 문구가 열렸습니다.");
   }
 
-  /* ---------- CSV ---------- */
-  function csvCell(v) {
-    var s = String(v == null ? "" : v);
-    return '"' + s.replace(/"/g, '""') + '"';
-  }
-  function downloadCSV() {
-    var leads = readLeads();
-    if (!leads.length) { announce("내려받을 신청 내역이 없습니다."); return; }
-    var rows = [["신청시각", "상호명", "업종", "연락처", "무료시안"]];
-    leads.forEach(function (l) {
-      rows.push([fmtDate(l.at), l.shop, l.cat, l.contact, l.sample ? "O" : "X"]);
-    });
-    var csv = "\uFEFF" + rows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n");
-    var blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-    var d = new Date();
-    var p = function (n) { return (n < 10 ? "0" : "") + n; };
-    var name = "당근-광고문구-신청내역-" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + ".csv";
-    if (window.navigator && window.navigator.msSaveOrOpenBlob) {
-      window.navigator.msSaveOrOpenBlob(blob, name);
-      return;
-    }
-    var url = URL.createObjectURL(blob);
-    var a = document.createElement("a");
-    a.href = url;
-    a.download = name;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    window.setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
-  }
+  /* ---------- 신청 내역 메일 전송 ---------- */
+  var LEAD_ENDPOINT = "https://formsubmit.co/ajax/10e39c215dcb61be90b1e5ab2c936c0a";
 
-  /* ---------- admin ---------- */
-  function renderAdmin() {
-    var leads = readLeads();
-    var count = document.getElementById("adminCount");
-    var tbody = document.querySelector("#adminTable tbody");
-    if (count) count.textContent = "신청 내역 " + leads.length + "건";
-    if (!tbody) return;
-    if (!leads.length) {
-      tbody.innerHTML = '<tr><td colspan="5" style="color:#98A2B6">아직 신청 내역이 없습니다.</td></tr>';
-      return;
-    }
-    tbody.innerHTML = leads.slice().reverse().map(function (l) {
-      return "<tr><td>" + esc(fmtDate(l.at)) + "</td><td>" + esc(l.shop) + "</td><td>" + esc(l.cat) +
-        "</td><td>" + esc(l.contact) + "</td><td>" + (l.sample ? "O" : "X") + "</td></tr>";
-    }).join("");
+  function sendLead(shop, cat, contact, sample) {
+    if (typeof fetch !== "function" || !LEAD_ENDPOINT) return;
+    var payload = {
+      _subject: "[당근 무료문구 신청] " + shop,
+      상호명: shop,
+      업종: cat,
+      연락처: contact,
+      무료시안희망: sample ? "예" : "아니오",
+      _template: "table",
+      _captcha: "false"
+    };
+    try {
+      fetch(LEAD_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(function () {});
+    } catch (err) {}
   }
 
   /* ---------- init ---------- */
@@ -1040,29 +996,6 @@
       });
     }
 
-    var adminToggle = document.getElementById("adminToggle");
-    var adminPanel = document.getElementById("adminPanel");
-    if (adminToggle && adminPanel) {
-      adminToggle.addEventListener("click", function () {
-        var open = adminPanel.hidden;
-        adminPanel.hidden = !open;
-        adminToggle.setAttribute("aria-expanded", open ? "true" : "false");
-        if (open) renderAdmin();
-      });
-    }
-    var csvBtn = document.getElementById("csvBtn");
-    if (csvBtn) csvBtn.addEventListener("click", downloadCSV);
-    var clearBtn = document.getElementById("clearBtn");
-    if (clearBtn) {
-      clearBtn.addEventListener("click", function () {
-        if (!window.confirm("저장된 신청 내역을 모두 지울까요? 되돌릴 수 없습니다.")) return;
-        writeLeads([]);
-        try { localStorage.removeItem(UNLOCK_KEY); } catch (e) {}
-        renderAdmin();
-        announce("신청 내역을 비웠습니다.");
-      });
-    }
-
     // restore previous submission in this browser
     var leads = readLeads();
     var unlocked = false;
@@ -1080,8 +1013,6 @@
       showDone(last.shop || "");
       unlock(last.shop || "", false);
     }
-
-    renderAdmin();
   }
 
   if (document.readyState === "loading") {
