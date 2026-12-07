@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F1B2D">
+<title>의정부 겨울철 집수리·설비 무료 견적 연결 | 누수·동파·보일러·결로</title>
+<meta name="description" content="의정부·양주·남양주·포천 겨울철 누수·동파·보일러·결로·수전·조명 증상을 남기면 지역 시공 업체 무료 견적 상담으로 연결해 드립니다. 상담·연결 비용 0원.">
+<meta name="keywords" content="의정부 누수탐지, 의정부 동파, 의정부 보일러 수리, 의정부 결로 곰팡이, 의정부 집수리, 의정부 설비, 양주 누수, 포천 보일러">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://kimyongsil31-tech.github.io/danggeun-owner-templates/repair/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="의정부 겨울철 집수리 무료 견적 연결">
+<meta property="og:title" content="겨울철 누수·동파·보일러, 어디에 맡길지 모르겠다면">
+<meta property="og:description" content="증상만 남겨주세요. 의정부·경기북부에서 실제 시공하는 업체로 무료 견적 상담을 연결해 드립니다. 연결 비용 0원.">
+<meta property="og:url" content="https://kimyongsil31-tech.github.io/danggeun-owner-templates/repair/">
+<meta property="og:image" content="https://kimyongsil31-tech.github.io/danggeun-owner-templates/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --navy:#0F1B2D;
+    --navy-2:#16263D;
+    --ice:#EAF2FB;
+    --ice-2:#D7E6F7;
+    --white:#FFFFFF;
+    --ink:#18202E;
+    --muted:#4E5A6B;
+    --line:#DCE5F0;
+    --hot:#E4552B;
+    --hot-deep:#C8451F;
+    --hot-soft:#FFF0E9;
+    --ok:#12704A;
+    --err:#B3261E;
+    --radius:20px;
+    --shadow:0 10px 28px rgba(15,27,45,.09);
+    --shadow-lg:0 22px 56px rgba(15,27,45,.18);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:var(--ice);
+    color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR","Helvetica Neue",Arial,sans-serif;
+    font-size:19px;
+    line-height:1.7;
+    letter-spacing:-0.01em;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  h1,h2,h3{margin:0;line-height:1.28;letter-spacing:-0.035em;word-break:keep-all}
+  p{margin:0}
+  .wrap{width:100%;max-width:720px;margin:0 auto;padding:0 20px}
+  .skip{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:12px 16px;z-index:99}
+  .skip:focus{left:12px;top:12px}
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(1200px 420px at 78% -10%, rgba(120,170,225,.35), transparent 62%),
+      linear-gradient(168deg, #0F1B2D 0%, #16263D 58%, #1D3450 100%);
+    color:#fff;
+    padding:34px 0 40px;
+  }
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.12);
+    border:1px solid rgba(255,255,255,.26);
+    color:#E9F2FC;
+    border-radius:999px;
+    padding:8px 15px;
+    font-size:15px;
+    font-weight:700;
+    letter-spacing:0;
+  }
+  .badge .dot{width:8px;height:8px;border-radius:50%;background:#6FE0A8;box-shadow:0 0 0 4px rgba(111,224,168,.18)}
+  .hero h1{
+    margin:18px 0 0;
+    font-size:clamp(31px,8.6vw,46px);
+    font-weight:800;
+    letter-spacing:-0.045em;
+  }
+  .hero h1 em{font-style:normal;color:#FFC9A8}
+  .hero .lead{
+    margin-top:16px;
+    font-size:19px;
+    color:#D7E3F2;
+    line-height:1.68;
+  }
+  .hero .lead strong{color:#fff;font-weight:800}
+  .cta{
+    display:block;
+    width:100%;
+    margin-top:26px;
+    background:var(--hot);
+    color:#fff;
+    text-align:center;
+    text-decoration:none;
+    font-size:22px;
+    font-weight:800;
+    letter-spacing:-0.03em;
+    padding:21px 18px;
+    border-radius:16px;
+    border:0;
+    box-shadow:0 12px 26px rgba(228,85,43,.34);
+    cursor:pointer;
+  }
+  .cta:hover{background:var(--hot-deep)}
+  .cta .sub{display:block;font-size:15px;font-weight:600;opacity:.92;margin-top:4px;letter-spacing:0}
+  .hero .micro{
+    margin-top:14px;font-size:15px;color:#A9BCD2;text-align:center;line-height:1.6;
+  }
+  .trust{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:10px;
+    margin-top:26px;
+  }
+  .trust div{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:14px;
+    padding:14px 10px;
+    text-align:center;
+    font-size:15px;
+    font-weight:700;
+    color:#E8F1FB;
+    line-height:1.45;
+  }
+  .trust b{display:block;font-size:20px;color:#fff;margin-bottom:2px}
+
+  /* ---------- sections ---------- */
+  main{padding:34px 0 0}
+  .sec{margin-bottom:38px}
+  .sec > h2{
+    font-size:clamp(24px,6.4vw,29px);
+    font-weight:800;
+    margin-bottom:8px;
+  }
+  .sec > .desc{color:var(--muted);font-size:17px;margin-bottom:18px}
+
+  .symptoms{display:grid;gap:12px}
+  .symptom{
+    background:var(--white);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:18px 18px 16px;
+    box-shadow:0 4px 14px rgba(15,27,45,.05);
+  }
+  .symptom h3{
+    font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px;margin-bottom:6px;
+  }
+  .symptom .ico{
+    flex:0 0 38px;width:38px;height:38px;border-radius:11px;
+    background:var(--ice-2);color:var(--navy);
+    display:grid;place-items:center;font-size:20px;
+  }
+  .symptom p{font-size:17px;color:var(--muted);line-height:1.62}
+
+  /* ---------- form ---------- */
+  .form-card{
+    background:var(--white);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-lg);
+    padding:26px 20px 24px;
+    border:1px solid #E7EEF7;
+  }
+  .form-card h2{font-size:clamp(25px,6.6vw,30px);font-weight:800}
+  .form-card .form-lead{color:var(--muted);font-size:17px;margin-top:8px}
+  fieldset{border:0;margin:26px 0 0;padding:0}
+  legend{
+    font-size:19px;font-weight:800;letter-spacing:-0.02em;padding:0;margin-bottom:10px;
+  }
+  legend .req{color:var(--hot);font-size:15px;font-weight:700;margin-left:6px}
+  legend .opt{color:var(--muted);font-size:15px;font-weight:600;margin-left:6px}
+  .chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .chip{position:relative;display:block}
+  .chip input{position:absolute;opacity:0;width:1px;height:1px}
+  .chip span{
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    min-height:62px;padding:10px 8px;
+    border:2px solid var(--line);
+    border-radius:14px;
+    background:#FBFDFF;
+    font-size:17px;font-weight:700;line-height:1.35;
+    cursor:pointer;
+    transition:border-color .15s, background .15s, color .15s;
+  }
+  .chip input:checked + span{
+    border-color:var(--hot);
+    background:var(--hot-soft);
+    color:var(--hot-deep);
+    box-shadow:0 6px 16px rgba(228,85,43,.16);
+  }
+  .chip input:focus-visible + span{outline:3px solid #7FB2E5;outline-offset:2px}
+  .chip.wide{grid-column:1 / -1}
+
+  .field{margin-top:18px}
+  .field label{display:block;font-size:17px;font-weight:800;margin-bottom:8px}
+  .field label .req{color:var(--hot);font-size:15px;margin-left:4px}
+  .field label .opt{color:var(--muted);font-size:15px;font-weight:600;margin-left:4px}
+  .field input[type=text],
+  .field input[type=tel],
+  .field textarea{
+    width:100%;
+    font:inherit;
+    font-size:18px;
+    color:var(--ink);
+    background:#FBFDFF;
+    border:2px solid var(--line);
+    border-radius:14px;
+    padding:16px 15px;
+    line-height:1.5;
+    -webkit-appearance:none;
+  }
+  .field textarea{min-height:120px;resize:vertical}
+  .field input:focus,
+  .field textarea:focus{outline:none;border-color:#3E7CB8;background:#fff}
+  .field .hint{font-size:15px;color:var(--muted);margin-top:7px;line-height:1.55}
+  .field .err{
+    display:none;font-size:15px;font-weight:700;color:var(--err);margin-top:7px;
+  }
+  .field.is-bad input,.field.is-bad textarea{border-color:var(--err);background:#FFF7F6}
+  .field.is-bad .err{display:block}
+
+  .consent{
+    display:flex;gap:12px;align-items:flex-start;
+    background:#F5F9FE;
+    border:1px solid var(--line);
+    border-radius:14px;
+    padding:15px;
+    margin-top:22px;
+  }
+  .consent input{
+    width:24px;height:24px;margin:2px 0 0;flex:0 0 24px;accent-color:var(--hot);
+  }
+  .consent label{font-size:16px;line-height:1.6;color:#333E4E}
+  .consent label b{font-weight:800}
+  .consent.is-bad{border-color:var(--err);background:#FFF7F6}
+
+  .submit{
+    display:block;width:100%;margin-top:22px;
+    background:var(--hot);color:#fff;border:0;border-radius:16px;
+    font:inherit;font-size:22px;font-weight:800;letter-spacing:-0.03em;
+    padding:21px 18px;cursor:pointer;
+    box-shadow:0 12px 26px rgba(228,85,43,.3);
+  }
+  .submit:hover{background:var(--hot-deep)}
+  .submit[disabled]{background:#B9C4D2;box-shadow:none;cursor:progress}
+  .form-note{
+    font-size:15px;color:var(--muted);text-align:center;margin-top:12px;line-height:1.6;
+  }
+  .form-status{
+    margin-top:14px;font-size:16px;font-weight:700;color:var(--err);text-align:center;display:none;
+  }
+  .form-status.show{display:block}
+
+  /* ---------- done ---------- */
+  .done{
+    display:none;
+    background:var(--white);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow-lg);
+    padding:30px 22px;
+    text-align:center;
+  }
+  .done .check{
+    width:74px;height:74px;border-radius:50%;margin:0 auto 16px;
+    background:#E4F7EC;color:var(--ok);display:grid;place-items:center;
+    font-size:38px;font-weight:800;
+  }
+  .done h2{font-size:27px;font-weight:800}
+  .done p{margin-top:10px;color:var(--muted);font-size:17px;line-height:1.65}
+  .done .who{font-weight:800;color:var(--ink)}
+  .done ol{
+    margin:22px 0 0;padding:0;list-style:none;text-align:left;
+    display:grid;gap:10px;
+  }
+  .done ol li{
+    background:#F5F9FE;border:1px solid var(--line);border-radius:14px;
+    padding:14px 16px;font-size:16px;line-height:1.6;
+  }
+  .done ol li b{display:block;color:var(--navy);font-size:17px}
+  .ghost{
+    display:inline-block;margin-top:20px;background:none;border:2px solid var(--line);
+    color:var(--navy);border-radius:14px;padding:14px 22px;font:inherit;font-size:17px;font-weight:800;cursor:pointer;
+  }
+
+  /* ---------- emergency ---------- */
+  .urgent{
+    background:#FFF8ED;
+    border:2px solid #F3D9A8;
+    border-radius:18px;
+    padding:20px;
+  }
+  .urgent h2{font-size:22px;font-weight:800;color:#7A4A00;display:flex;gap:9px;align-items:center}
+  .urgent ul{margin:12px 0 0;padding-left:22px;font-size:17px;color:#5C3D0B;line-height:1.75}
+  .urgent li{margin-bottom:6px}
+
+  /* ---------- steps ---------- */
+  .steps{display:grid;gap:10px}
+  .step{
+    display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid var(--line);
+    border-radius:16px;padding:16px 18px;
+  }
+  .step .n{
+    flex:0 0 34px;width:34px;height:34px;border-radius:50%;
+    background:var(--navy);color:#fff;font-weight:800;font-size:16px;display:grid;place-items:center;
+  }
+  .step p{font-size:17px;line-height:1.6}
+  .step p b{display:block;font-size:18px;margin-bottom:2px}
+
+  /* ---------- faq ---------- */
+  details{
+    background:#fff;border:1px solid var(--line);border-radius:14px;
+    padding:0;margin-bottom:10px;overflow:hidden;
+  }
+  details summary{
+    list-style:none;cursor:pointer;padding:18px 50px 18px 18px;position:relative;
+    font-size:18px;font-weight:800;line-height:1.5;
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{
+    content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);
+    font-size:24px;font-weight:700;color:var(--muted);
+  }
+  details[open] summary::after{content:"–"}
+  details .body{padding:0 18px 18px;font-size:16px;color:#3C4757;line-height:1.7}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--navy);color:#B9C9DC;margin-top:44px;padding:30px 0 96px}
+  footer .legal{
+    background:rgba(255,255,255,.06);
+    border:1px solid rgba(255,255,255,.14);
+    border-radius:14px;
+    padding:18px;
+    font-size:15.5px;
+    line-height:1.7;
+    color:#DCE7F3;
+  }
+  footer .legal b{color:#fff}
+  footer .meta{margin-top:16px;font-size:14px;color:#8FA4BC;line-height:1.7}
+  footer .meta a{color:#C9DAEC}
+
+  /* ---------- sticky ---------- */
+  .sticky{
+    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    background:rgba(255,255,255,.97);
+    border-top:1px solid var(--line);
+    box-shadow:0 -8px 24px rgba(15,27,45,.1);
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    transition:transform .2s ease;
+  }
+  .sticky.hide{transform:translateY(120%)}
+  .sticky .inner{max-width:720px;margin:0 auto;display:flex;gap:10px;align-items:center}
+  .sticky .label{flex:1;min-width:0;font-size:15px;line-height:1.35;color:var(--muted)}
+  .sticky .label b{display:block;font-size:16px;color:var(--ink)}
+  .sticky a{
+    flex:0 0 auto;background:var(--hot);color:#fff;text-decoration:none;
+    border-radius:13px;padding:14px 18px;font-size:17px;font-weight:800;white-space:nowrap;
+  }
+
+  @media (min-width:560px){
+    .chips{grid-template-columns:repeat(3,1fr)}
+    .chip.wide{grid-column:auto}
+    .symptoms{grid-template-columns:1fr 1fr}
+    .form-card{padding:32px 30px 28px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .sticky{transition:none}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#form">무료 견적 신청 폼으로 바로 가기</a>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="badge"><span class="dot" aria-hidden="true"></span>의정부 · 양주 · 남양주 · 포천 · 동두천</span>
+    <h1>겨울철 <em>누수·동파·보일러</em>,<br>어디에 맡길지 모르겠다면</h1>
+    <p class="lead">증상만 남겨 주세요. <strong>지역에서 실제로 시공하는 업체</strong>의 무료 견적 상담으로 연결해 드립니다. 연결·상담 비용은 <strong>0원</strong>입니다.</p>
+    <a class="cta" href="#form">무료 견적 연결 받기<span class="sub">1분이면 접수 끝 · 24시간 접수</span></a>
+    <p class="micro">오늘 접수하면 영업일 기준 24시간 안에 연락드립니다.</p>
+    <div class="trust">
+      <div><b>0원</b>연결·상담 비용</div>
+      <div><b>지역</b>의정부 경기북부</div>
+      <div><b>24시간</b>접수 가능</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section class="sec" aria-labelledby="sym-title">
+      <h2 id="sym-title">이런 증상, 겨울에 갑자기 생깁니다</h2>
+      <p class="desc">해당하는 항목이 있으면 아래 신청서에 체크해 주세요. 증상이 애매해도 괜찮습니다.</p>
+      <div class="symptoms">
+        <article class="symptom">
+          <h3><span class="ico" aria-hidden="true">💧</span>누수 · 동파</h3>
+          <p>수도계량기 별침이 저절로 돌아요 · 벽이나 천장에 물자국 · 수도관이 얼어 물이 안 나와요</p>
+        </article>
+        <article class="symptom">
+          <h3><span class="ico" aria-hidden="true">🔥</span>보일러 · 난방</h3>
+          <p>온수가 안 나와요 · 보일러에 에러 코드 · 방바닥이 안 따뜻해요 · 물 보충이 자주 필요해요</p>
+        </article>
+        <article class="symptom">
+          <h3><span class="ico" aria-hidden="true">💨</span>결로 · 곰팡이 · 실리콘</h3>
+          <p>창틀에 물방울이 맺혀요 · 벽지에 곰팡이 · 욕실 실리콘이 검게 변했어요 · 곰팡이 냄새</p>
+        </article>
+        <article class="symptom">
+          <h3><span class="ico" aria-hidden="true">🚿</span>수전 · 변기 · 배수구</h3>
+          <p>수도꼭지에서 물이 샘 · 변기 물이 안 내려가요 · 배수구 막힘과 냄새 · 수압이 약해요</p>
+        </article>
+        <article class="symptom">
+          <h3><span class="ico" aria-hidden="true">💡</span>조명 · 스위치</h3>
+          <p>조명이 깜빡여요 · 스위치가 안 먹어요 · 콘센트 교체 · 형광등에서 LED로 바꾸고 싶어요</p>
+        </article>
+        <article class="symptom">
+          <h3><span class="ico" aria-hidden="true">🔧</span>기타 집수리</h3>
+          <p>문이 안 닫혀요 · 도어락 교체 · 타일 들뜸 · 도배·장판 · 그 밖의 자잘한 수리</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="form-title">
+      <div class="form-card" id="form">
+        <h2 id="form-title">무료 견적 연결 신청</h2>
+        <p class="form-lead">아래 4가지만 알려 주시면 됩니다. 전화로 간단히 확인한 뒤, 조건에 맞는 지역 업체를 연결해 드려요.</p>
+
+        <form id="leadForm" novalidate>
+          <fieldset>
+            <legend>1. 어떤 문제인가요? <span class="req">필수</span></legend>
+            <div class="chips" role="radiogroup" aria-describedby="catErr" id="catGroup">
+              <label class="chip"><input type="radio" name="cat" value="누수·동파"><span>누수 · 동파</span></label>
+              <label class="chip"><input type="radio" name="cat" value="보일러·난방"><span>보일러 · 난방</span></label>
+              <label class="chip"><input type="radio" name="cat" value="결로·곰팡이·실리콘"><span>결로 · 곰팡이</span></label>
+              <label class="chip"><input type="radio" name="cat" value="수전·변기·배수구"><span>수전 · 변기 · 배수구</span></label>
+              <label class="chip"><input type="radio" name="cat" value="조명·스위치"><span>조명 · 스위치</span></label>
+              <label class="chip"><input type="radio" name="cat" value="기타 집수리"><span>기타 집수리</span></label>
+            </div>
+            <p class="err" id="catErr">어떤 문제인지 하나 선택해 주세요.</p>
+          </fieldset>
+
+          <fieldset>
+            <legend>2. 어디에 사세요? <span class="req">필수</span></legend>
+            <div class="chips" role="radiogroup" aria-describedby="areaErr" id="areaGroup">
+              <label class="chip"><input type="radio" name="area" value="의정부"><span>의정부</span></label>
+              <label class="chip"><input type="radio" name="area" value="양주"><span>양주</span></label>
+              <label class="chip"><input type="radio" name="area" value="남양주"><span>남양주</span></label>
+              <label class="chip"><input type="radio" name="area" value="포천"><span>포천</span></label>
+              <label class="chip wide"><input type="radio" name="area" value="기타 경기북부"><span>기타 (동두천 · 고양 · 구리 등)</span></label>
+            </div>
+            <p class="err" id="areaErr">지역을 하나 선택해 주세요.</p>
+          </fieldset>
+
+          <div class="field" id="nameField">
+            <label for="name">3. 어떻게 불러 드릴까요? <span class="opt">선택</span></label>
+            <input type="text" id="name" name="name" autocomplete="name" placeholder="예: 김사장님 (없으면 비워 두세요)" maxlength="30">
+          </div>
+
+          <div class="field" id="phoneField">
+            <label for="phone">4. 연락처 <span class="req">필수</span></label>
+            <input type="tel" id="phone" name="phone" inputmode="tel" autocomplete="tel" placeholder="010-0000-0000" maxlength="20">
+            <p class="hint">견적 상담을 위한 연락처입니다. 문자도 받으실 수 있는 번호로 적어 주세요.</p>
+            <p class="err" id="phoneErr">전화번호를 정확히 입력해 주세요. (예: 010-1234-5678)</p>
+          </div>
+
+          <div class="field" id="symField">
+            <label for="symptom">5. 증상을 간단히 적어 주세요 <span class="req">필수</span></label>
+            <textarea id="symptom" name="symptom" placeholder="예: 어젯밤부터 화장실 천장에서 물이 떨어져요. 아랫집에 물이 샌다고 연락이 왔어요." maxlength="600"></textarea>
+            <p class="hint">언제부터 · 어디서 · 어떤 증상인지 적어 주시면 상담이 빨라집니다. (5자 이상)</p>
+            <p class="err" id="symErr">증상을 5자 이상 적어 주세요.</p>
+          </div>
+
+          <div class="consent" id="consentBox">
+            <input type="checkbox" id="consent" name="consent">
+            <label for="consent"><b>[필수]</b> 무료 견적 상담 연결을 위해 이름(선택)·연락처·지역·증상을 수집하며, 상담 연결 목적으로만 사용하고 상담 종료 후 파기합니다. 개인정보 수집에 동의합니다.</label>
+          </div>
+
+          <button class="submit" type="submit" id="submitBtn">무료 견적 연결 신청하기</button>
+          <p class="form-note">신청은 무료입니다. 시공을 결정하면 업체와 직접 계약하시면 됩니다.</p>
+          <p class="form-status" id="formStatus" role="alert"></p>
+        </form>
+      </div>
+
+      <div class="done" id="doneCard" role="status" aria-live="polite">
+        <div class="check" aria-hidden="true">✓</div>
+        <h2>접수되었습니다</h2>
+        <p><span class="who" id="doneWho">고객</span>님, 아래 순서로 진행됩니다.</p>
+        <ol>
+          <li><b>1. 확인 전화</b>영업일 기준 24시간 안에 연락처로 짧게 확인 전화를 드립니다.</li>
+          <li><b>2. 업체 연결</b>지역과 증상에 맞는 시공 업체를 골라 연결해 드립니다.</li>
+          <li><b>3. 무료 견적</b>업체가 직접 방문·상담 후 견적을 안내합니다. 견적을 받고 진행 여부를 정하시면 됩니다.</li>
+        </ol>
+        <button class="ghost" type="button" id="againBtn">다른 증상도 신청하기</button>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="urgent-title">
+      <div class="urgent">
+        <h2 id="urgent-title"><span aria-hidden="true">⚠️</span> 지금 물이 새고 있다면</h2>
+        <ul>
+          <li>수도 계량기 옆 <b>메인 밸브</b>를 먼저 잠그세요.</li>
+          <li>보일러가 얼었을 때는 <b>전원을 끄고</b> 무리하게 다시 켜지 마세요. 동파는 재가동 시 배관이 터질 수 있습니다.</li>
+          <li>천장에서 물이 떨어지면 <b>아랫집 피해</b>가 커지기 전에 물을 받아 두고 바로 연락 주세요.</li>
+          <li>누수는 <b>일상생활배상책임보험</b>으로 처리되는 경우가 있습니다. 사진을 먼저 남겨 두세요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="how-title">
+      <h2 id="how-title">이렇게 진행됩니다</h2>
+      <p class="desc">중간에 추가 비용을 받지 않습니다. 시공비는 업체 견적을 확인하고 직접 결정하세요.</p>
+      <div class="steps">
+        <div class="step"><span class="n" aria-hidden="true">1</span><p><b>신청서 작성 (1분)</b>문제 종류와 지역, 연락처, 증상만 적어 주세요.</p></div>
+        <div class="step"><span class="n" aria-hidden="true">2</span><p><b>확인 전화</b>영업일 기준 24시간 안에 상황을 확인합니다. 급하면 더 빨리 연락드립니다.</p></div>
+        <div class="step"><span class="n" aria-hidden="true">3</span><p><b>지역 업체 연결</b>의정부·경기북부에서 실제 시공하는 업체 중 조건에 맞는 곳을 연결합니다.</p></div>
+        <div class="step"><span class="n" aria-hidden="true">4</span><p><b>방문 견적 · 직접 결정</b>견적과 일정을 확인한 뒤 진행 여부를 정하시면 됩니다. 강요하지 않습니다.</p></div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="faq-title">
+      <h2 id="faq-title">자주 묻는 질문</h2>
+      <details>
+        <summary>견적 상담 비용이 정말 없나요?</summary>
+        <div class="body">네. 신청과 상담 연결까지 비용은 없습니다. 실제 시공을 결정하시면 업체와 직접 계약하고 시공비를 업체에 지불하시면 됩니다.</div>
+      </details>
+      <details>
+        <summary>바로 방문해 주나요?</summary>
+        <div class="body">접수 후 확인 전화를 드리고, 급한 누수·동파는 당일 방문이 가능한 업체를 우선으로 연결합니다. 업체 일정에 따라 달라질 수 있습니다.</div>
+      </details>
+      <details>
+        <summary>야간이나 주말에도 되나요?</summary>
+        <div class="body">신청서는 24시간 접수됩니다. 확인 전화는 순서대로 드리며, 야간·주말 방문 가능 여부는 연결되는 업체에 따라 다릅니다.</div>
+      </details>
+      <details>
+        <summary>어떤 업체로 연결되나요?</summary>
+        <div class="body">의정부·양주·남양주·포천 등 경기북부에서 실제로 영업 중인 시공 업체 중, 해당 증상을 처리하는 곳으로 연결합니다. 업체명과 연락처는 확인 전화 때 안내해 드립니다.</div>
+      </details>
+      <details>
+        <summary>입력한 정보는 어떻게 쓰이나요?</summary>
+        <div class="body">무료 견적 상담 연결 목적으로만 사용하고, 상담이 끝나면 파기합니다. 마케팅 문자나 광고 발송에는 사용하지 않습니다.</div>
+      </details>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="legal">
+      <b>안내드립니다.</b><br>
+      본 페이지는 직접 시공을 수행하지 않으며, 지역 정식 시공 업체와의 무료 견적 상담 연결만 지원하는 중개 안내 페이지입니다. 실제 시공 계약 및 하자 보증은 고객과 해당 업체 간에 직접 진행됩니다.
+    </div>
+    <p class="meta">
+      의정부 · 경기북부 겨울철 집수리·설비 무료 견적 연결<br>
+      문의: <a href="mailto:kimyongsil31@gmail.com">kimyongsil31@gmail.com</a><br>
+      본 페이지의 업체 정보는 각 업체가 공개한 정보를 바탕으로 안내하며, 시공 품질·가격·일정은 해당 업체와 협의하시기 바랍니다.
+    </p>
+  </div>
+</footer>
+
+<div class="sticky" id="stickyBar">
+  <div class="inner">
+    <span class="label"><b>겨울철 누수·동파·보일러</b>무료 견적 연결 · 24시간 접수</span>
+    <a href="#form">신청하기</a>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var ENDPOINT = "https://formsubmit.co/ajax/10e39c215dcb61be90b1e5ab2c936c0a";
+  var form = document.getElementById("leadForm");
+  var doneCard = document.getElementById("doneCard");
+  var submitBtn = document.getElementById("submitBtn");
+  var statusEl = document.getElementById("formStatus");
+  var sticky = document.getElementById("stickyBar");
+
+  function getRadio(name) {
+    var el = form.querySelector('input[name="' + name + '"]:checked');
+    return el ? el.value : "";
+  }
+  function normPhone(v) {
+    return String(v || "").replace(/[^0-9]/g, "");
+  }
+  function validPhone(v) {
+    var d = normPhone(v);
+    if (/^01[016789][0-9]{7,8}$/.test(d)) return true;
+    if (/^0[2-6][0-9]{7,8}$/.test(d)) return true;
+    if (/^15[0-9]{2}[0-9]{4}$/.test(d)) return true;
+    return false;
+  }
+  function setBad(fieldId, bad) {
+    var f = document.getElementById(fieldId);
+    if (f) f.classList.toggle("is-bad", bad);
+  }
+  function prettyPhone(v) {
+    var d = normPhone(v);
+    if (d.length === 11) return d.slice(0, 3) + "-" + d.slice(3, 7) + "-" + d.slice(7);
+    if (d.length === 10) return d.slice(0, 3) + "-" + d.slice(3, 6) + "-" + d.slice(6);
+    return v;
+  }
+  function announce(msg) {
+    if (!statusEl) return;
+    statusEl.textContent = msg || "";
+    statusEl.classList.toggle("show", !!msg);
+  }
+
+  function sendLead(data) {
+    if (typeof fetch !== "function" || !ENDPOINT) return;
+    var payload = {
+      _subject: "[집수리 무료견적 문의] " + data.area + " · " + data.cat + (data.name ? " · " + data.name : ""),
+      신청경로: "의정부 겨울 집수리 무료견적 페이지",
+      문제유형: data.cat,
+      지역: data.area,
+      고객명: data.name || "(미입력)",
+      연락처: data.phone,
+      증상: data.symptom,
+      접수시각: new Date().toLocaleString("ko-KR", { timeZone: "Asia/Seoul" }),
+      유입페이지: location.href,
+      _template: "table",
+      _captcha: "false"
+    };
+    try {
+      fetch(ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(function () {});
+    } catch (err) {}
+  }
+
+  function showDone(name) {
+    document.getElementById("doneWho").textContent = name ? name : "고객";
+    form.style.display = "none";
+    var title = document.getElementById("form-title");
+    if (title) title.textContent = "접수 완료";
+    var lead = form.parentNode.querySelector(".form-lead");
+    if (lead) lead.style.display = "none";
+    doneCard.style.display = "block";
+    try { doneCard.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var cat = getRadio("cat");
+    var area = getRadio("area");
+    var phone = document.getElementById("phone").value.trim();
+    var symptom = document.getElementById("symptom").value.trim();
+    var name = document.getElementById("name").value.trim();
+    var consent = document.getElementById("consent").checked;
+
+    var catBad = !cat;
+    var areaBad = !area;
+    var phoneBad = !validPhone(phone);
+    var symBad = symptom.length < 5;
+    var consentBad = !consent;
+
+    var catGroup = document.getElementById("catGroup");
+    var areaGroup = document.getElementById("areaGroup");
+    catGroup.style.outline = catBad ? "2px solid #B3261E" : "none";
+    catGroup.style.outlineOffset = "4px";
+    catGroup.style.borderRadius = "14px";
+    areaGroup.style.outline = areaBad ? "2px solid #B3261E" : "none";
+    areaGroup.style.outlineOffset = "4px";
+    areaGroup.style.borderRadius = "14px";
+
+    setBad("phoneField", phoneBad);
+    setBad("symField", symBad);
+    document.getElementById("consentBox").classList.toggle("is-bad", consentBad);
+
+    if (catBad || areaBad || phoneBad || symBad) {
+      var first = catBad ? catGroup : (areaBad ? areaGroup : (phoneBad ? document.getElementById("phone") : document.getElementById("symptom")));
+      if (first && first.scrollIntoView) first.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (first && first.focus) first.focus({ preventScroll: true });
+      announce("입력하지 않았거나 형식이 맞지 않는 항목이 있어요. 빨간 표시를 확인해 주세요.");
+      return;
+    }
+    if (consentBad) {
+      document.getElementById("consent").focus();
+      announce("개인정보 수집·이용에 동의해 주셔야 접수됩니다.");
+      return;
+    }
+
+    announce("");
+    submitBtn.disabled = true;
+    submitBtn.textContent = "접수 중...";
+
+    var data = {
+      cat: cat,
+      area: area,
+      name: name,
+      phone: prettyPhone(phone),
+      symptom: symptom
+    };
+
+    try { localStorage.setItem("repair_lead_ok", "1"); } catch (err) {}
+    sendLead(data);
+
+    window.setTimeout(function () {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "무료 견적 연결 신청하기";
+      showDone(name);
+    }, 550);
+  });
+
+  document.getElementById("againBtn").addEventListener("click", function () {
+    form.reset();
+    form.style.display = "block";
+    doneCard.style.display = "none";
+    var title = document.getElementById("form-title");
+    if (title) title.textContent = "무료 견적 연결 신청";
+    var lead = form.parentNode.querySelector(".form-lead");
+    if (lead) lead.style.display = "block";
+    setBad("phoneField", false);
+    setBad("symField", false);
+    announce("");
+    try { document.getElementById("form").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+  });
+
+  ["catGroup", "areaGroup"].forEach(function (id) {
+    document.getElementById(id).addEventListener("change", function () {
+      this.style.outline = "none";
+    });
+  });
+
+  if ("IntersectionObserver" in window && sticky) {
+    var formEl = document.getElementById("form");
+    new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        sticky.classList.toggle("hide", en.isIntersecting);
+      });
+    }, { threshold: 0.15 }).observe(formEl);
+  }
+})();
+</script>
+</body>
+</html>
