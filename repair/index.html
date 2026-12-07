@@ -217,11 +217,13 @@
   .field input:focus,
   .field textarea:focus{outline:none;border-color:#3E7CB8;background:#fff}
   .field .hint{font-size:15px;color:var(--muted);margin-top:7px;line-height:1.55}
-  .field .err{
-    display:none;font-size:15px;font-weight:700;color:var(--err);margin-top:7px;
+  .err{
+    display:none;font-size:15px;font-weight:700;color:var(--err);margin:7px 0 0;line-height:1.55;
   }
   .field.is-bad input,.field.is-bad textarea{border-color:var(--err);background:#FFF7F6}
   .field.is-bad .err{display:block}
+  fieldset.is-bad .err{display:block}
+  fieldset.is-bad .chip span{border-color:#E9A8A2;background:#FFF7F6}
 
   .consent{
     display:flex;gap:12px;align-items:flex-start;
@@ -430,7 +432,7 @@
         <p class="form-lead">아래 4가지만 알려 주시면 됩니다. 전화로 간단히 확인한 뒤, 조건에 맞는 지역 업체를 연결해 드려요.</p>
 
         <form id="leadForm" novalidate>
-          <fieldset>
+          <fieldset id="catField">
             <legend>1. 어떤 문제인가요? <span class="req">필수</span></legend>
             <div class="chips" role="radiogroup" aria-describedby="catErr" id="catGroup">
               <label class="chip"><input type="radio" name="cat" value="누수·동파"><span>누수 · 동파</span></label>
@@ -443,7 +445,7 @@
             <p class="err" id="catErr">어떤 문제인지 하나 선택해 주세요.</p>
           </fieldset>
 
-          <fieldset>
+          <fieldset id="areaField">
             <legend>2. 어디에 사세요? <span class="req">필수</span></legend>
             <div class="chips" role="radiogroup" aria-describedby="areaErr" id="areaGroup">
               <label class="chip"><input type="radio" name="area" value="의정부"><span>의정부</span></label>
@@ -663,12 +665,8 @@
 
     var catGroup = document.getElementById("catGroup");
     var areaGroup = document.getElementById("areaGroup");
-    catGroup.style.outline = catBad ? "2px solid #B3261E" : "none";
-    catGroup.style.outlineOffset = "4px";
-    catGroup.style.borderRadius = "14px";
-    areaGroup.style.outline = areaBad ? "2px solid #B3261E" : "none";
-    areaGroup.style.outlineOffset = "4px";
-    areaGroup.style.borderRadius = "14px";
+    document.getElementById("catField").classList.toggle("is-bad", catBad);
+    document.getElementById("areaField").classList.toggle("is-bad", areaBad);
 
     setBad("phoneField", phoneBad);
     setBad("symField", symBad);
@@ -719,14 +717,25 @@
     if (lead) lead.style.display = "block";
     setBad("phoneField", false);
     setBad("symField", false);
+    document.getElementById("catField").classList.remove("is-bad");
+    document.getElementById("areaField").classList.remove("is-bad");
+    document.getElementById("consentBox").classList.remove("is-bad");
     announce("");
     try { document.getElementById("form").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
   });
 
-  ["catGroup", "areaGroup"].forEach(function (id) {
+  ["catField", "areaField"].forEach(function (id) {
     document.getElementById(id).addEventListener("change", function () {
-      this.style.outline = "none";
+      this.classList.remove("is-bad");
     });
+  });
+  ["phone", "symptom"].forEach(function (id) {
+    document.getElementById(id).addEventListener("input", function () {
+      this.closest(".field").classList.remove("is-bad");
+    });
+  });
+  document.getElementById("consent").addEventListener("change", function () {
+    document.getElementById("consentBox").classList.remove("is-bad");
   });
 
   if ("IntersectionObserver" in window && sticky) {
