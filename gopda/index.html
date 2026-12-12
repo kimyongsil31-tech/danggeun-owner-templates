@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F3E9">
 <title>우리끼리 어디갈까? | 마실여행 40~60 (@gopda_)</title>
-<meta name="description" content="친구·가족·부모자식과 떠나는 여행. 40~60대 모임에 맞는 국내 온천·리조트·독채 숙소와 해외 프리미엄 투어·럭셔리 료칸을 한 페이지에 모았습니다.">
+<meta name="description" content="친구·가족·부모자식과 떠나는 여행. 40~60대 모임에 맞는 국내 온천·리조트·독채 숙소와 해외 프리미엄 투어·럭셔리 크루즈를 한 페이지에 모았습니다. 트립닷컴·클룩 특가·할인 모음도 함께.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://kimyongsil31-tech.github.io/danggeun-owner-templates/gopda/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:site_name" content="마실여행 40~60">
 <meta property="og:title" content="우리끼리 어디갈까? | 마실여행 40~60">
-<meta property="og:description" content="무리 없는 동선의 국내 온천·리조트·독채 3곳과, 한 번 결제가 큰 해외 프리미엄 투어·럭셔리 료칸을 모았습니다.">
+<meta property="og:description" content="무리 없는 동선의 국내 온천·리조트·독채 3곳과, 한 번 결제가 큰 해외 프리미엄 투어·럭셔리 크루즈를 모았습니다.">
 <meta property="og:url" content="https://kimyongsil31-tech.github.io/danggeun-owner-templates/gopda/">
 <meta name="twitter:card" content="summary">
 <style>
@@ -72,13 +72,31 @@
   .sec-head h2{margin:14px 0 6px;font-size:27px;line-height:1.36;font-weight:800;color:var(--pine)}
   .sec-sub{margin:0;font-size:17px;color:var(--muted)}
 
+  /* deals (특가·할인 모음) */
+  .deals{
+    margin-top:22px;padding:22px 20px 20px;border-radius:var(--radius);
+    background:linear-gradient(160deg,#1B4A3A 0%,#0E2620 100%);color:#F7F3E9;
+    box-shadow:0 12px 28px rgba(18,48,39,.18);
+  }
+  .deals .deals-head{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:800;color:#F0DFB4}
+  .deals p.deals-sub{margin:8px 0 16px;font-size:16px;color:#D6D0BE;line-height:1.6}
+  .deals a.deal-btn{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    margin-bottom:10px;padding:16px 18px;border-radius:14px;text-decoration:none;
+    background:#F7F3E9;color:var(--pine);font-size:17px;font-weight:800;line-height:1.35;
+  }
+  .deals a.deal-btn.ghost{background:rgba(247,243,233,.12);color:#F7F3E9;border:1px solid rgba(247,243,233,.4)}
+  .deals a.deal-btn .arrow{font-size:19px;flex:none}
+  .deals a.deal-btn:last-of-type{margin-bottom:0}
+  .deals .deals-note{margin:14px 0 0;font-size:14px;color:#B9B49F;line-height:1.6}
+
   /* link card */
   .card{
     display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
     padding:22px 22px 20px;text-decoration:none;color:inherit;box-shadow:var(--shadow);
     margin-bottom:14px;
   }
-  .link-top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+  .link-top{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}
   .num{
     display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;
     border-radius:50%;background:var(--pine);color:#fff;font-size:16px;font-weight:800;flex:none;
@@ -90,8 +108,19 @@
   .pill.hot{background:#FBE7D8;color:#A24B1E}
   .pill.premium{background:var(--pine);color:#F4E9C9}
   .card h3{margin:0 0 8px;font-size:21px;line-height:1.42;font-weight:800;color:#17231C}
-  .card .cond{margin:0 0 8px;font-size:16px;color:#7A6A44;font-weight:700}
-  .card .desc{margin:0 0 16px;font-size:17px;color:#4B4A40}
+  .card .cond{margin:0 0 10px;font-size:16px;color:#7A6A44;font-weight:700}
+  .card .desc{margin:0 0 14px;font-size:17px;color:#4B4A40}
+
+  /* spec badges */
+  .specs{margin:0 0 15px;padding:0;border-top:1px dashed var(--line)}
+  .specs div{
+    display:grid;grid-template-columns:82px 1fr;gap:10px;align-items:baseline;
+    padding:8px 0;border-bottom:1px dashed var(--line);
+  }
+  .specs dt{margin:0;font-size:14px;font-weight:700;color:#8A7846;letter-spacing:.01em}
+  .specs dd{margin:0;font-size:16px;font-weight:700;color:#2C3A31;line-height:1.5}
+  .specs dd em{font-style:normal;font-weight:600;color:#6B6A5E;font-size:14px}
+
   .go{
     display:flex;align-items:center;justify-content:space-between;gap:10px;
     padding:16px 18px;border-radius:14px;background:var(--pine);color:#FBF6E7;
@@ -112,6 +141,7 @@
   .tip-list li::before{
     content:"";position:absolute;left:6px;top:11px;width:7px;height:7px;border-radius:50%;background:var(--gold);
   }
+  .source-note{margin:14px 0 0;font-size:14px;color:#8A8878;line-height:1.6}
 
   footer{
     margin-top:52px;padding-top:24px;border-top:1px solid var(--line);
@@ -126,6 +156,9 @@
     .hero .tag{font-size:17px}
     .card{padding:20px 18px 18px}
     .sec-head h2{font-size:24px}
+    .specs div{grid-template-columns:74px 1fr;gap:8px}
+    .specs dd{font-size:15px}
+    .specs dt{font-size:13px}
   }
 </style>
 </head>
@@ -137,39 +170,68 @@
     <h1>우리끼리 어디갈까?<span>친구·가족·부모자식, 누구와 가도<br>무리 없이 다녀온 곳만 골랐습니다</span></h1>
     <p class="tag">멀지 않고, 많이 걷지 않고, 밥은 맛있게.<br>우리끼리 모임에 맞춘 숙소와 투어를 모았어요.</p>
     <a class="follow" href="https://www.instagram.com/gopda_/" target="_blank" rel="noopener noreferrer">인스타그램 @gopda_ 보기</a>
-    <p class="note">새 여행지와 상품은 인스타그램에서 먼저 올라옵니다</p>
+    <p class="note">새 여행지와 상품은 인스타그램에서 먼저 올라옵니다<br><a href="#deals" style="color:#DFC98F;font-weight:700;">✈️ 트립닷컴 · 클룩 특가 바로 보기 ↓</a></p>
   </header>
+
+  <section class="block" id="deals" aria-labelledby="deals-title">
+    <div class="deals">
+      <div class="deals-head" id="deals-title">✈️ 트립닷컴 · 클룩 특가 &amp; 할인 모음</div>
+      <p class="deals-sub">호텔·항공·투어 특가와 할인코드를 한 번에 보는 페이지입니다.<br>날짜만 넣으면 지금 내려간 가격이 그대로 나옵니다.</p>
+      <a class="deal-btn" href="https://3ha.in/r/1068061" target="_blank" rel="nofollow sponsored noopener noreferrer">
+        트립닷컴 특가·할인 모음 <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="deal-btn ghost" href="https://3ha.in/r/1068085" target="_blank" rel="nofollow sponsored noopener noreferrer">
+        클룩 특가·할인 모음 <span class="arrow" aria-hidden="true">→</span>
+      </a>
+      <p class="deals-note">클룩은 위 버튼으로 들어가야 세시간전 전용 쿠폰(2,000원·3,000원·7,000원)이 붙습니다. 쿠폰은 한정 수량이라 조기 종료될 수 있습니다.<br>이 페이지를 거쳐 예약하면 세시간전을 통해 일정액의 수수료를 지급받을 수 있으며, 예약 가격은 달라지지 않습니다.</p>
+    </div>
+  </section>
 
   <section class="block" id="overseas" aria-labelledby="overseas-title">
     <div class="sec-head">
       <span class="eyebrow">해외 · 프리미엄</span>
       <h2 id="overseas-title">🌏 한 번 떠나면 제대로,<br>럭셔리 모임 여행</h2>
-      <p class="sec-sub">친구·가족·부모자식 4~6인이 함께 쓰는 상품입니다. 결제 금액이 큰 만큼 취소 규정과 포함 내역을 꼭 확인하세요.</p>
+      <p class="sec-sub">친구·가족·부모자식이 함께 쓰는 상품입니다. 결제 금액이 큰 만큼 취소 규정과 포함 내역을 꼭 확인하세요.</p>
     </div>
 
     <p class="disclosure">아래 링크는 제휴 링크입니다. 이 페이지를 거쳐 예약하면 세시간전을 통해 일정액의 수수료를 지급받을 수 있으며, 예약 가격은 달라지지 않습니다.</p>
 
     <a class="card" href="https://3ha.in/r/1067143" target="_blank" rel="nofollow sponsored noopener noreferrer">
-      <div class="link-top"><span class="num">1</span><span class="pill premium">럭셔리 크루즈</span><span class="pill">베트남</span></div>
-      <h3>하롱베이 럭셔리 관광 크루즈 (하노이 출발)</h3>
-      <p class="cond">4인 이상 모임에 잘 맞는 하루 크루즈</p>
-      <p class="desc">배 위에서 점심을 먹으며 바다 석회암 봉우리를 봅니다. 네 사람이 한 테이블에 앉아 하루를 함께 보내기 좋습니다.</p>
+      <div class="link-top"><span class="num">1</span><span class="pill premium">1박 2일 크루즈</span><span class="pill">베트남</span></div>
+      <h3>카펠라 1박 2일 크루즈 (하롱베이·란하베이)</h3>
+      <p class="cond">하노이 출발 · 5성급 크루즈 · 프라이빗 발코니 객실</p>
+      <dl class="specs">
+        <div><dt>추천 인원</dt><dd>2인 1캐빈 · 4인은 2캐빈</dd></div>
+        <div><dt>1인 예상</dt><dd>54만원~ <em>(1박 2일·1인)</em></dd></div>
+        <div><dt>포함</dt><dd>식사 4회·인피니티 풀·카약·가이드</dd></div>
+      </dl>
+      <p class="desc">배에서 자고 배에서 먹는 1박 2일입니다. 인피니티 풀과 자쿠지, 태극권·요리 시연·오징어 낚시까지 크루즈 안에서 하루 반을 보내고, 둘째 날엔 대나무 보트로 동굴을 봅니다.</p>
       <span class="go">클룩에서 날짜·가격 보기 <span class="arrow" aria-hidden="true">→</span></span>
     </a>
 
     <a class="card" href="https://3ha.in/r/1067175" target="_blank" rel="nofollow sponsored noopener noreferrer">
       <div class="link-top"><span class="num">2</span><span class="pill premium">프라이빗 투어</span><span class="pill">프랑스</span></div>
       <h3>파리 VIP 단독 맞춤 밴투어 (픽업·샌딩)</h3>
-      <p class="cond">우리 일행만 타는 차량 + 한국어 안내</p>
-      <p class="desc">지하철 계단을 오르내리지 않고 파리 핵심 코스를 돕니다. 부모님 모시는 여행, 동창 모임에 특히 편합니다.</p>
+      <p class="cond">우리 일행만 타는 차량 · 한국어 가이드 · 9시간</p>
+      <dl class="specs">
+        <div><dt>추천 인원</dt><dd>4~8인 한 차 <em>(1~4인 같은 요금)</em></dd></div>
+        <div><dt>1인 예상</dt><dd>5만 5천원 <em>(4인 기준)</em></dd></div>
+        <div><dt>포함</dt><dd>전용차량·한국어 가이드·숙소 픽업</dd></div>
+      </dl>
+      <p class="desc">지하철 계단을 오르내리지 않고 파리 핵심 코스와 베르사유를 돕니다. 부모님 모시는 여행, 동창 모임에 특히 편하고, 점심은 가이드가 현지 맛집으로 안내합니다(식사비 별도).</p>
       <span class="go">마이리얼트립에서 코스 보기 <span class="arrow" aria-hidden="true">→</span></span>
     </a>
 
     <a class="card" href="https://3ha.in/r/1067204" target="_blank" rel="nofollow sponsored noopener noreferrer">
-      <div class="link-top"><span class="num">3</span><span class="pill premium">온천 료칸</span><span class="pill">일본 규슈</span></div>
-      <h3>벳푸 온천 호텔 산센카쿠</h3>
-      <p class="cond">벳푸 온천가의 료칸 · 2인실 2개로 4인 모임</p>
-      <p class="desc">온천으로 이름난 벳푸에서 하루는 온천에만 쓰는 일정. 후쿠오카·오이타 공항으로 들어가면 2박 3일로도 넉넉합니다.</p>
+      <div class="link-top"><span class="num">3</span><span class="pill premium">온천 호텔</span><span class="pill">일본 규슈</span></div>
+      <h3>벳푸온센 호텔 산센카쿠</h3>
+      <p class="cond">벳푸역 도보 7분 · 2025년 오픈 4성급 · 대욕장 온천 무료</p>
+      <dl class="specs">
+        <div><dt>추천 인원</dt><dd>2인 1실 · 4인은 2실</dd></div>
+        <div><dt>1인 예상</dt><dd>6만원~ <em>(평일·1실 2인)</em></dd></div>
+        <div><dt>포함</dt><dd>대욕장 온천(무료)·세미 노천탕 객실</dd></div>
+      </dl>
+      <p class="desc">온천으로 이름난 벳푸에서 하루는 온천에만 쓰는 일정. 벳푸 타워와 바닷가가 바로 앞이고, 트윈룸이 넓어 두 사람씩 두 방을 잡으면 네 명이 편합니다. 조식은 일본식(유료)입니다.</p>
       <span class="go">트립닷컴에서 객실 보기 <span class="arrow" aria-hidden="true">→</span></span>
     </a>
   </section>
@@ -184,26 +246,43 @@
     <a class="card" href="https://3ha.in/r/1067041" target="_blank" rel="nofollow sponsored noopener noreferrer">
       <div class="link-top"><span class="num">1</span><span class="pill hot">온천</span><span class="pill">충북 충주</span></div>
       <h3>수안보파크 (수안보 온천)</h3>
-      <p class="cond">KTX 수안보온천역에서 차로 6분 · 역 셔틀 문의 가능</p>
-      <p class="desc">숲속 노천온천탕과 맥반석 사우나가 있고, 온돌객실은 기준 2인·최대 4인입니다. 동서울에서 차로 약 1시간 40분.</p>
+      <p class="cond">KTX 수안보온천역에서 차로 6분 · 온돌방 기준 2인·최대 4인</p>
+      <dl class="specs">
+        <div><dt>추천 인원</dt><dd>4인 온돌방 1실</dd></div>
+        <div><dt>1인 예상</dt><dd>4~6만원 <em>(4인·평일~주말)</em></dd></div>
+        <div><dt>포함</dt><dd>노천온천·사우나 <em>(주중 2인 무료)</em></dd></div>
+      </dl>
+      <p class="desc">숲속 노천온천탕과 맥반석 사우나가 있고, 온돌객실은 2인 기준에 1인 추가 19,000원입니다. 주차 무료. 조식은 1인 18,000원(해장국) 별도입니다.</p>
       <span class="go">여기어때에서 객실 보기 <span class="arrow" aria-hidden="true">→</span></span>
     </a>
 
     <a class="card" href="https://3ha.in/r/1067054" target="_blank" rel="nofollow sponsored noopener noreferrer">
       <div class="link-top"><span class="num">2</span><span class="pill hot">리조트</span><span class="pill">경북 경주</span></div>
       <h3>경주 코오롱호텔 (보문단지)</h3>
-      <p class="cond">보문호까지 걸어서 10분 · 불국사 차로 5분</p>
-      <p class="desc">중탄산나트륨 성분 사우나가 있고 객실 305실에 엘리베이터가 있습니다. 보문호수 산책로는 평지라 이야기하며 걷기 좋아요.</p>
+      <p class="cond">불국사 도보 10분 · 엘리베이터·무료주차 · 1인 추가 11,000원</p>
+      <dl class="specs">
+        <div><dt>추천 인원</dt><dd>4인 2실 <em>(3인 패밀리룸도 있음)</em></dd></div>
+        <div><dt>1인 예상</dt><dd>4~9만원 <em>(4인·평일~주말)</em></dd></div>
+        <div><dt>포함</dt><dd>불국사·석굴암 무료입장</dd></div>
+      </dl>
+      <p class="desc">객실 305실에 엘리베이터가 있어 어르신 모시기에 무리 없고, 보문호수 산책로는 평지입니다. 사우나는 투숙객 50% 할인, 조식 뷔페는 1인 45,000원(사전 결제 20% 할인)입니다.</p>
       <span class="go">여기어때에서 객실 보기 <span class="arrow" aria-hidden="true">→</span></span>
     </a>
 
     <a class="card" href="https://3ha.in/r/1067049" target="_blank" rel="nofollow sponsored noopener noreferrer">
       <div class="link-top"><span class="num">3</span><span class="pill hot">독채</span><span class="pill">경기 가평</span></div>
-      <h3>가평 독채 펜션 모음</h3>
-      <p class="cond">4~6인 한 채 · 서울에서 차로 1시간~1시간 30분</p>
-      <p class="desc">옆방 눈치 없이 밤새 이야기하고 싶을 때. 마당에서 고기를 굽고 아침엔 커피 한 잔으로 마무리하는 일정이 편합니다.</p>
+      <h3>가평 무지개 독채펜션 &amp; 글램핑</h3>
+      <p class="cond">복층 독채 한 채 · 기준 2인·최대 6인 · 1인 추가 20,000원</p>
+      <dl class="specs">
+        <div><dt>추천 인원</dt><dd>4~6인 독채 1동</dd></div>
+        <div><dt>1인 예상</dt><dd>6만원대 <em>(4인·주말)</em></dd></div>
+        <div><dt>포함</dt><dd>개별 바베큐·불멍·야외수영장</dd></div>
+      </dl>
+      <p class="desc">옆방 눈치 없이 밤새 이야기하고 싶을 때. 계곡을 끼고 독채가 떨어져 있어 마당에서 고기 굽고 모닥불 피우기 좋습니다. 바베큐 숯·그릴 2인 20,000원, 불멍 1망 20,000원은 현장 결제입니다.</p>
       <span class="go">여기어때에서 독채 보기 <span class="arrow" aria-hidden="true">→</span></span>
     </a>
+
+    <p class="source-note">1인 예상 비용은 2026년 12월 13일 각 예약 화면에 뜬 요금(세금 포함 표시가)을 4인 기준으로 나눈 값입니다. 날짜·객실·쿠폰에 따라 달라지니 결제 화면의 최종 금액을 확인하세요.</p>
   </section>
 
   <section class="block" id="checklist" aria-labelledby="check-title">
@@ -222,7 +301,7 @@
 
   <footer>
     <p><strong>마실여행 40~60 | 우리끼리 떠나는 모임·가족 여행 (@gopda_)</strong></p>
-    <p>이 페이지의 숙소·투어 링크는 제휴 링크이며,<br>예약 시 세시간전을 통해 일정액의 수수료를 지급받을 수 있습니다.<br>예약 가격은 달라지지 않습니다.</p>
+    <p>이 페이지의 숙소·투어·특가 링크는 제휴 링크이며,<br>예약 시 세시간전을 통해 일정액의 수수료를 지급받을 수 있습니다.<br>예약 가격은 달라지지 않습니다.</p>
     <p>상품 가격·운영 시간·취소 규정은 바뀔 수 있으니<br>예약 화면의 최종 안내를 꼭 확인해 주세요.</p>
     <a class="to-top" href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">맨 위로 ↑</a>
   </footer>
