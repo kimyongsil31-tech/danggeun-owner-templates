@@ -525,8 +525,10 @@
     };
   }
 
-  /* --- 5초 게이트 --- */
+  /* --- 10초 게이트 --- */
   var gateTimer = null;
+  var GATE_SECONDS = 10;
+  var GATE_STEPS = 4;
   function openGate() {
     var cfg = C.theme[state.theme];
     els.gate.hidden = false;
@@ -534,35 +536,40 @@
     els.gateDone.hidden = true;
     els.gateFine.hidden = false;
     els.gateBtn.disabled = true;
-    els.count.textContent = "5";
+    els.count.textContent = String(GATE_SECONDS);
     els.ring.setAttribute("stroke-dasharray", CIRC.toFixed(1));
     els.ring.style.transition = "none";
     els.ring.setAttribute("stroke-dashoffset", "0");
     [].forEach.call(els.steps.children, function (li, i) {
-      li.className = i === 0 ? "done" : (i === 1 ? "now" : "");
+      li.className = i === 0 ? "now" : "";
     });
     void els.ring.getBoundingClientRect();
-    els.ring.style.transition = "stroke-dashoffset 1s linear";
-    var n = 5;
+    els.ring.style.transition = "stroke-dashoffset .2s linear";
+    var started = Date.now();
+    var stepNow = 0;
     clearInterval(gateTimer);
     gateTimer = setInterval(function () {
-      n--;
-      els.count.textContent = String(Math.max(n, 0));
-      els.ring.setAttribute("stroke-dashoffset", (CIRC * (5 - n) / 5).toFixed(1));
-      var stepNow = n >= 4 ? 0 : (n >= 3 ? 1 : (n >= 1 ? 2 : 3));
-      [].forEach.call(els.steps.children, function (li, i) {
-        li.className = i < stepNow ? "done" : (i === stepNow ? "now" : "");
-        if (i < 3 && n <= 0) li.className = "done";
-      });
-      if (n <= 0) {
+      var elapsed = Math.min((Date.now() - started) / 1000, GATE_SECONDS);
+      var left = Math.max(GATE_SECONDS - elapsed, 0);
+      els.count.textContent = String(Math.ceil(left));
+      els.ring.setAttribute("stroke-dashoffset", (CIRC * elapsed / GATE_SECONDS).toFixed(1));
+      var s = Math.min(GATE_STEPS - 1, Math.floor(elapsed / (GATE_SECONDS / GATE_STEPS)));
+      if (s !== stepNow) {
+        stepNow = s;
+        [].forEach.call(els.steps.children, function (li, i) {
+          li.className = i < s ? "done" : (i === s ? "now" : "");
+        });
+      }
+      if (left <= 0) {
         clearInterval(gateTimer);
         [].forEach.call(els.steps.children, function (li) { li.className = "done"; });
+        els.ring.setAttribute("stroke-dashoffset", CIRC.toFixed(1));
         els.gateBtn.disabled = false;
         els.gateDone.hidden = false;
         els.gateFine.hidden = true;
         els.count.textContent = "✓";
       }
-    }, 1000);
+    }, 100);
   }
   function closeGate() {
     clearInterval(gateTimer);
@@ -841,7 +848,7 @@
   $("#shareBtn").addEventListener("click", function () {
     var sj = state.data;
     var tail = state.theme === "newyear" && sj ? " 2027년엔 '" + C.rel[sj.rel2027].label + "'래요." : "";
-    var text = "2027 정미년 무료 운세" + tail + " 생년월일만 넣으면 5초면 나와요.";
+    var text = "2027 정미년 무료 운세" + tail + " 생년월일만 넣으면 10초면 나와요.";
     var url = location.href.split("?")[0];
     if (navigator.share) {
       navigator.share({ title: "2027 무료 신년운세", text: text, url: url }).catch(function () {});
