@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="saju.css?v=20261213e">
+<link rel="stylesheet" href="saju.css?v=20261213f">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -201,7 +201,7 @@
         <circle class="bg" cx="60" cy="60" r="52"></circle>
         <circle class="fg" id="ringFg" cx="60" cy="60" r="52" stroke-dasharray="326.7" stroke-dashoffset="0"></circle>
       </svg>
-      <div class="num"><span id="count">10</span><small>초</small></div>
+      <div class="num"><span id="count">10</span><small id="countUnit">대기</small></div>
     </div>
 
     <ul class="steps" id="steps">
@@ -211,10 +211,12 @@
       <li data-i="3"><span class="dot">✓</span><span>풀이 문장 고르기</span></li>
     </ul>
 
-    <!-- [광고 슬롯] 카카오 애드핏·구글 애드센스 코드를 이 주석 아래 <div class="adslot"> 안에 붙여넣으면 10초 대기 화면에 그대로 노출됩니다. -->
+    <p class="gate-guide" id="gateGuide">아래 <b>오늘의 추천 혜택</b>을 눌러 확인하시면 <b>10초 뒤</b> 결과가 열립니다</p>
+
+    <!-- [광고 슬롯] 카카오 애드핏·구글 애드센스 코드를 이 주석 아래 <div class="adslot"> 안에 붙여넣으면 10초 대기 화면에 그대로 노출됩니다. ※ 애드센스/애드핏 사용 시에는 클릭 강제(스폰서를 눌러야 카운트 시작) 해제 필요 — 광고 클릭 유도는 정책 위반입니다. -->
     <div class="adslot" id="adslot" hidden></div>
 
-    <a class="sponsor" href="https://3ha.in/r/1068061" target="_blank" rel="noopener noreferrer sponsored">
+    <a class="sponsor" id="sponsorCard" href="https://3ha.in/r/1068061" target="_blank" rel="noopener noreferrer sponsored" aria-label="광고 · 오늘의 추천: 이번 겨울, 몸 풀러 가기 좋은 곳 (새 창에서 열림)">
       <span class="ad">광고 · 오늘의 추천</span>
       <span class="s-title">이번 겨울, 몸 풀러 가기 좋은 곳</span>
       <span class="s-desc">40~60 모임에 어울리는 온천·숙소 특가를 한곳에 모았어요.</span>
@@ -227,7 +229,7 @@
       <span id="gateBtnLabel">내 운세 결과 보기</span>
       <span class="arrow" aria-hidden="true">→</span>
     </button>
-    <p class="fine" id="gateFine">광고를 보는 동안 풀이를 준비하고 있어요</p>
+    <p class="fine" id="gateFine">추천 혜택을 누르면 10초 카운트가 시작됩니다</p>
   </div>
 </div>
 
@@ -254,7 +256,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="content.js?v=20261213e"></script>
-<script src="saju.js?v=20261213e"></script>
+<script src="content.js?v=20261213f"></script>
+<script src="saju.js?v=20261213f"></script>
 </body>
 </html>
