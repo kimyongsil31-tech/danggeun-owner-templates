@@ -398,7 +398,8 @@
     gateBtn: $("#gateBtn"), gateBtnLabel: $("#gateBtnLabel"), gateKicker: $("#gateKicker"),
     gateSub: $("#gateSub"), gateFine: $("#gateFine"), gateDone: $("#gateDone"),
     sponsor: $("#sponsorCard"), gateGuide: $("#gateGuide"),
-    steps: $("#steps"), toast: $("#toast"), name: $("#name")
+    steps: $("#steps"), toast: $("#toast"), name: $("#name"),
+    shareBtn: $("#shareBtn"), shareLabel: $("#shareLabel")
   };
   var CIRC = 2 * Math.PI * 52;
 
@@ -891,18 +892,48 @@
   window.addEventListener("blur", recheckGate);
   $("#backBtn").addEventListener("click", goForm);
   $("#againBtn").addEventListener("click", function () { goForm(); $(".themes").scrollIntoView({ behavior: "smooth" }); });
-  $("#shareBtn").addEventListener("click", function () {
-    var sj = state.data;
-    var tail = state.theme === "newyear" && sj ? " 2027년엔 '" + C.rel[sj.rel2027].label + "'래요." : "";
-    var text = "2027 정미년 무료 운세" + tail + " 생년월일만 넣으면 10초면 나와요.";
-    var url = location.href.split("?")[0];
-    if (navigator.share) {
-      navigator.share({ title: "2027 무료 신년운세", text: text, url: url }).catch(function () {});
-    } else if (navigator.clipboard) {
-      navigator.clipboard.writeText(text + " " + url).then(function () { toast("주소를 복사했어요. 붙여넣기 해 주세요."); },
-        function () { toast("주소창의 주소를 복사해 주세요."); });
+  /* 가족·친구 공유: 링크 복사 후 문구·토스트 변경 */
+  var SHARE_URL = "https://kimyongsil31-tech.github.io/danggeun-owner-templates/saju-2027/";
+  var SHARE_LABEL = "가족·친구에게 무료 운세 공유하기 (링크 복사)";
+  var SHARE_DONE = "복사 완료! 카톡방에 붙여넣기 하세요";
+  function legacyCopy(t) {
+    var ta = document.createElement("textarea");
+    ta.value = t;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.top = "-1000px";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { ta.setSelectionRange(0, t.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function shareDone() {
+    els.shareBtn.classList.add("done");
+    els.shareLabel.textContent = SHARE_DONE;
+    toast(SHARE_DONE);
+    clearTimeout(shareDone._t);
+    shareDone._t = setTimeout(function () {
+      els.shareBtn.classList.remove("done");
+      els.shareLabel.textContent = SHARE_LABEL;
+    }, 4000);
+  }
+  function shareFail() {
+    window.prompt("아래 주소를 복사해 카톡방에 붙여넣어 주세요", SHARE_URL);
+    toast("주소를 복사해 붙여넣기 해 주세요");
+  }
+  els.shareBtn.addEventListener("click", function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SHARE_URL).then(shareDone, function () {
+        if (legacyCopy(SHARE_URL)) shareDone(); else shareFail();
+      });
+    } else if (legacyCopy(SHARE_URL)) {
+      shareDone();
     } else {
-      toast("주소창의 주소를 복사해 주세요.");
+      shareFail();
     }
   });
   els.year.addEventListener("change", syncDays);

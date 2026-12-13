@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="saju.css?v=20261213f">
+<link rel="stylesheet" href="saju.css?v=20261213g">
 <script type="application/ld+json">
 {
   "@context":"https://schema.org",
@@ -241,11 +241,48 @@
   </div>
   <div id="resBody"></div>
   <div class="ctas" id="resCtas"></div>
-  <div class="share">
-    <div class="row">
-      <button class="primary" id="shareBtn" type="button"><span aria-hidden="true">💌</span> 가족·친구에게 보내기</button>
-      <button class="again" id="againBtn" type="button">다른 운세</button>
+
+  <!-- ================= 이어지는 안내 · 공유 ================= -->
+  <section class="keep" aria-labelledby="keepTitle">
+    <div class="keep-head">
+      <h2 id="keepTitle">여기서 끝이 아니에요</h2>
+      <p>매일 쓸모 있는 소식만 골라 보내드려요</p>
     </div>
+
+    <div class="talk">
+      <div class="talk-top">
+        <span class="talk-ic" aria-hidden="true">🌙</span>
+        <div class="talk-tt">
+          <b>40~60대 오늘의 운세 · 생활꿀팁 톡방</b>
+          <span>매달 놓치기 쉬운 지원금·여행 특가·운세 소식을 톡방에서 편하게 받아보세요</span>
+        </div>
+      </div>
+      <a class="talk-btn" href="https://invite.kakao.com/tc/BmC3T9Aqv8" target="_blank" rel="noopener">
+        무료 톡방 입장하기 <span aria-hidden="true">→</span>
+      </a>
+      <p class="talk-fine">입장은 무료예요. 언제든 나갈 수 있어요.</p>
+    </div>
+
+    <div class="chan-grid">
+      <a class="chan" href="https://kimyongsil31-tech.github.io/danggeun-owner-templates/gopda/" target="_blank" rel="noopener">
+        <span class="em" aria-hidden="true">✈️</span>
+        <span class="l1">올해 여행·모임<br>특가 보기</span>
+        <span class="l2">@gopda_</span>
+      </a>
+      <a class="chan" href="https://kimyongsil31-tech.github.io/danggeun-owner-templates/velora/" target="_blank" rel="noopener">
+        <span class="em" aria-hidden="true">🦋</span>
+        <span class="l1">돈 아끼는<br>생활혜택 보기</span>
+        <span class="l2">@velora8400</span>
+      </a>
+    </div>
+  </section>
+
+  <div class="share">
+    <button class="primary" id="shareBtn" type="button">
+      <span class="sh-ic" aria-hidden="true">💌</span>
+      <span id="shareLabel">가족·친구에게 무료 운세 공유하기 (링크 복사)</span>
+    </button>
+    <button class="again" id="againBtn" type="button">다른 운세 보기</button>
   </div>
   <p class="foot">
     <b>2027 정미년 무료 운세</b><br>
@@ -256,7 +293,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="content.js?v=20261213f"></script>
-<script src="saju.js?v=20261213f"></script>
+<script src="content.js?v=20261213g"></script>
+<script src="saju.js?v=20261213g"></script>
 </body>
 </html>

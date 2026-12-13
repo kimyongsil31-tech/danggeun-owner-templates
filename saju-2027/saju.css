@@ -494,19 +494,73 @@ input[type=text]:focus,input[type=number]:focus,select:focus{border-color:var(--
   background:rgba(255,253,248,.7);border:1px solid var(--line-2);border-radius:12px;padding:11px 13px;
 }
 
+/* 이어지는 안내 · 톡방 · 채널 */
+.keep{margin-top:24px}
+.keep-head{text-align:center;margin-bottom:11px}
+.keep-head h2{font-family:var(--serif);font-size:20px;font-weight:900;color:var(--navy);letter-spacing:-.03em}
+.keep-head p{font-size:14.5px;color:var(--muted);font-weight:600;margin-top:3px}
+.talk{
+  background:linear-gradient(168deg,#FFF9E8 0%,#FAEEDA 100%);
+  border:1.5px solid var(--gold-2);border-radius:20px;
+  padding:16px 15px 13px;box-shadow:var(--shadow);
+}
+.talk-top{display:grid;grid-template-columns:auto 1fr;gap:11px;align-items:start}
+.talk-ic{
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  font-size:22px;line-height:1;background:var(--navy);color:#FFF3DE;
+  box-shadow:0 6px 14px rgba(22,35,58,.22);
+}
+.talk-tt b{
+  display:block;font-family:var(--serif);font-size:18.5px;font-weight:900;
+  color:var(--navy);line-height:1.42;letter-spacing:-.03em;
+}
+.talk-tt span{display:block;margin-top:5px;font-size:15px;line-height:1.58;color:var(--ink-soft);font-weight:600}
+.talk-btn{
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  margin-top:12px;min-height:56px;padding:12px 16px;border-radius:15px;
+  background:linear-gradient(160deg,#F3D77E,#D9B25E);color:#3A2A0C;
+  border:1px solid rgba(140,100,30,.26);text-decoration:none;
+  font-size:17.5px;font-weight:900;letter-spacing:-.02em;
+  box-shadow:0 8px 18px rgba(176,133,58,.28);
+  transition:transform .14s ease;
+}
+.talk-btn:active{transform:scale(.99)}
+.talk-fine{margin-top:8px;text-align:center;font-size:12.5px;color:#8F8978;font-weight:600}
+
+.chan-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.chan{
+  display:block;text-decoration:none;background:var(--card);
+  border:1.5px solid var(--line);border-radius:16px;padding:13px 12px;
+  box-shadow:var(--shadow);transition:transform .14s ease;
+}
+.chan:active{transform:scale(.99)}
+.chan .em{display:block;font-size:21px;line-height:1}
+.chan .l1{
+  display:block;margin-top:7px;font-size:15px;font-weight:900;color:var(--navy);
+  line-height:1.36;letter-spacing:-.03em;
+}
+.chan .l2{display:block;margin-top:4px;font-size:12.5px;font-weight:800;color:#8A6420}
+
 /* 공유 */
-.share{margin-top:18px}
-.share .row{display:grid;grid-template-columns:1fr auto;gap:9px}
+.share{margin-top:14px;display:grid;gap:9px}
 .share .again{
-  display:flex;align-items:center;justify-content:center;min-height:54px;padding:0 18px;
+  display:flex;align-items:center;justify-content:center;min-height:50px;padding:0 18px;
   border-radius:15px;border:1.5px solid var(--line);background:#fff;
   font-size:16px;font-weight:800;color:var(--ink-soft);cursor:pointer;
 }
 .share .primary{
-  display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;
-  border:0;border-radius:15px;cursor:pointer;
-  background:linear-gradient(160deg,#C24A33,#A5372A);color:#FFF4DE;
-  font-size:17px;font-weight:900;box-shadow:0 10px 22px rgba(165,55,42,.24);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:7px;
+  min-height:60px;padding:12px 14px;border:0;border-radius:16px;cursor:pointer;
+  background:linear-gradient(160deg,#C24A33,#A5372A);color:#FFF4DE;text-align:center;
+  font-size:17px;font-weight:900;line-height:1.4;letter-spacing:-.02em;
+  box-shadow:0 10px 22px rgba(165,55,42,.24);
+  transition:background .2s ease,box-shadow .2s ease,transform .14s ease;
+}
+.share .primary:active{transform:scale(.99)}
+.share .primary .sh-ic{font-size:19px;line-height:1}
+.share .primary.done{
+  background:linear-gradient(160deg,#3D7C5C,#2F6B4F);
+  box-shadow:0 10px 22px rgba(47,107,79,.26);
 }
 .foot{margin-top:22px;text-align:center;font-size:12.5px;line-height:1.75;color:#948E7E;font-weight:600}
 .foot b{color:#6E6A5C}
@@ -536,6 +590,10 @@ input[type=text]:focus,input[type=number]:focus,select:focus{border-color:var(--
   .theme-card .t-sub{font-size:12.5px}
   .months{grid-template-columns:repeat(3,1fr)}
   .pillars .p .gz{font-size:24px}
+  .chan .l1{font-size:14px}
+}
+@media (max-width:340px){
+  .chan-grid{grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
