@@ -639,7 +639,7 @@
     html += sec("配", "배우자·가족의 자리", "일지(日支) " + BR[sj.pillars.d.branch] + "의 결",
       "<p>" + C.dayBranch[BR[sj.pillars.d.branch]] + "</p>");
     html += sec("財", "재물 그릇", "돈이 들어오고 나가는 방식", "<p>" + dm.money + "</p>", "earth");
-    html += sec("健", "건강과 컨디션", "타고난 몸의 결", "<p>" + dm.health + "</p><p><b>보완 오행</b> " + C.luckEl[sj.need].health + "</p>", "fire");
+    html += sec("健", "건강과 컨디션", "타고난 몸의 결", "<p>" + dm.health + "</p><p><b>보완 오행</b> · " + C.luckEl[sj.need].health + "</p>", "fire");
     html += sec("緣", "인연과 관계", "가까운 사람과의 결", "<p>" + dm.love + "</p>");
     html += sec("運", "행운의 색·숫자·방위", "부족한 " + C.elName[sj.need] + " 기운을 채우는 법",
       luckBlock(sj) + "<p style=\"margin-top:12px\">" + C.luckEl[sj.need].action + "</p>", "water");
@@ -659,7 +659,7 @@
       paras([rel.total, C.y2027[STEMS[sj.pillars.d.stem]], C.zodiac[BR[sj.yBranchIdx]]]), "green");
     html += sec("財", "재물·금전운", "돈이 들어오는 길과 새는 곳", "<p>" + rel.money + "</p>", "earth");
     html += sec("健", "건강·컨디션운", "올해 몸이 보내는 신호",
-      "<p>" + rel.health + "</p><p><b>보완 오행</b> " + C.luckEl[sj.need].health + "</p>", "fire");
+      "<p>" + rel.health + "</p><p><b>보완 오행</b> · " + C.luckEl[sj.need].health + "</p>", "fire");
     html += sec("緣", "가족·인연운", "배우자·자식·친구와의 결", "<p>" + rel.family + "</p><p>" + C.dayBranch[BR[sj.pillars.d.branch]] + "</p>");
     html += sec("運", "올해의 행운", "색·숫자·길방위",
       luckBlock(sj) + "<p style=\"margin-top:12px\">" + C.luckEl[sj.need].action + "</p>", "water");
@@ -766,7 +766,7 @@
     return '<div class="h"><h2>이어서 보면 좋은 것</h2><p>올해 기운에 맞춰 골랐어요</p></div>' +
       '<a class="cta-card" href="' + trip.url + '" target="_blank" rel="noopener noreferrer sponsored">' +
       '<span class="k">제휴 · 여행</span>' +
-      "<h3>길방위 " + L.dir + " · 힐링 여행 특가</h3>" +
+      "<h3>길방위 '"+ L.dir + "' · 힐링 여행 특가</h3>" +
       '<p>40~60 모임에 어울리는 온천·숙소·투어를 모았어요. 가까운 곳부터 하루 다녀오기 좋아요.</p>' +
       '<span class="go">' + trip.label + ' <span aria-hidden="true">→</span></span></a>' +
 
