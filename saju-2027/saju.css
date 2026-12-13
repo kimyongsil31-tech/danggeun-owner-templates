@@ -78,10 +78,10 @@ button{font-family:inherit}
 }
 .hero h1 em{font-style:normal;color:var(--red)}
 .hero .lead{margin-top:12px;font-size:17.5px;color:var(--ink-soft);line-height:1.65}
-.hero .meta{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:20px}
+.hero .meta{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:20px}
 .hero .meta span{
-  font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.02em;
-  background:#fff;border:2px solid var(--line);border-radius:999px;padding:11px 19px;
+  font-size:16px;font-weight:800;color:var(--navy);letter-spacing:-.02em;
+  background:#fff;border:2px solid var(--line);border-radius:999px;padding:10px 15px;
   box-shadow:0 3px 10px rgba(58,48,28,.08);
 }
 .hero .meta span.is-free{
