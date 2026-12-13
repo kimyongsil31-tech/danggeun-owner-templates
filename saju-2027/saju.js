@@ -365,11 +365,14 @@
       });
       arr.sort(function (a, b) { return b.s - a.s || a.it.t - b.it.t; });
       /* 너무 붙은 날은 하나만 남겨 고르기 쉽게 */
-      var out = [], used = [];
+      var out = [], used = [], jc = {};
       for (var i = 0; i < arr.length && out.length < n; i++) {
-        var ok = true;
-        for (var u = 0; u < used.length; u++) if (Math.abs(used[u] - arr[i].it.t) < 5 * DAY) ok = false;
-        if (ok) { out.push(arr[i]); used.push(arr[i].it.t); }
+        var ok = (jc[arr[i].it.jik] || 0) < 2;
+        for (var u = 0; u < used.length; u++) if (Math.abs(used[u] - arr[i].it.t) < 4 * DAY) ok = false;
+        if (ok) {
+          out.push(arr[i]); used.push(arr[i].it.t);
+          jc[arr[i].it.jik] = (jc[arr[i].it.jik] || 0) + 1;
+        }
       }
       return out;
     }
@@ -407,7 +410,7 @@
 
   /* --- 초기화 --- */
   function initSelects() {
-    var mh = "", dh = "";
+    var mh = '<option value="">월</option>', dh = '<option value="">일</option>';
     for (var m = 1; m <= 12; m++) mh += '<option value="' + m + '">' + m + "월</option>";
     els.month.innerHTML = mh;
     for (var d = 1; d <= 31; d++) dh += '<option value="' + d + '">' + d + "일</option>";
@@ -442,11 +445,11 @@
     els.leapWrap.hidden = !hasLeap;
     if (!hasLeap) els.leap.checked = false;
     var lim = dayLimit(y, m, lunar, els.leap.checked);
-    var cur = parseInt(els.day.value, 10) || 1;
-    var html = "";
+    var cur = parseInt(els.day.value, 10) || 0;
+    var html = '<option value="">일</option>';
     for (var d = 1; d <= lim; d++) html += '<option value="' + d + '">' + d + "일</option>";
     els.day.innerHTML = html;
-    els.day.value = String(Math.min(cur, lim));
+    els.day.value = cur ? String(Math.min(cur, lim)) : "";
     els.hint.innerHTML = lunar
       ? "음력으로 넣어 주세요. 양력 생일만 알면 <b>양력</b>을 골라 주세요."
       : "예: 1963년 5월 2일 → 연도 <b>1963</b>, 5월, 2일";
