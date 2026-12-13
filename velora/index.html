@@ -182,6 +182,39 @@
   .btn-soft{background:var(--lilac-soft);color:#5638C4;border:1.5px solid #DDD1FA}
   .btn:active{transform:translateY(1px)}
 
+  /* ---------- featured free fortune ---------- */
+  .feat{
+    display:block;position:relative;overflow:hidden;
+    margin-top:16px;padding:22px 20px 18px;
+    border-radius:24px;text-decoration:none;color:#FFF8EC;
+    background:linear-gradient(150deg,#4B2A6F 0%,#2C1B45 62%,#1D1230 100%);
+    box-shadow:0 16px 34px rgba(58,32,92,.28);
+  }
+  .feat::after{
+    content:"";position:absolute;right:-48px;top:-48px;width:158px;height:158px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,214,140,.45) 0%,rgba(255,214,140,0) 70%);
+    pointer-events:none;
+  }
+  .feat:active{transform:translateY(1px)}
+  .feat-top{position:relative;display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-bottom:11px}
+  .feat-pill{
+    font-size:12.5px;font-weight:800;letter-spacing:.01em;
+    padding:4px 10px;border-radius:999px;
+    background:rgba(255,248,236,.14);border:1px solid rgba(255,248,236,.36);color:#FFE9BC;
+  }
+  .feat h2{font-size:23px;font-weight:900;line-height:1.34}
+  .feat .feat-desc{position:relative;margin-top:10px;font-size:15.5px;color:#DBCFEC;word-break:keep-all}
+  .feat .four{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+  .feat .four span{
+    font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:8px;
+    background:#FFF3DC;color:#6B3E12;
+  }
+  .feat .feat-go{
+    position:relative;display:flex;align-items:center;justify-content:space-between;gap:8px;
+    margin-top:16px;padding-top:14px;border-top:1px dashed rgba(255,248,236,.3);
+    font-size:16.5px;font-weight:900;color:#FFD98A;
+  }
+
   /* ---------- affiliate cards ---------- */
   #consult{margin-top:38px}
   .disclosure{
@@ -282,6 +315,16 @@
     <a class="hero-follow" href="https://www.instagram.com/velora8400/" target="_blank" rel="noopener noreferrer">인스타그램에서 보기</a>
     <p class="hero-note">매주 월·수·금 아침, 새 혜택이 올라옵니다</p>
   </header>
+
+  <a class="feat" href="https://kimyongsil31-tech.github.io/danggeun-owner-templates/saju-2027/" target="_blank" rel="noopener noreferrer">
+    <div class="feat-top"><span class="feat-pill">가입 없음</span><span class="feat-pill">결제 없음</span><span class="feat-pill">100% 무료</span></div>
+    <h2>🔮 2027 정미년<br>무료 신년운세</h2>
+    <p class="feat-desc">이름과 생년월일만 넣으면 10초 만에 풀이가 나와요. 돈도, 회원가입도 필요 없습니다.</p>
+    <div class="four">
+      <span>무료 사주</span><span>2027 신년운세</span><span>무료 대운</span><span>무료 택일</span>
+    </div>
+    <span class="feat-go">무료로 내 운세 보기 <span class="arrow" aria-hidden="true">→</span></span>
+  </a>
 
   <section class="block" id="benefits" aria-labelledby="benefits-title">
     <div class="sec-head">
