@@ -605,7 +605,7 @@
   function luckBlock(sj) {
     var L = C.luckEl[sj.need];
     return '<div class="luck">' +
-      '<div class="l"><div class="k">행운의 색</div><div class="v"><span class="swatch" style="background:' + L.hex + '"></span>' + L.color + "</div></div>" +
+      '<div class="l"><div class="k"><span class="swatch" style="background:' + L.hex + '"></span>행운의 색</div><div class="v">' + L.color + "</div></div>" +
       '<div class="l"><div class="k">행운의 숫자</div><div class="v">' + L.num + "</div></div>" +
       '<div class="l"><div class="k">길방위</div><div class="v">' + L.dir + "</div></div>" +
       "</div>";
