@@ -256,15 +256,43 @@ input[type=text]:focus,input[type=number]:focus,select:focus{border-color:var(--
 .steps li.now{color:var(--navy)}
 .steps li.now .dot{border-color:var(--gold);background:var(--gold-soft)}
 
+/* 안내 — 40~60대도 바로 이해하도록 큰 글씨 박스 */
+.gate-guide{
+  max-width:370px;margin:0 auto 12px;padding:11px 14px;
+  background:var(--gold-soft);border:1.5px solid #E2C88C;border-radius:14px;
+  font-size:16px;font-weight:800;color:#63430F;line-height:1.5;letter-spacing:-.01em;
+}
+.gate-guide b{color:var(--red);font-weight:900}
+
 /* 스폰서 카드 */
 .sponsor{
   display:block;text-align:left;text-decoration:none;
   background:var(--card);border:1.5px solid var(--line);border-radius:18px;
   box-shadow:var(--shadow);padding:14px 15px;margin-bottom:16px;
 }
+@keyframes sponsorGlow{
+  0%,100%{border-color:var(--gold-2);box-shadow:0 8px 24px rgba(58,48,28,.10),0 0 0 0 rgba(217,178,94,.55)}
+  50%{border-color:var(--gold);box-shadow:0 12px 30px rgba(58,48,28,.16),0 0 0 7px rgba(217,178,94,.22)}
+}
+@keyframes badgeBlink{
+  0%,100%{background:#AE3B2E;color:#FFF3DE}
+  50%{background:#D4562F;color:#FFF7EA}
+}
+@keyframes goPulse{
+  0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(176,133,58,.50)}
+  50%{transform:scale(1.045);box-shadow:0 0 0 9px rgba(176,133,58,0)}
+}
+.gate:not(.is-ready) .sponsor{
+  border-width:2.5px;
+  animation:sponsorGlow 1.7s ease-in-out infinite;
+}
 .sponsor .ad{
   display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#8C8778;
   background:var(--hanji-2);border-radius:6px;padding:3px 7px;margin-bottom:9px;
+}
+.gate:not(.is-ready) .sponsor .ad{
+  font-size:12.5px;color:#FFF3DE;background:#AE3B2E;
+  animation:badgeBlink 1.7s ease-in-out infinite;
 }
 .sponsor .s-title{
   display:block;font-family:var(--serif);font-size:19px;font-weight:900;letter-spacing:-.03em;color:var(--navy);line-height:1.35;
@@ -274,9 +302,27 @@ input[type=text]:focus,input[type=number]:focus,select:focus{border-color:var(--
   display:inline-flex;align-items:center;gap:5px;margin-top:10px;
   font-size:15px;font-weight:900;color:var(--gold);
 }
+.gate:not(.is-ready) .sponsor .s-go{
+  margin-top:12px;font-size:16.5px;color:#FFF9EC;
+  background:linear-gradient(160deg,#C08E3C,#A0742A);
+  border-radius:999px;padding:9px 18px;
+  animation:goPulse 1.5s ease-in-out infinite;
+}
 .sponsor .s-fine{display:block;margin-top:8px;font-size:12px;color:#9A9484;font-weight:600;line-height:1.5}
 .gate-btn{max-width:380px;margin:0 auto}
+@keyframes btnPulse{
+  0%,100%{box-shadow:0 12px 26px rgba(19,31,51,.26),0 0 0 0 rgba(176,133,58,.55)}
+  50%{box-shadow:0 12px 26px rgba(19,31,51,.26),0 0 0 11px rgba(176,133,58,0)}
+}
+.gate-btn.is-ready{animation:btnPulse 1.6s ease-in-out infinite}
+.gate.is-ready .gate-guide{display:none}
 .gate-done{font-size:15px;font-weight:800;color:var(--green);margin-bottom:12px}
+@media (prefers-reduced-motion: reduce){
+  .gate:not(.is-ready) .sponsor{animation:none;border-color:var(--gold);box-shadow:0 0 0 5px rgba(217,178,94,.28),var(--shadow)}
+  .gate:not(.is-ready) .sponsor .ad{animation:none}
+  .gate:not(.is-ready) .sponsor .s-go{animation:none}
+  .gate-btn.is-ready{animation:none}
+}
 
 /* ---------- 결과 ---------- */
 .result{padding-top:10px}

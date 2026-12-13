@@ -394,9 +394,10 @@
     hour: $("#hour"), leapWrap: $("#leapWrap"), leap: $("#leap"), err: $("#formErr"),
     startBtn: $("#startBtn"), startLabel: $("#startLabel"), formTitle: $("#formTitle"),
     formSub: $("#formSub"), hint: $("#dateHint"), result: $("#result"), body: $("#resBody"),
-    ctas: $("#resCtas"), gate: $("#gate"), count: $("#count"), ring: $("#ringFg"),
+    ctas: $("#resCtas"), gate: $("#gate"), count: $("#count"), countUnit: $("#countUnit"), ring: $("#ringFg"),
     gateBtn: $("#gateBtn"), gateBtnLabel: $("#gateBtnLabel"), gateKicker: $("#gateKicker"),
     gateSub: $("#gateSub"), gateFine: $("#gateFine"), gateDone: $("#gateDone"),
+    sponsor: $("#sponsorCard"), gateGuide: $("#gateGuide"),
     steps: $("#steps"), toast: $("#toast"), name: $("#name")
   };
   var CIRC = 2 * Math.PI * 52;
@@ -525,51 +526,86 @@
     };
   }
 
-  /* --- 10초 게이트 --- */
+  /* --- 스폰서 클릭 기반 10초 게이트 ---
+     · 게이트에 들어온 순간에는 카운트를 시작하지 않습니다(대기 상태).
+     · 사용자가 스폰서 카드(추천 혜택)를 눌러 새 탭이 열린 시점(Date.now())부터 10초를 셉니다.
+     · 바로 돌아와도(visibilitychange/focus/pageshow) 클릭 시점 기준으로 남은 시간을 다시 계산해,
+       10초가 지나기 전에는 결과 버튼을 계속 잠가 둡니다. */
   var gateTimer = null;
   var GATE_SECONDS = 10;
   var GATE_STEPS = 4;
+  var gateStartAt = 0;
+  var gateDone = false;
+
+  function setGateSteps(n) {
+    [].forEach.call(els.steps.children, function (li, i) {
+      li.className = i < n ? "done" : (i === n ? "now" : "");
+    });
+  }
+
+  function gateTick() {
+    if (!gateStartAt || gateDone) return;
+    var elapsed = Math.min((Date.now() - gateStartAt) / 1000, GATE_SECONDS);
+    var left = Math.max(GATE_SECONDS - elapsed, 0);
+    els.count.textContent = left > 0 ? String(Math.ceil(left)) : "✓";
+    els.ring.setAttribute("stroke-dashoffset", (CIRC * elapsed / GATE_SECONDS).toFixed(1));
+    setGateSteps(Math.min(GATE_STEPS - 1, Math.floor(elapsed / (GATE_SECONDS / GATE_STEPS))));
+    if (left <= 0) unlockGate();
+  }
+
+  function unlockGate() {
+    gateDone = true;
+    clearInterval(gateTimer);
+    setGateSteps(GATE_STEPS);
+    els.ring.setAttribute("stroke-dashoffset", CIRC.toFixed(1));
+    els.count.textContent = "✓";
+    els.countUnit.textContent = "";
+    els.gateBtn.disabled = false;
+    els.gateBtn.classList.add("is-ready");
+    els.gateDone.hidden = false;
+    els.gateFine.hidden = true;
+    els.gate.classList.add("is-ready");
+    els.gateBtn.focus({ preventScroll: true });
+  }
+
+  function startCount() {
+    if (gateStartAt || gateDone) return; /* 두 번 눌러도 시작 시점은 그대로 */
+    gateStartAt = Date.now();
+    els.countUnit.textContent = "초";
+    els.gate.classList.add("is-counting");
+    els.gateFine.textContent = "혜택을 확인하시는 동안 10초를 세고 있어요";
+    setGateSteps(0);
+    els.ring.style.transition = "stroke-dashoffset .2s linear";
+    clearInterval(gateTimer);
+    gateTimer = setInterval(gateTick, 100);
+    gateTick();
+  }
+
+  function recheckGate() {
+    if (gateStartAt && !gateDone) gateTick();
+  }
+
   function openGate() {
-    var cfg = C.theme[state.theme];
+    clearInterval(gateTimer);
+    gateStartAt = 0;
+    gateDone = false;
     els.gate.hidden = false;
     document.body.style.overflow = "hidden";
+    els.gate.classList.remove("is-ready", "is-counting");
+    els.gateBtn.classList.remove("is-ready");
+    els.gateGuide.hidden = false;
     els.gateDone.hidden = true;
     els.gateFine.hidden = false;
+    els.gateFine.textContent = "추천 혜택을 누르면 10초 카운트가 시작됩니다";
     els.gateBtn.disabled = true;
     els.count.textContent = String(GATE_SECONDS);
+    els.countUnit.textContent = "대기";
     els.ring.setAttribute("stroke-dasharray", CIRC.toFixed(1));
     els.ring.style.transition = "none";
     els.ring.setAttribute("stroke-dashoffset", "0");
-    [].forEach.call(els.steps.children, function (li, i) {
-      li.className = i === 0 ? "now" : "";
-    });
+    setGateSteps(-1);
     void els.ring.getBoundingClientRect();
     els.ring.style.transition = "stroke-dashoffset .2s linear";
-    var started = Date.now();
-    var stepNow = 0;
-    clearInterval(gateTimer);
-    gateTimer = setInterval(function () {
-      var elapsed = Math.min((Date.now() - started) / 1000, GATE_SECONDS);
-      var left = Math.max(GATE_SECONDS - elapsed, 0);
-      els.count.textContent = String(Math.ceil(left));
-      els.ring.setAttribute("stroke-dashoffset", (CIRC * elapsed / GATE_SECONDS).toFixed(1));
-      var s = Math.min(GATE_STEPS - 1, Math.floor(elapsed / (GATE_SECONDS / GATE_STEPS)));
-      if (s !== stepNow) {
-        stepNow = s;
-        [].forEach.call(els.steps.children, function (li, i) {
-          li.className = i < s ? "done" : (i === s ? "now" : "");
-        });
-      }
-      if (left <= 0) {
-        clearInterval(gateTimer);
-        [].forEach.call(els.steps.children, function (li) { li.className = "done"; });
-        els.ring.setAttribute("stroke-dashoffset", CIRC.toFixed(1));
-        els.gateBtn.disabled = false;
-        els.gateDone.hidden = false;
-        els.gateFine.hidden = true;
-        els.count.textContent = "✓";
-      }
-    }, 100);
   }
   function closeGate() {
     clearInterval(gateTimer);
@@ -843,6 +879,16 @@
     closeGate();
     showResult();
   });
+  /* 스폰서 카드를 누른 순간부터 10초 */
+  els.sponsor.addEventListener("click", function () { startCount(); });
+  els.sponsor.addEventListener("auxclick", function () { startCount(); });
+  /* 새 탭을 보고 바로 돌아온 경우: 클릭 시점 기준으로 남은 시간을 다시 계산 */
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "visible") recheckGate();
+  });
+  window.addEventListener("focus", recheckGate);
+  window.addEventListener("pageshow", recheckGate);
+  window.addEventListener("blur", recheckGate);
   $("#backBtn").addEventListener("click", goForm);
   $("#againBtn").addEventListener("click", function () { goForm(); $(".themes").scrollIntoView({ behavior: "smooth" }); });
   $("#shareBtn").addEventListener("click", function () {
