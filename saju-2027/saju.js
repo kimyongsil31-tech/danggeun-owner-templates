@@ -894,7 +894,7 @@
   $("#againBtn").addEventListener("click", function () { goForm(); $(".themes").scrollIntoView({ behavior: "smooth" }); });
   /* 가족·친구 공유: 링크 복사 후 문구·토스트 변경 */
   var SHARE_URL = "https://kimyongsil31-tech.github.io/danggeun-owner-templates/saju-2027/";
-  var SHARE_LABEL = "가족·친구에게 무료 운세 공유하기 (링크 복사)";
+  var SHARE_LABEL = '가족·친구에게 무료 운세 공유하기 <span class="nw">(링크 복사)</span>';
   var SHARE_DONE = "복사 완료! 카톡방에 붙여넣기 하세요";
   function legacyCopy(t) {
     var ta = document.createElement("textarea");
@@ -918,7 +918,7 @@
     clearTimeout(shareDone._t);
     shareDone._t = setTimeout(function () {
       els.shareBtn.classList.remove("done");
-      els.shareLabel.textContent = SHARE_LABEL;
+      els.shareLabel.innerHTML = SHARE_LABEL;
     }, 4000);
   }
   function shareFail() {
