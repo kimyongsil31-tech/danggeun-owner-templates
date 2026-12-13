@@ -78,10 +78,15 @@ button{font-family:inherit}
 }
 .hero h1 em{font-style:normal;color:var(--red)}
 .hero .lead{margin-top:12px;font-size:17.5px;color:var(--ink-soft);line-height:1.65}
-.hero .meta{display:flex;justify-content:center;flex-wrap:wrap;gap:7px;margin-top:14px}
+.hero .meta{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin-top:20px}
 .hero .meta span{
-  font-size:14px;font-weight:700;color:var(--muted);
-  background:#fff;border:1px solid var(--line-2);border-radius:999px;padding:5px 12px;
+  font-size:17px;font-weight:800;color:var(--navy);letter-spacing:-.02em;
+  background:#fff;border:2px solid var(--line);border-radius:999px;padding:11px 19px;
+  box-shadow:0 3px 10px rgba(58,48,28,.08);
+}
+.hero .meta span.is-free{
+  background:linear-gradient(160deg,#C2452F,#9E2E23);color:#FFF3DE;
+  border-color:#8E271E;box-shadow:0 4px 14px rgba(174,59,46,.26);
 }
 
 /* ---------- 테마 카드 ---------- */
@@ -479,6 +484,8 @@ input[type=text]:focus,input[type=number]:focus,select:focus{border-color:var(--
   .sec p{font-size:18px}
 }
 @media (max-width:360px){
+  .hero .meta{gap:7px}
+  .hero .meta span{font-size:14.5px;padding:9px 12px}
   .theme-card .t-name{font-size:16.5px}
   .theme-card .t-sub{font-size:12.5px}
   .months{grid-template-columns:repeat(3,1fr)}
