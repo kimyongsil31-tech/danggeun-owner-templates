@@ -276,12 +276,13 @@ body.report-body{background:#EDE4D0}
   .chapter__tt p{font-size:8.5pt}
   .chapter__lead{font-size:10pt;padding:4mm 5mm;border-left-width:3px;page-break-inside:avoid;break-after:avoid;page-break-after:avoid}
   h3,.box__t{page-break-after:avoid;break-after:avoid}
-  .box,.elcard,.luckitem,.mcard,.letter,.summary3 li,.won table,.dw table{
+  .elcard,.luckitem,.mcard,.letter,.summary3 li,.won table,.dw table,.elbars{
     page-break-inside:avoid;break-inside:avoid;
   }
-  .box{border-width:1px;padding:4mm;border-radius:6px;box-shadow:none}
+  .box{border-width:1px;padding:3.4mm 4mm;border-radius:6px;box-shadow:none;page-break-inside:auto;break-inside:auto}
+  .box__t{page-break-after:avoid;break-after:avoid}
   .box + .box{margin-top:3mm}
-  .prose{font-size:9.8pt;line-height:1.72}
+  .prose{font-size:9.4pt;line-height:1.68}
   .prose p + p{margin-top:2.4mm}
   .won table,.dw table{font-size:8.6pt}
   .won .gz{font-size:17pt}
