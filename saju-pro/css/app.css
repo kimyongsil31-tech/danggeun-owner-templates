@@ -261,6 +261,7 @@
 .bank-slot b{display:block;font-size:15px;color:#8A6526;letter-spacing:-.01em}
 .bank-slot .acc{font-family:var(--serif);font-size:19px;font-weight:900;margin-top:6px;letter-spacing:.02em}
 .bank-slot small{display:block;font-size:13.5px;color:var(--muted);margin-top:6px;line-height:1.55}
+.bank-slot small b{display:inline;font-size:inherit;color:var(--ink-soft)}
 .copy-box{
   margin-top:14px;background:#F8F4EA;border:2px solid var(--line);border-radius:14px;padding:13px 14px;text-align:left;
 }
