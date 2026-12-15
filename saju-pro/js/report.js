@@ -487,7 +487,17 @@
       showLocked();
       return;
     }
-    render(o, sj);
+    try {
+      render(o, sj);
+    } catch (e) {
+      window.__SP_ERR = e;
+      if (window.console && console.error) console.error(e);
+      var pre = document.createElement("pre");
+      pre.id = "spErr";
+      pre.style.cssText = "margin:18px auto;max-width:560px;padding:16px;background:#FFF3F0;border:2px solid #EBD0C8;border-radius:12px;font-size:13px;white-space:pre-wrap;color:#A83A2C;line-height:1.6";
+      pre.textContent = "리포트를 만드는 중 문제가 생겼습니다.\n" + e.message + "\n\n고객님께는 상담소로 알려 주시면 바로 다시 보내 드립니다.";
+      document.body.appendChild(pre);
+    }
   }
 
   boot();
