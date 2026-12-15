@@ -23,7 +23,7 @@
 | `faq` | 자주 묻는 질문 |
 | `business` | 사업자 정보(전자상거래 표시사항). 비우면 화면에 나오지 않습니다 |
 
-> 고친 뒤에는 `index.html`·`report.html`·`admin.html` 아래쪽 `config.js?v=20261216e`의 **날짜를 하루 올려** 주세요.
+> 고친 뒤에는 `index.html`·`report.html`·`admin.html` 아래쪽 `config.js?v=20261216f`의 **날짜를 하루 올려** 주세요.
 > 휴대폰·카톡이 예전 파일을 기억하고 있어서, 날짜를 바꿔야 새 설정이 보입니다.
 
 ---
