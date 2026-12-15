@@ -397,7 +397,7 @@ window.SP = (function () {
         if (HWAGAE[ref.b] === b) addHit("화개", pr[1]);
       });
     });
-    var sab = (((dIdx - dIdx % 10) % 12) + 10) % 12;
+    var sab = (dIdx - dIdx % 10) % 12;
     var gongmang = [BR[(sab + 10) % 12], BR[(sab + 11) % 12]];
     var gongmangHit = [];
     [["y", "년"], ["m", "월"], ["d", "일"], ["h", "시"]].forEach(function (pr) {

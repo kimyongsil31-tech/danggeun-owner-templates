@@ -380,9 +380,9 @@
     }).join("");
 
     var body = box("2027년은 어떤 해인가", "歲", prose([
-      "2027년은 <b>정미년(丁未年)</b>. 천간 정(丁)은 따뜻한 불, 지지 미(未)는 마른 흙입니다. " + (sj.input.name ? esc(sj.input.name) + "님" : "고객님") + "의 일간 " + sj.dayStemName + "에게 이 해의 천간은 <b>" + sj.seun2027.tenGod + "</b>입니다.",
+      "2027년은 <b>정미년(丁未年)</b>. 천간 정(丁)은 따뜻한 불, 지지 미(未)는 마른 흙입니다. " + (sj.input.name ? esc(sj.input.name) + "님" : "고객님") + "의 일간 " + sj.dayStemName + "(" + C.dayStem[sj.dayStemName].hanja + ")에게 이 해의 천간은 <b>" + sj.seun2027.tenGod + "</b>입니다.",
       C.tenGod[sj.seun2027.tenGod].nature,
-      "한 해의 기운은 <b>" + C.monthByGod[sj.seun2027.tenGod].title.replace(/달$/, "해") + "</b>입니다. " + C.monthByGod[sj.seun2027.tenGod].body
+      "한 해의 기운은 <b>" + C.monthByGod[sj.seun2027.tenGod].title.replace(/달$/, "해") + "</b>입니다. 아래 12달을 보면 어느 달에 밀고 어느 달에 쉬어야 하는지 분명해집니다. " + C.monthByGod[sj.seun2027.tenGod].body.replace(/달입니다/g, "흐름입니다")
     ])) +
       box("1월 ~ 12월 상세 운세", "曆", '<div class="months">' + cards + "</div>" +
         '<div class="months__legend"><span>점수는 내 사주와 그 달의 기운을 견준 상대값입니다</span><span>좋은 날 = 내 일지와 합이 되는 날</span><span>조심 = 부딪히는 날</span></div>') +

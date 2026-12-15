@@ -30,7 +30,8 @@
     return null;
   }
   function goodMonths(sj, n) {
-    return sj.months2027.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, n || 3);
+    return sj.months2027.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, n || 3)
+      .sort(function (a, b) { return a.m - b.m; });
   }
   function careMonths(sj, n) {
     return sj.months2027.slice().sort(function (a, b) { return a.score - b.score; }).slice(0, n || 2);
@@ -311,7 +312,7 @@
           p: function (sj) {
             return [
               nm(sj) + "은 <b>" + sj.ilju + "일주</b>, " + sj.dayStemName + "(" + C.dayStem[sj.dayStemName].hanja + ") 일간에 " + sj.dayBranchName + "(" + SPX().BR_H[sj.dayBranch] + ") 일지로 태어났습니다. 한마디로 <b>" + C.dayStem[sj.dayStemName].one + "</b>의 사람이고, 그 결은 " + C.judge60[sj.ilju].title + "에 가깝습니다. " + C.judge60[sj.ilju].body,
-              "사주의 기운은 " + elList(sj) + "로 잡혀 " + sj.strength + "하고, " + sj.tgName[sj.tgRank[0]] + "의 기운이 가장 두드러집니다. 이것은 " + nm(sj) + "이 인생에서 반복해서 쓰게 될 <b>주된 힘</b>입니다. 그 힘을 잘 쓰면 강점이 되고, 지나치게 쓰면 그림자가 됩니다.",
+              "사주의 기운은 " + elList(sj) + "로 잡혀 " + sj.strength + "한 편이고, " + sj.tgName[sj.tgRank[0]] + "의 기운이 가장 두드러집니다. 이것은 " + nm(sj) + "이 인생에서 반복해서 쓰게 될 <b>주된 힘</b>입니다. 그 힘을 잘 쓰면 강점이 되고, 지나치게 쓰면 그림자가 됩니다.",
               "이 사주의 숙제는 <b>" + em(sj.yong) + " 기운을 채우는 것</b>입니다. " + sj.yongWhy + " 평생에 걸쳐 " + C.luckEl[sj.yong].color + " 계열의 색, " + C.luckEl[sj.yong].dir + " 방향, " + C.luckEl[sj.yong].place + " 같은 것들이 조용히 힘을 보태 줍니다."
             ];
           }
