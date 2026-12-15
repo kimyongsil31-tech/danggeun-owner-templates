@@ -339,10 +339,20 @@
               "돈이 가장 잘 붙는 때는 <b>" + (function () {
                 for (var i = 0; i < sj.cycles.length; i++) {
                   var c = sj.cycles[i];
-                  if (c.ageTo >= sj.ageNow && (c.tenGod === "정재" || c.tenGod === "편재")) return c.ageFrom + "~" + c.ageTo + "세(" + c.yearFrom + "~" + c.yearTo + ")";
+                  if (c.ageTo >= sj.ageNow && (c.tenGod === "정재" || c.tenGod === "편재") && c.ageFrom - sj.ageNow <= 20) {
+                    return c.ageFrom + "~" + c.ageTo + "세(" + c.yearFrom + "~" + c.yearTo + ")";
+                  }
                 }
-                return "지금부터 10년 안에는 뚜렷하지 않음";
-              })() + "</b>입니다. 이 시기에 번 돈을 지키는 장치(적금·연금·문서)를 미리 만들어 두세요.",
+                return "가까운 20년 안에는 뚜렷하지 않음";
+              })() + "</b>입니다. " + (function () {
+                for (var i = 0; i < sj.cycles.length; i++) {
+                  var c = sj.cycles[i];
+                  if (c.ageTo >= sj.ageNow && (c.tenGod === "정재" || c.tenGod === "편재") && c.ageFrom - sj.ageNow <= 20) {
+                    return "이 시기에 번 돈을 지키는 장치(적금·연금·문서)를 미리 만들어 두세요.";
+                  }
+                }
+                return "대신 “good”처럼 점수가 높은 달에 계약 · 수금 · 정산을 몰아서 하세요. 대운이 늦게 오는 만큼 달마다 챙기는 습관이 재물을 지킵니다.".replace("good", monthTxt(goodMonths(sj, 3)));
+              })(),
               "2027년에는 " + monthTxt(goodMonths(sj, 3)) + "에 돈이 움직이고, " + monthTxt(careMonths(sj, 2)) + "에는 지출을 조이세요. " + C.tenGod[sj.tgName[sj.tgRank[0]]].money
             ];
           }
@@ -385,7 +395,7 @@
             return [
               ds.health,
               "오행에서 " + em(sj.gisin) + " 기운이 " + sj.pct[sj.gisin] + "%로 가장 강하고, " + em(sj.yong) + " 기운이 " + sj.pct[sj.yong] + "%로 약합니다. " + C.luckEl[sj.gisin].health,
-              "평소에는 " + C.luckEl[sj.yong].habit + "을 습관으로 두세요. " + C.luckEl[sj.yong].health
+              "평소에는 다음을 습관으로 두세요 — " + C.luckEl[sj.yong].habit + ". " + C.luckEl[sj.yong].health
             ];
           }
         },
@@ -412,7 +422,7 @@
             return [
               "2027년은 <b>정미년(丁未年)</b>, 붉은 양의 해입니다. 천간 정(丁)은 따뜻한 불, 지지 미(未)는 마른 흙입니다. " + nm(sj) + "의 일간 " + sj.dayStemName + "에게 이 해의 천간은 <b>" + sj.seun2027.tenGod + "</b>, 지지는 <b>" + sj.seun2027.relBranch + "</b>의 자리입니다.",
               C.tenGod[sj.seun2027.tenGod].nature,
-              "한 해의 성격을 한마디로 하면 <b>" + C.monthByGod[sj.seun2027.tenGod].title + "</b>입니다. " + C.monthByGod[sj.seun2027.tenGod].body,
+              "이 해의 기운을 한마디로 하면 <b>" + C.monthByGod[sj.seun2027.tenGod].title.replace(/달$/, "해") + "</b>입니다. " + C.monthByGod[sj.seun2027.tenGod].body,
               "2027년의 좋은 달은 <b>" + monthTxt(goodMonths(sj, 3)) + "</b>, 조심할 달은 <b>" + monthTxt(careMonths(sj, 2)) + "</b>입니다. 이 두 묶음만 기억하셔도 한 해 계획이 훨씬 쉬워집니다."
             ];
           }

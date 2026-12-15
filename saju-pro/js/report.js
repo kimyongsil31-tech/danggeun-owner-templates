@@ -117,7 +117,8 @@
     return sj.months2027.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, n || 3);
   }
   function careMonths(sj, n) {
-    return sj.months2027.slice().sort(function (a, b) { return a.score - b.score; }).slice(0, n || 2);
+    return sj.months2027.slice().sort(function (a, b) { return a.score - b.score; }).slice(0, n || 2)
+      .sort(function (a, b) { return a.m - b.m; });
   }
   function monthTxt(list) { return list.map(function (m) { return m.m + "월"; }).join(" · "); }
   function elBars(obj, isPct) {
@@ -263,11 +264,15 @@
     }).join("");
 
     var ssKeys = Object.keys(sj.shensha);
-    var ssHtml = ssKeys.length ? ssKeys.map(function (k) {
+    var gmHtml = sj.gongmangHit.length
+      ? '<div style="margin-top:14px"><div class="box__t" style="font-size:16px;margin-bottom:4px"><span aria-hidden="true">空</span>공망(空亡) · ' + sj.gongmangHit.join("·") + '주 <span style="font-size:12.5px;color:#8A6526;font-weight:800">' + sj.gongmang.join("·") + "</span></div>" +
+        prose([C.shensha.공망.body, "<b>활용법</b> — " + C.shensha.공망.advice]) + "</div>"
+      : "";
+    var ssHtml = (ssKeys.length ? ssKeys.map(function (k) {
       var s = C.shensha[k];
       return '<div style="margin-top:14px"><div class="box__t" style="font-size:16px;margin-bottom:4px"><span aria-hidden="true">' + s.hanja + "</span>" + k + " · " + s.kw + ' <span style="font-size:12.5px;color:#8A6526;font-weight:800">' + sj.shensha[k].join("·") + "주</span></div>" +
         prose([s.body, "<b>활용법</b> — " + s.advice]) + "</div>";
-    }).join("") : prose(["이 사주에는 도화·역마·화개·천을귀인 같은 신살이 두드러지지 않습니다. 신살은 강조점일 뿐이니, 십성과 오행의 흐름으로 읽으시면 됩니다."]);
+    }).join("") : prose(["이 사주에는 도화·역마·화개·천을귀인 같은 길성·흉성 신살이 두드러지지 않습니다. 신살은 강조점일 뿐이니, 십성과 오행의 흐름으로 읽으시면 됩니다."])) + gmHtml;
 
     var body =
       box("일간 " + sj.dayStemName + "(" + ds.hanja + ") — " + ds.image, "干",
@@ -339,7 +344,7 @@
       (nx ? box("다음 대운 — " + nx.gz + " (" + nx.ageFrom + "~" + nx.ageTo + "세)", "次",
         prose([
           nx.yearFrom + "년부터 시작하는 <b>" + nx.tenGod + "</b>의 10년입니다. " + C.tenGod[nx.tenGod].nature,
-          "그 전에 지금 해 두어야 할 일은 <b>" + C.tenGod[sj.curCycle.tenGod].kw + "</b>을 정리하는 것입니다. " + C.tenGod[nx.tenGod].work
+          "그 전에 지금 해 두어야 할 일은 ‘" + C.tenGod[sj.curCycle.tenGod].kw + "’의 결을 정리하는 것입니다. " + C.tenGod[nx.tenGod].work
         ])) : "") +
       box("앞으로의 큰 흐름을 쓰는 법", "策", prose([
         sj.cycles.filter(function (c) { return c.ageFrom > sj.ageNow; }).slice(0, 3).map(function (c) {
@@ -376,7 +381,7 @@
     var body = box("2027년은 어떤 해인가", "歲", prose([
       "2027년은 <b>정미년(丁未年)</b>. 천간 정(丁)은 따뜻한 불, 지지 미(未)는 마른 흙입니다. " + (sj.input.name ? esc(sj.input.name) + "님" : "고객님") + "의 일간 " + sj.dayStemName + "에게 이 해의 천간은 <b>" + sj.seun2027.tenGod + "</b>입니다.",
       C.tenGod[sj.seun2027.tenGod].nature,
-      "한 해의 성격은 <b>" + C.monthByGod[sj.seun2027.tenGod].title + "</b>. " + C.monthByGod[sj.seun2027.tenGod].body
+      "한 해의 기운은 <b>" + C.monthByGod[sj.seun2027.tenGod].title.replace(/달$/, "해") + "</b>. " + C.monthByGod[sj.seun2027.tenGod].body
     ])) +
       box("1월 ~ 12월 상세 운세", "曆", '<div class="months">' + cards + "</div>" +
         '<div class="months__legend"><span>점수는 내 사주와 그 달의 기운을 견준 상대값입니다</span><span>좋은 날 = 내 일지와 합이 되는 날</span><span>조심 = 부딪히는 날</span></div>') +
