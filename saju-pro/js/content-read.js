@@ -39,7 +39,7 @@
     return list.map(function (m) { return m.m + "월"; }).join(" · ");
   }
   function elList(sj) {
-    return SPX().EL_ORDER.map(function (e) { return em(e) + "(" + sj.pct[e] + "%)"; }).join(", ");
+    return SPX().EL_ORDER.map(function (e) { return em(e) + " " + sj.pct[e] + "%"; }).join(" · ");
   }
 
   /* ---------------- 십성 10가지 ---------------- */
@@ -185,23 +185,23 @@
   C.luckEl = {
     목: { name: "나무(木)", color: "초록 · 연둣빛", hex: "#5C8A54", num: "3 · 8", dir: "동쪽", place: "나무가 많은 공원, 숲길",
       food: "신선한 채소, 새싹, 녹차", habit: "아침 햇살을 10분 쬐고, 새 일은 오전에 시작하기",
-      relation: "나보다 어린 사람·후배와 함께하는 자리", health: "눈과 목을 아끼고, 화를 그 자리에서 부드럽게 풀기",
+      relation: "나보다 어린 사람·후배와 함께하는 자리", health: "눈과 목을 아끼고, 화가 나면 그 자리에서 부드럽게 푸는 것이 좋습니다.",
       action: "나무가 있는 길로 산책하고, 창가에 초록 화분 하나를 두세요. 새로 시작하는 일은 마음이 가벼운 날 오전에 여는 것이 좋습니다." },
     화: { name: "불(火)", color: "붉은색 · 주황", hex: "#C2543C", num: "2 · 7", dir: "남쪽", place: "볕이 잘 드는 밝은 곳",
       food: "따뜻한 음식, 생강차, 붉은 과일", habit: "사람을 만나는 자리는 밝은 조명 아래에서, 하루 한 번 웃음 크게 짓기",
-      relation: "나를 밝게 해 주는 밝은 사람과의 만남", health: "가슴 두근거림과 얼굴 달아오름을 살피고 카페인·늦은 술 줄이기",
+      relation: "나를 밝게 해 주는 밝은 사람과의 만남", health: "가슴 두근거림과 얼굴 달아오름을 살피고, 카페인과 늦은 술을 줄이세요.",
       action: "따뜻한 색 옷이나 소품을 곁에 두세요. 감사한 일을 소리 내어 말하는 것이 이 기운을 키웁니다." },
     토: { name: "흙(土)", color: "노랑 · 베이지", hex: "#C9A227", num: "5 · 10", dir: "가까운 곳·중앙", place: "공원, 흙길, 조용한 카페",
       food: "단호박·고구마·잡곡 같은 뿌리 음식", habit: "식사 시간을 정하고, 식후 10분 걷기",
-      relation: "오래된 친구·가족과의 편안한 식사", health: "위장과 소화를 살피고 저녁을 가볍게",
+      relation: "오래된 친구·가족과의 편안한 식사", health: "위장과 소화를 살피고, 저녁은 가볍게 드세요.",
       action: "공원이나 흙길을 자주 걷고, 노란 소품 하나를 두세요. 약속 시간을 지키는 것이 이 기운을 단단하게 만듭니다." },
     금: { name: "쇠(金)", color: "흰색 · 은색", hex: "#8C97A3", num: "4 · 9", dir: "서쪽", place: "정리된 공간, 조용한 사무실",
       food: "배·무·도라지처럼 목에 좋은 음식", habit: "하루 10분 정리정돈, 물건 하나 버리기",
-      relation: "말이 짧고 분명한 사람과의 만남", health: "목·폐·피부를 살피고 실내 습도 유지",
+      relation: "말이 짧고 분명한 사람과의 만남", health: "목·폐·피부를 살피고 실내 습도를 유지하세요.",
       action: "집 안 물건을 비우고 몸에 걸치는 것을 깔끔한 색으로 맞춰 보세요. 정리정돈이 곧 운을 여는 일입니다." },
     수: { name: "물(水)", color: "남색 · 검정", hex: "#2E4A66", num: "1 · 6", dir: "북쪽", place: "강·호수 근처, 조용한 서재",
       food: "물을 자주, 검은콩·미역·생선", habit: "잠들기 전 30분 화면 끄기, 허리와 발 따뜻하게",
-      relation: "말없이 곁을 지켜 주는 사람", health: "허리·신장·수면을 살피고 밤중 물 마시기 줄이기",
+      relation: "말없이 곁을 지켜 주는 사람", health: "허리·신장·수면을 살피고, 밤중 물 마시기를 줄이세요.",
       action: "물을 자주 마시고 강이나 호수 근처를 걸어 보세요. 새로 배우는 일은 조용한 아침에 하면 잘 붙습니다." }
   };
 
@@ -258,8 +258,8 @@
       },
       건강: function (sj) {
         return [
-          "건강은 <b>약한 오행</b>에서 먼저 옵니다. " + nm(sj) + "의 오행은 " + elList(sj) + " 순이고, " + em(sj.gisin) + " 기운이 넘칩니다. " + C.luckEl[sj.gisin].health,
-          "용신인 " + em(sj.yong) + " 기운을 채우는 것이 회복의 열쇠입니다. " + C.luckEl[sj.yong].health + " " + C.luckEl[sj.yong].habit + "을 일상에 넣어 보세요.",
+          "건강은 <b>약한 오행</b>에서 먼저 옵니다. " + nm(sj) + "의 오행은 " + elList(sj) + "로 잡혀 있고, " + em(sj.gisin) + " 기운이 넘칩니다. " + C.luckEl[sj.gisin].health,
+          "용신인 " + em(sj.yong) + " 기운을 채우는 것이 회복의 열쇠입니다. " + C.luckEl[sj.yong].health + " 일상에는 ‘" + C.luckEl[sj.yong].habit + "’ 같은 습관을 넣어 보세요.",
           "검진은 " + monthTxt(goodMonths(sj, 2)) + "에 받는 것이 좋습니다. 미루고 있던 검사가 있다면 이 두 달 안에 끝내세요."
         ];
       },
@@ -311,7 +311,7 @@
           p: function (sj) {
             return [
               nm(sj) + "은 <b>" + sj.ilju + "일주</b>, " + sj.dayStemName + "(" + C.dayStem[sj.dayStemName].hanja + ") 일간에 " + sj.dayBranchName + "(" + SPX().BR_H[sj.dayBranch] + ") 일지로 태어났습니다. 한마디로 <b>" + C.dayStem[sj.dayStemName].one + "</b>의 사람이고, 그 결은 " + C.judge60[sj.ilju].title + "에 가깝습니다. " + C.judge60[sj.ilju].body,
-              "사주의 기운은 " + elList(sj) + " 순으로 잡혀 " + sj.strength + "하고, " + sj.tgName[sj.tgRank[0]] + "의 기운이 가장 두드러집니다. 이것은 " + nm(sj) + "이 인생에서 반복해서 쓰게 될 <b>주된 힘</b>입니다. 그 힘을 잘 쓰면 강점이 되고, 지나치게 쓰면 그림자가 됩니다.",
+              "사주의 기운은 " + elList(sj) + "로 잡혀 " + sj.strength + "하고, " + sj.tgName[sj.tgRank[0]] + "의 기운이 가장 두드러집니다. 이것은 " + nm(sj) + "이 인생에서 반복해서 쓰게 될 <b>주된 힘</b>입니다. 그 힘을 잘 쓰면 강점이 되고, 지나치게 쓰면 그림자가 됩니다.",
               "이 사주의 숙제는 <b>" + em(sj.yong) + " 기운을 채우는 것</b>입니다. " + sj.yongWhy + " 평생에 걸쳐 " + C.luckEl[sj.yong].color + " 계열의 색, " + C.luckEl[sj.yong].dir + " 방향, " + C.luckEl[sj.yong].place + " 같은 것들이 조용히 힘을 보태 줍니다."
             ];
           }
@@ -336,22 +336,16 @@
             return [
               ds.money,
               "십성으로 보면 재성(財星)이 <b>" + jae + "개</b>입니다. " + (jae === 0 ? "재성이 뚜렷하지 않은 팔자로, 돈은 ‘주어지는 것’이 아니라 ‘만들어 내는 것’입니다. 월급 외에 내 손으로 만드는 수입이 하나 있어야 재물이 안정됩니다." : jae >= 3 ? "재성이 많은 팔자로 돈의 기회가 자주 보입니다. 다만 기회가 많을수록 새는 곳도 많으니, 통장을 나누고 자동이체로 먼저 떼어 두는 장치가 필수입니다." : "재성이 적당히 자리해 벌고 지키는 균형이 잡혀 있습니다. 큰 승부보다 쌓는 쪽이 유리합니다."),
-              "돈이 가장 잘 붙는 때는 <b>" + (function () {
+              (function () {
+                var near = null;
                 for (var i = 0; i < sj.cycles.length; i++) {
                   var c = sj.cycles[i];
-                  if (c.ageTo >= sj.ageNow && (c.tenGod === "정재" || c.tenGod === "편재") && c.ageFrom - sj.ageNow <= 20) {
-                    return c.ageFrom + "~" + c.ageTo + "세(" + c.yearFrom + "~" + c.yearTo + ")";
-                  }
+                  if (c.ageTo >= sj.ageNow && (c.tenGod === "정재" || c.tenGod === "편재") && c.ageFrom - sj.ageNow <= 20) { near = c; break; }
                 }
-                return "가까운 20년 안에는 뚜렷하지 않음";
-              })() + "</b>입니다. " + (function () {
-                for (var i = 0; i < sj.cycles.length; i++) {
-                  var c = sj.cycles[i];
-                  if (c.ageTo >= sj.ageNow && (c.tenGod === "정재" || c.tenGod === "편재") && c.ageFrom - sj.ageNow <= 20) {
-                    return "이 시기에 번 돈을 지키는 장치(적금·연금·문서)를 미리 만들어 두세요.";
-                  }
+                if (near) {
+                  return "돈이 가장 잘 붙는 때는 <b>" + near.ageFrom + "~" + near.ageTo + "세(" + near.yearFrom + "~" + near.yearTo + ")</b>입니다. 이 시기에 번 돈을 지키는 장치(적금·연금·문서)를 미리 만들어 두세요.";
                 }
-                return "대신 “good”처럼 점수가 높은 달에 계약 · 수금 · 정산을 몰아서 하세요. 대운이 늦게 오는 만큼 달마다 챙기는 습관이 재물을 지킵니다.".replace("good", monthTxt(goodMonths(sj, 3)));
+                return "가까운 20년 안에는 재성의 대운이 뚜렷하게 오지 않습니다. 대신 <b>" + monthTxt(goodMonths(sj, 3)) + "</b>처럼 점수가 높은 달에 계약·수금·정산을 몰아서 하세요. 대운이 늦게 오는 만큼 달마다 챙기는 습관이 재물을 지킵니다.";
               })(),
               "2027년에는 " + monthTxt(goodMonths(sj, 3)) + "에 돈이 움직이고, " + monthTxt(careMonths(sj, 2)) + "에는 지출을 조이세요. " + C.tenGod[sj.tgName[sj.tgRank[0]]].money
             ];
@@ -382,7 +376,7 @@
               (function () {
                 var spouseGod = sj.input.gender === "f" ? "gwan" : "jae";
                 var n = countGroup(sj, spouseGod);
-                return "배우자·인연을 보는 " + (sj.input.gender === "f" ? "관성(官星)" : "재성(財星)") + "은 <b>" + n + "개</b>입니다. " + (n === 0 ? "이 기운이 뚜렷하지 않아 인연이 늦거나, 스스로 만드는 쪽입니다. 소개와 모임처럼 만날 자리를 일부러 만들어야 인연이 붙습니다." : n >= 3 ? "인연의 기운이 많아 사람이 끊이지 않습니다. 다만 선택이 어려우니 기준을 미리 정해 두세요." : "인연의 기운이 무난히 자리해, 한 사람과 오래 가는 쪽이 맞습니다.");
+                return "배우자·인연을 보는 " + (sj.input.gender === "f" ? "관성(官星)" : "재성(財星)") + "은 <b>" + n + "개</b>입니다. " + (n === 0 ? "이 기운이 뚜렷하지 않아 인연은 스스로 만드는 쪽입니다. 소개와 모임처럼 만날 자리를 일부러 만들어야 인연이 붙습니다." : n >= 3 ? "인연의 기운이 많아 사람이 끊이지 않습니다. 다만 선택이 어려우니 기준을 미리 정해 두세요." : "인연의 기운이 무난히 자리해, 한 사람과 오래 가는 쪽이 맞습니다.");
               })(),
               "가족과의 사이에서는 " + (sj.strength === "신강" ? "내 뜻이 강해 말하지 않아도 분위기를 좌우합니다. 그만큼 상대가 할 말을 잃지 않도록, 한 번 더 물어보세요." : "양보하는 자리에 서기 쉽습니다. 참는 것과 맞는 것은 다르니, 한 번은 분명히 말해야 관계가 오래갑니다.")
             ];
@@ -649,8 +643,9 @@
   /* ---------------- 핵심 3줄 요약 ---------------- */
   C.summary3 = function (sj) {
     var out = [];
-    out.push("타고난 결 — " + sj.ilju + "일주, " + C.dayStem[sj.dayStemName].one + "의 사람. " + C.tenGod[sj.tgName[sj.tgRank[0]]].kw + "이 가장 강한 힘입니다.");
-    out.push("지금의 흐름 — " + sj.ageNow + "세, " + sj.curCycle.gz + " 대운(" + sj.curCycle.tenGod + "). " + C.tenGod[sj.curCycle.tenGod].kw + "이 10년의 주제입니다.");
+    var top = sj.tgName[sj.tgRank[0]] || "비견";
+    out.push("타고난 결 — " + sj.ilju + "일주, " + C.dayStem[sj.dayStemName].one + "의 사람. 가장 강한 힘은 <b>" + top + "</b>(" + C.tenGod[top].kw + ")입니다.");
+    out.push("지금의 흐름 — " + sj.ageNow + "세, " + sj.curCycle.gz + " 대운(" + sj.curCycle.tenGod + "). 10년의 주제는 <b>" + C.tenGod[sj.curCycle.tenGod].kw + "</b>입니다.");
     out.push("2027년 — " + sj.seun2027.tenGod + "의 해. 좋은 달 " + monthTxt(goodMonths(sj, 3)) + ", 조심할 달 " + monthTxt(careMonths(sj, 2)) + ".");
     return out;
   };

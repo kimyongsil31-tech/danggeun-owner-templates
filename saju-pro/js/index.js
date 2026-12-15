@@ -47,6 +47,7 @@
 
   /* ---------------- 설정 반영 ---------------- */
   function applyConfig() {
+    try { CFG._ownerView = new URLSearchParams(location.search).get("owner") === "1"; } catch (e) { CFG._ownerView = false; }
     $("brandName").textContent = CFG.brand.name;
     $("brandSeal").textContent = CFG.brand.name.slice(0, 2);
     $("brandSub").textContent = CFG.brand.tagline;
@@ -178,11 +179,11 @@
     var ss = Object.keys(sj.shensha);
     var locks = [
       { t: "십성 · 12운성 · 신살 정밀표", ic: "十",
-        b: "십성 분포 — " + sj.tgRank.map(function (g) { return (sj.tgName[g] || "") + " " + sj.tgCount[g]; }).filter(function (x) { return x.trim(); }).join(" · ") +
+        b: "십성 분포 — " + sj.tgRank.filter(function (g) { return sj.tgCount[g] > 0; }).map(function (g) { return (sj.tgName[g] || "") + " " + sj.tgCount[g]; }).join(" · ") +
           ". 년주 " + (sj.pillars.y.tenGod) + " · 월주 " + sj.pillars.m.tenGod + " · 일지 " + sj.pillars.d.tenGodMain + ". 12운성 — 일지 " + sj.pillars.d.stage.key + ", 월지 " + sj.pillars.m.stage.key + ". 신살 — " + (ss.length ? ss.join(", ") : "두드러진 신살 없음") + "." },
       { t: "60갑자 일주론 — " + sj.ilju + "일주", ic: "柱", b: C.judge60[sj.ilju].body },
       { t: "용신 · 희신과 개운 처방", ic: "運", b: "이 사주의 용신은 " + EL_KO[sj.yong] + " 기운입니다. " + sj.yongWhy + " 행운의 색 " + C.luckEl[sj.yong].color + ", 숫자 " + C.luckEl[sj.yong].num + ", 방위 " + C.luckEl[sj.yong].dir + "." },
-      { t: "10년 대운과 2027년 12달", ic: "曆", b: "지금 " + sj.ageNow + "세, " + sj.curCycle.gz + " 대운(" + sj.curCycle.tenGod + "). 2027년은 " + sj.seun2027.tenGod + "의 해. 좋은 달 " + sj.months2027.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 3).map(function (m) { return m.m + "월"; }).join("·") + ". 달마다 점수와 길일·주의일까지 리포트에 담깁니다." }
+      { t: "10년 대운과 2027년 12달", ic: "曆", b: "지금 " + sj.ageNow + "세, " + sj.curCycle.gz + " 대운(" + sj.curCycle.tenGod + "). 2027년은 " + sj.seun2027.tenGod + "의 해. 좋은 달 " + sj.months2027.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 3).sort(function (a, b) { return a.m - b.m; }).map(function (m) { return m.m + "월"; }).join("·") + ". 달마다 점수와 길일·주의일까지 리포트에 담깁니다." }
     ];
     $("pvLocks").innerHTML = locks.map(function (l) {
       return '<div class="lock-card"><div class="lock-card__t"><span aria-hidden="true">' + l.ic + "</span>" + l.t + '</div><span class="lock-card__badge">리포트에서</span><div class="lock-card__blur">' + l.b + "</div></div>";
@@ -309,7 +310,7 @@
       "주문번호 : " + o.o,
       "상품 : " + p.name + " (" + won(priceOf(p)) + ")",
       "이름 : " + (o.n || "(이름 없음)") + " (" + (o.g === "f" ? "여성" : "남성") + ")",
-      "생년월일 : " + SP.birthText(sj).replace(" · " + sj.animal + "띠", ""),
+      "생년월일 : " + SP.birthText(sj).replace(" · " + sj.animal + "띠", "").replace(" · 여성", "").replace(" · 남성", ""),
       "입금자명 : ",
       "",
       "주문코드 : " + SP.encodeOrder(o)
@@ -370,7 +371,8 @@
         "<small>예금주 " + esc(bank.holder) + " · " + esc(bank.note || "") + "</small></div>"
       : '<div class="bank-slot"><b>입금 계좌 — 아직 설정 전입니다</b>' +
         '<div class="acc" style="font-size:15px;font-family:var(--sans);font-weight:800;color:#A83A2C">예금주 · 계좌번호 설정 자리</div>' +
-        "<small>입금 계좌는 주문 접수 후 카톡·메일로 안내드립니다. 아래 <b>주문 정보 복사</b>를 눌러 그대로 보내 주세요.<br>※ 대표님: <code>js/config.js</code>의 <code>bank</code> 항목(은행·계좌번호·예금주)을 채우면 이 자리에 자동으로 표시됩니다.</small></div>";
+        "<small>입금 계좌는 주문 접수 후 카톡·메일로 안내드립니다. <b>주문 정보 복사</b>를 눌러 그대로 보내 주세요.</small>" +
+        (CFG._ownerView ? '<small style="margin-top:8px;color:#8A6526">※ 대표님: js/config.js 의 bank(은행·계좌번호·예금주)를 채우면 이 자리에 계좌가 표시됩니다.</small>' : "") + "</div>";
 
     var mailTo = "";
     if (CFG.contact.email) {

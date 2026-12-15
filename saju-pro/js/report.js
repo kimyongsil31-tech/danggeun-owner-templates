@@ -114,7 +114,8 @@
     return out;
   }
   function goodMonths(sj, n) {
-    return sj.months2027.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, n || 3);
+    return sj.months2027.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, n || 3)
+      .sort(function (a, b) { return a.m - b.m; });
   }
   function careMonths(sj, n) {
     return sj.months2027.slice().sort(function (a, b) { return a.score - b.score; }).slice(0, n || 2)
@@ -213,7 +214,7 @@
         "천간은 <b>겉으로 드러나는 성향</b>, 지지는 <b>속에 깔린 바탕과 생활의 자리</b>입니다. 일간(日干)이 ‘나’이고, 일지(日支)는 배우자와 가정의 자리입니다.",
         "지장간은 지지 속에 숨은 기운입니다. 겉으로는 보이지 않지만 결정적인 순간에 드러나므로, 비중이 큰 글자부터 읽습니다.",
         "십성은 일간과 다른 글자의 관계를 말합니다. 같은 기운이 <b>비견·겁재</b>, 내가 낳는 기운이 <b>식신·상관</b>, 내가 다스리는 기운이 <b>재성</b>, 나를 다스리는 기운이 <b>관성</b>, 나를 낳아 주는 기운이 <b>인성</b>입니다.",
-        "12운성은 그 자리에 기운이 얼마나 실려 있는지를 봅니다. <b>장생·관대·임관·제왕</b>은 기운이 서는 자리, <b>쇠·병·사·묘</b>는 기운이 가라앉는 자리입니다.",
+        "12운성은 그 자리에 기운이 얼마나 실려 있는지를 봅니다. <b>장생·관대·임관·제왕</b>은 기운이 서는 자리, <b>쇠·병·사·묘</b>는 기운이 가라앉는 자리입니다. 여기서 사(死)·묘(墓)는 목숨이 아니라 <b>기운의 흐름</b>을 말하는 이름이니, 글자에 놀라지 않으셔도 됩니다.",
         sj.pillars.h ? "네 기둥이 모두 있어 원국이 온전합니다. 시주는 말년과 자녀, 그리고 숨은 야심을 봅니다." : "태어난 시간을 몰라 시주를 빼고 여섯 글자로 보았습니다. 시주가 빠진 만큼 자녀·말년에 관한 부분은 넓게 읽어 주세요."
       ]));
     return chapter(2, "사주 원국표", "여덟 글자와 그 속의 기운", "원국은 이 사람의 뼈대입니다. 겉으로 보이는 글자보다 <b>그 속에 숨은 지장간</b>과 <b>십성의 배치</b>가 실제 삶을 더 많이 설명합니다.", body);
@@ -381,7 +382,7 @@
     var body = box("2027년은 어떤 해인가", "歲", prose([
       "2027년은 <b>정미년(丁未年)</b>. 천간 정(丁)은 따뜻한 불, 지지 미(未)는 마른 흙입니다. " + (sj.input.name ? esc(sj.input.name) + "님" : "고객님") + "의 일간 " + sj.dayStemName + "에게 이 해의 천간은 <b>" + sj.seun2027.tenGod + "</b>입니다.",
       C.tenGod[sj.seun2027.tenGod].nature,
-      "한 해의 기운은 <b>" + C.monthByGod[sj.seun2027.tenGod].title.replace(/달$/, "해") + "</b>. " + C.monthByGod[sj.seun2027.tenGod].body
+      "한 해의 기운은 <b>" + C.monthByGod[sj.seun2027.tenGod].title.replace(/달$/, "해") + "</b>입니다. " + C.monthByGod[sj.seun2027.tenGod].body
     ])) +
       box("1월 ~ 12월 상세 운세", "曆", '<div class="months">' + cards + "</div>" +
         '<div class="months__legend"><span>점수는 내 사주와 그 달의 기운을 견준 상대값입니다</span><span>좋은 날 = 내 일지와 합이 되는 날</span><span>조심 = 부딪히는 날</span></div>') +
