@@ -76,12 +76,12 @@
     var who = sj.input.name ? esc(sj.input.name) + "님" : "고객님";
     $("coverTitle").innerHTML = who + "의<br>사주 리포트";
     $("coverWho").innerHTML = "<b>" + who + "</b> · " + (sj.input.gender === "f" ? "여성" : "남성") +
-      "<br>" + esc(SP.birthText(sj));
+      "<br>" + esc(SP.birthText(sj)).replace(" · 여성", "").replace(" · 남성", "");
     $("coverMeta").innerHTML =
       "<span>상품 <b>" + esc(p.name) + "</b></span>" +
       "<span>사주 <b>" + sj.iljuHanja + " (" + sj.ilju + "일주)</b></span>" +
       "<span>발행 <b>" + today() + "</b></span>" +
-      (o.o && !o.sample ? "<span>주문번호 <b>" + esc(o.o) + "</b></span>" : "<span>샘플 리포트</span>");
+      (o.o && !o.sample ? "<span>주문번호 <b>" + esc(o.o) + "</b></span>" : "");
     $("coverPill").textContent = o.sample ? "샘플 리포트 · 가상 인물" : "결제 확인 후 발급된 개인 리포트";
     $("coverDate").textContent = today();
     $("coverKick").textContent = CFG.brand.name + " · " + CFG.brand.tagline;
@@ -231,7 +231,7 @@
         '<p class="prose" style="margin-top:12px">가장 강한 기운은 <b>' + EL_KO[maxEl] + "(" + sj.pct[maxEl] + "%)</b>, 가장 약한 기운은 <b>" + EL_KO[minEl] + "(" + sj.pct[minEl] + "%)</b>입니다. " +
         (sj.pct[maxEl] - sj.pct[minEl] >= 25 ? "한쪽으로 크게 치우쳐 있어, 그 기운을 다스리는 생활이 중요합니다." : "비교적 고르게 퍼져 있어 극단으로 흐르는 일은 적습니다.") + "</p>") +
       box("신강 · 신약 진단", "强", prose([
-        "나를 돕는 기운(일간과 인성)이 전체에서 <b>" + sj.supportRatio + "%</b>입니다. 이것을 기준으로 <b>" + sj.strength + "</b>으로 봅니다. " +
+        "나를 돕는 기운(일간과 인성)이 전체에서 <b>" + sj.supportRatio + "%</b>입니다. 이것을 기준으로 <b>" + sj.strength + "</b>" + (sj.strength === "중화" ? "로" : "으로") + " 봅니다. " +
         (sj.strength === "신강" ? "기운이 넘치는 편이라, 그 힘을 밖으로 펼치고 다스릴 때 균형이 잡힙니다. 혼자 밀어붙이면 주변이 지칩니다." :
           sj.strength === "신약" ? "기운이 여린 편이라, 나를 채워 주는 사람과 환경이 큰 힘이 됩니다. 무리한 확장보다 기반을 다지는 쪽이 맞습니다." :
             "기운이 균형을 이룬 편입니다. 어느 한쪽으로 치우치지 않아, 상황에 따라 유연하게 움직일 수 있습니다."),
@@ -382,7 +382,7 @@
     var body = box("2027년은 어떤 해인가", "歲", prose([
       "2027년은 <b>정미년(丁未年)</b>. 천간 정(丁)은 따뜻한 불, 지지 미(未)는 마른 흙입니다. " + (sj.input.name ? esc(sj.input.name) + "님" : "고객님") + "의 일간 " + sj.dayStemName + "(" + C.dayStem[sj.dayStemName].hanja + ")에게 이 해의 천간은 <b>" + sj.seun2027.tenGod + "</b>입니다.",
       C.tenGod[sj.seun2027.tenGod].nature,
-      "한 해의 기운은 <b>" + C.monthByGod[sj.seun2027.tenGod].title.replace(/달$/, "해") + "</b>입니다. 아래 12달을 보면 어느 달에 밀고 어느 달에 쉬어야 하는지 분명해집니다. " + C.monthByGod[sj.seun2027.tenGod].body.replace(/달입니다/g, "흐름입니다")
+      "한 해의 기운은 <b>" + C.monthByGod[sj.seun2027.tenGod].title.replace(/달$/, "해") + "</b>입니다. " + C.monthByGod[sj.seun2027.tenGod].body.replace(/달입니다/g, "흐름입니다") + " 아래 12달을 보면 어느 달에 밀고 어느 달에 쉬어야 하는지 분명해집니다."
     ])) +
       box("1월 ~ 12월 상세 운세", "曆", '<div class="months">' + cards + "</div>" +
         '<div class="months__legend"><span>점수는 내 사주와 그 달의 기운을 견준 상대값입니다</span><span>좋은 날 = 내 일지와 합이 되는 날</span><span>조심 = 부딪히는 날</span></div>') +

@@ -52,7 +52,7 @@ body.report-body{background:#EDE4D0}
   font-family:var(--serif);font-size:26px;font-weight:900;line-height:1.1;
   border:2px solid #E7CFA4;box-shadow:0 12px 26px rgba(0,0,0,.3);margin-bottom:22px;
 }
-.cover__seal small{display:block;font-size:8.5px;letter-spacing:.28em;opacity:.9;margin-top:2px}
+.cover__seal small{display:block;font-size:6.5px;letter-spacing:.06em;opacity:.9;margin-top:3px;white-space:nowrap}
 .cover__kick{font-size:13px;font-weight:800;letter-spacing:.22em;color:var(--gold-2)}
 .cover__title{
   font-family:var(--serif);font-size:clamp(30px,8vw,46px);font-weight:900;
@@ -117,14 +117,15 @@ body.report-body{background:#EDE4D0}
 .prose .qq{color:var(--red);font-weight:800}
 .sum3{counter-reset:s3}
 .sum3 li{
-  display:flex;gap:12px;padding:12px 0;border-bottom:1px dashed var(--line-2);font-size:16px;line-height:1.7;color:var(--ink-soft);
+  position:relative;padding:12px 0 12px 38px;border-bottom:1px dashed var(--line-2);
+  font-size:16px;line-height:1.7;color:var(--ink-soft);
 }
 .sum3 li:last-child{border-bottom:0;padding-bottom:0}
 .sum3 li::before{
   counter-increment:s3;content:counter(s3);
-  flex:0 0 26px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+  position:absolute;left:0;top:14px;
+  width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
   background:var(--red-soft);color:var(--red);font-size:13px;font-weight:900;
-  margin-top:3px;
 }
 
 /* ---------------- 원국표 ---------------- */
@@ -265,10 +266,10 @@ body.report-body{background:#EDE4D0}
   .cover__title small{font-size:14pt}
   .toc{padding:0 0 6mm;page-break-after:always;break-after:page;border-bottom:0}
   .chapter{
-    page-break-before:always;break-before:page;padding:0;
+    padding:9mm 0 0;
     -webkit-print-color-adjust:exact;print-color-adjust:exact;
   }
-  .chapter:first-of-type{page-break-before:auto;break-before:auto}
+  .chapter:first-of-type{padding-top:0}
   .chapter__head{page-break-after:avoid;break-after:avoid;margin-bottom:5mm}
   .chapter__no{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .chapter__tt h2{font-size:17pt}
@@ -304,10 +305,7 @@ body.report-body{background:#EDE4D0}
   .sum3 li{font-size:9.8pt}
   a{text-decoration:none;color:inherit}
   .print-only{display:block !important}
-  .print-foot{
-    position:fixed;left:0;right:0;bottom:-10mm;text-align:center;
-    font-size:7.2pt;color:#8C8474;letter-spacing:.04em;
-  }
   .sr{display:none}
+  .toast{display:none !important}
 }
 .print-only{display:none}
