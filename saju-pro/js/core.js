@@ -299,20 +299,25 @@ window.SP = (function () {
     function leastOf(list) {
       return list.reduce(function (a, b) { return elsW[b] < elsW[a] ? b : a; }, list[0]);
     }
+    function pickGisin(exclude) {
+      var cands = EL_ORDER.filter(function (e) { return exclude.indexOf(e) < 0; });
+      if (!cands.length) return EL_ORDER[0];
+      return cands.reduce(function (a, b) { return elsW[b] > elsW[a] ? b : a; }, cands[0]);
+    }
     if (strength === "신강") {
       yong = leastOf([GEN[dayEl], CTRL[dayEl], gwanEl]);
       heui = elThatGenerates(yong);
-      gisin = dayEl;
+      gisin = (dayEl !== yong && dayEl !== heui) ? dayEl : pickGisin([yong, heui]);
       yongWhy = "타고난 기운이 넘치는 편(신강)입니다. 그래서 내 기운을 밖으로 써 내보내고(식상) 다스리는(재성·관성) 쪽이 균형을 잡아 줍니다. 그중 가장 모자란 " + yong + " 기운이 용신입니다.";
     } else if (strength === "신약") {
       yong = leastOf([inEl, dayEl]);
       heui = elThatGenerates(yong);
-      gisin = gwanEl;
+      gisin = (gwanEl !== yong && gwanEl !== heui) ? gwanEl : pickGisin([yong, heui]);
       yongWhy = "타고난 기운이 여린 편(신약)입니다. 나를 낳아 주고(인성) 나란히 서 주는(비겁) 기운이 힘이 됩니다. 그중 더 모자란 " + yong + " 기운을 용신으로 봅니다.";
     } else {
       yong = leastOf(EL_ORDER);
       heui = elThatGenerates(yong);
-      gisin = EL_ORDER.reduce(function (a, b) { return elsW[b] > elsW[a] ? b : a; }, EL_ORDER[0]);
+      gisin = pickGisin([yong, heui]);
       yongWhy = "오행이 비교적 고르게 잡힌 편(중화)입니다. 그래도 " + yong + " 기운이 조금 모자라니, 이 기운을 채우면 흐름이 한결 부드러워집니다.";
     }
 
