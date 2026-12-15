@@ -316,12 +316,15 @@ window.SP = (function () {
       yongWhy = "오행이 비교적 고르게 잡힌 편(중화)입니다. 그래도 " + yong + " 기운이 조금 모자라니, 이 기운을 채우면 흐름이 한결 부드러워집니다.";
     }
 
-    /* 격국 — 월지 본기 십성 */
+    /* 격국 — 월지 본기의 십성으로 정합니다 */
     var mainHidden = pillars.m.hidden[0];
-    var gyeokKey = TG_GROUP[mainHidden.tenGod];
     var gyeokStone = mainHidden.tenGod;
-    if (gyeokStone === "비견") gyeokKey = "geonrok";
-    if (gyeokStone === "겁재") gyeokKey = "yangin";
+    var GYEOK_BY_TG = {
+      비견: "geonrok", 겁재: "yangin", 식신: "siksin", 상관: "sanggwan",
+      편재: "pyeonjae", 정재: "jeongjae", 편관: "pyeongwan", 정관: "jeonggwan",
+      편인: "pyeonin", 정인: "jeongin"
+    };
+    var gyeokKey = GYEOK_BY_TG[gyeokStone] || "jeongin";
 
     /* 대운 */
     var yangYear = STEM_YANG[yStem] === 1;
