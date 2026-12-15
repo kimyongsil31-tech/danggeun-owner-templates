@@ -342,7 +342,7 @@
                   if (c.ageTo >= sj.ageNow && (c.tenGod === "정재" || c.tenGod === "편재")) return c.ageFrom + "~" + c.ageTo + "세(" + c.yearFrom + "~" + c.yearTo + ")";
                 }
                 return "지금부터 10년 안에는 뚜렷하지 않음";
-              })()) + "</b>입니다. 이 시기에 번 돈을 지키는 장치(적금·연금·문서)를 미리 만들어 두세요.",
+              })() + "</b>입니다. 이 시기에 번 돈을 지키는 장치(적금·연금·문서)를 미리 만들어 두세요.",
               "2027년에는 " + monthTxt(goodMonths(sj, 3)) + "에 돈이 움직이고, " + monthTxt(careMonths(sj, 2)) + "에는 지출을 조이세요. " + C.tenGod[sj.tgName[sj.tgRank[0]]].money
             ];
           }
