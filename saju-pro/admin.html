@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#14213A">
+<title>상담소 관리 · 리포트 발급기 | 소원당</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2064%2064'%3E%3Crect%20width='64'%20height='64'%20rx='15'%20fill='%2314213A'/%3E%3Ctext%20x='32'%20y='44'%20font-size='32'%20text-anchor='middle'%20fill='%23D9B96A'%20font-family='serif'%3E%E5%91%BD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css?v=20261216a">
+<link rel="stylesheet" href="css/app.css?v=20261216a">
+</head>
+<body>
+
+<header class="admin-head">
+  <div class="wrap" style="max-width:860px">
+    <h1>사주 상담소 관리 · 리포트 발급기</h1>
+    <p>주문 코드를 붙여넣거나 고객 정보를 직접 넣으면 리포트 주소가 바로 만들어집니다. 이 화면은 대표님만 쓰는 화면입니다(링크를 남에게 보내지 마세요).</p>
+  </div>
+</header>
+
+<main class="wrap" style="max-width:860px">
+
+  <!-- 설정 점검 -->
+  <section class="admin-card" style="margin-top:-18px;position:relative">
+    <h2><span class="no">!</span>설정 점검</h2>
+    <p>아래 항목이 비어 있으면 고객 화면에 안내가 제대로 나오지 않습니다. <code>js/config.js</code> 한 파일만 고치면 됩니다.</p>
+    <div id="setupCheck" class="admin-tip"></div>
+  </section>
+
+  <div class="admin-grid">
+    <!-- 주문 코드 -->
+    <section class="admin-card">
+      <h2><span class="no">1</span>주문 코드로 발급</h2>
+      <p>고객이 보낸 <b>주문 정보 전체</b>나 <b>주문코드(SP1.…)</b>를 그대로 붙여넣으세요.</p>
+      <textarea class="textarea" id="codeInput" placeholder="[소원당 사주 상담소 주문]&#10;주문번호 : SP-261216-1234&#10;...&#10;주문코드 : SP1.eyJ2IjoxLC..."></textarea>
+      <button class="btn btn--red btn--block" type="button" id="codeBtn">이 코드로 리포트 만들기</button>
+      <p class="err" id="codeErr" role="alert"></p>
+      <div class="note-box">주문 정보가 없으면 아래 <b>직접 입력</b>으로 만드시면 됩니다. 전화·카톡으로 주문받은 경우에 쓰세요.</div>
+    </section>
+
+    <!-- 직접 입력 -->
+    <section class="admin-card">
+      <h2><span class="no">2</span>직접 입력으로 발급</h2>
+      <p>고객 정보를 넣고 리포트를 만듭니다. 저장하면 이 브라우저에만 남습니다.</p>
+      <div class="admin-row">
+        <input class="input" id="aName" placeholder="이름 (예: 김용실)">
+        <select class="select" id="aGender">
+          <option value="f">여성</option>
+          <option value="m">남성</option>
+        </select>
+      </div>
+      <div class="admin-row" style="margin-top:8px">
+        <select class="select" id="aCal">
+          <option value="solar">양력</option>
+          <option value="lunar">음력</option>
+        </select>
+        <input class="input" id="aYear" type="number" inputmode="numeric" placeholder="연도 (예: 1963)" min="1920" max="2020">
+      </div>
+      <div class="admin-row" style="margin-top:8px">
+        <input class="input" id="aMonth" type="number" inputmode="numeric" placeholder="월" min="1" max="12">
+        <input class="input" id="aDay" type="number" inputmode="numeric" placeholder="일" min="1" max="31">
+      </div>
+      <label class="leap" style="margin-top:8px"><input type="checkbox" id="aLeap"> 음력 윤달</label>
+      <select class="select" id="aHour"></select>
+      <select class="select" id="aProduct"></select>
+      <textarea class="textarea" id="aConcern" maxlength="300" placeholder="고객이 말한 고민 (선택)"></textarea>
+      <div class="admin-row" style="margin-top:8px">
+        <input class="input" id="aEmail" placeholder="고객 이메일 (선택)">
+        <input class="input" id="aKakao" placeholder="카톡 닉네임 (선택)">
+      </div>
+      <button class="btn btn--gold btn--block" type="button" id="manualBtn">리포트 만들기</button>
+      <p class="err" id="manualErr" role="alert"></p>
+    </section>
+  </div>
+
+  <!-- 결과 -->
+  <section class="admin-card" id="resultCard" style="margin-top:16px" hidden>
+    <h2><span class="no">3</span>발급 결과</h2>
+    <p id="resultSummary"></p>
+    <div class="url-box">
+      <textarea id="reportUrl" readonly></textarea>
+      <div class="btn-row" style="margin-top:8px">
+        <button class="btn btn--sm btn--gold" type="button" id="copyUrlBtn">리포트 주소 복사</button>
+        <a class="btn btn--sm btn--ghost" id="openUrlBtn" href="#" target="_blank" rel="noopener">리포트 열어 보기</a>
+        <button class="btn btn--sm btn--ghost" type="button" id="printHelpBtn">PDF 저장 안내</button>
+      </div>
+    </div>
+
+    <div class="msg-tpl">
+      <div class="copy-box__t" style="margin-top:14px"><span>① 입금 안내 멘트</span><button class="btn btn--sm btn--ghost" type="button" data-copy="msgPay">복사</button></div>
+      <textarea class="textarea" id="msgPay" readonly></textarea>
+    </div>
+    <div class="msg-tpl">
+      <div class="copy-box__t"><span>② 리포트 발송 멘트 (주소 포함)</span><button class="btn btn--sm btn--ghost" type="button" data-copy="msgSend">복사</button></div>
+      <textarea class="textarea" id="msgSend" readonly></textarea>
+    </div>
+    <div class="msg-tpl">
+      <div class="copy-box__t"><span>③ 재상담·후기 안내 멘트</span><button class="btn btn--sm btn--ghost" type="button" data-copy="msgAfter">복사</button></div>
+      <textarea class="textarea" id="msgAfter" readonly></textarea>
+    </div>
+
+    <div class="btn-row" style="margin-top:12px">
+      <button class="btn btn--sm btn--ghost" type="button" data-status="wait">결제대기</button>
+      <button class="btn btn--sm btn--ghost" type="button" data-status="paid">입금확인</button>
+      <button class="btn btn--sm btn--gold" type="button" data-status="sent">발송완료</button>
+    </div>
+    <p class="admin-tip">상태를 바꾸면 아래 <b>주문 관리</b> 목록에 바로 반영됩니다. (이 브라우저에만 저장)</p>
+  </section>
+
+  <!-- 주문 관리 -->
+  <section class="admin-card" style="margin-top:16px">
+    <h2><span class="no">4</span>주문 관리</h2>
+    <p>이 브라우저에서 접수·발급한 주문입니다. 고객 폰에서 접수한 주문은 오지 않으니, 받은 주문 코드를 위에 붙여넣어 발급하세요.</p>
+    <div class="btn-row" style="margin-top:10px">
+      <button class="btn btn--sm btn--ghost" type="button" id="sampleBtn">샘플 리포트 열어 보기</button>
+      <button class="btn btn--sm btn--ghost" type="button" id="refreshBtn">목록 새로고침</button>
+      <button class="btn btn--sm btn--ghost" type="button" id="exportBtn">목록 복사(백업)</button>
+    </div>
+    <div class="orders" id="orderList"></div>
+  </section>
+
+  <p class="admin-tip" style="margin:18px 0 40px;text-align:center">
+    <a href="./" style="text-decoration:underline">← 상담소 대표 페이지로</a> · 소원당 관리 화면
+  </p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/config.js?v=20261216a"></script>
+<script src="js/core.js?v=20261216a"></script>
+<script src="js/content-people.js?v=20261216a"></script>
+<script src="js/content-read.js?v=20261216a"></script>
+<script src="js/admin.js?v=20261216a"></script>
+</body>
+</html>
