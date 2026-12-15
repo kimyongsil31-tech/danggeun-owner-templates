@@ -395,13 +395,13 @@
           }
         },
         {
-          t: "인생 후반의 큰 흐름", sub: "10년 단위로 바뀌는 판",
+          t: "앞으로의 큰 흐름", sub: "10년 단위로 바뀌는 판",
           p: function (sj) {
             var out = [];
             out.push("사람의 운은 10년마다 큰 판이 바뀝니다. " + nm(sj) + "은 " + (sj.forward ? "순행" : "역행") + "으로 대운이 흐르고, " + sj.startAge + "세에 첫 대운을 시작했습니다. 지금은 " + sj.curCycle.gz + " 대운(" + sj.curCycle.ageFrom + "~" + sj.curCycle.ageTo + "세)입니다.");
             var nx = nextCycle(sj);
             if (nx) out.push("다음은 <b>" + nx.gz + " 대운</b>(" + nx.ageFrom + "~" + nx.ageTo + "세, " + nx.yearFrom + "~" + nx.yearTo + "년)입니다. " + C.tenGod[nx.tenGod].nature + " " + C.stage12[nx.stage].body);
-            out.push("인생 후반의 핵심은 <b>새로 벌이는 힘</b>보다 <b>지켜 내는 힘</b>입니다. " + em(sj.yong) + " 기운을 채우는 생활을 오래 유지하는 사람이 결국 편안한 말년을 맞습니다. " + C.luckEl[sj.yong].action);
+            out.push("운을 오래 좋게 쓰는 핵심은 <b>새로 벌이는 힘</b>과 <b>지켜 내는 힘</b>의 균형입니다. " + em(sj.yong) + " 기운을 채우는 생활을 오래 유지하는 사람이 결국 편안한 나날을 맞습니다. " + C.luckEl[sj.yong].action);
             return out;
           }
         }
