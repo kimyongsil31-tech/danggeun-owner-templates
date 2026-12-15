@@ -38,7 +38,7 @@
   font-family:var(--serif);font-size:30px;font-weight:900;line-height:1.1;
   border:2px solid #F2DCB4;box-shadow:0 12px 26px rgba(174,59,46,.28);
 }
-.hero__seal small{display:block;font-size:9px;letter-spacing:.3em;opacity:.85;margin-top:3px}
+.hero__seal small{display:block;font-size:7px;letter-spacing:.08em;opacity:.85;margin-top:4px;white-space:nowrap}
 .hero h1{
   font-family:var(--serif);font-size:clamp(28px,7.8vw,40px);font-weight:900;
   line-height:1.32;letter-spacing:-.045em;margin-top:14px;
