@@ -186,7 +186,7 @@
   C.luckEl = {
     목: { name: "나무(木)", color: "초록 · 연둣빛", hex: "#5C8A54", num: "3 · 8", dir: "동쪽", place: "나무가 많은 공원, 숲길",
       food: "신선한 채소, 새싹, 녹차", habit: "아침 햇살을 10분 쬐고, 새 일은 오전에 시작하기",
-      relation: "나보다 어린 사람·후배와 함께하는 자리", health: "눈과 목을 아끼고, 화가 나면 그 자리에서 부드럽게 푸는 것이 좋습니다.",
+      relation: "나보다 어린 사람·후배와 어울리는 시간", health: "눈과 목을 아끼고, 화가 나면 그 자리에서 부드럽게 푸는 것이 좋습니다.",
       action: "나무가 있는 길로 산책하고, 창가에 초록 화분 하나를 두세요. 새로 시작하는 일은 마음이 가벼운 날 오전에 여는 것이 좋습니다." },
     화: { name: "불(火)", color: "붉은색 · 주황", hex: "#C2543C", num: "2 · 7", dir: "남쪽", place: "볕이 잘 드는 밝은 곳",
       food: "따뜻한 음식, 생강차, 붉은 과일", habit: "사람을 만나는 자리는 밝은 조명 아래에서, 하루 한 번 웃음 크게 짓기",
@@ -194,7 +194,7 @@
       action: "따뜻한 색 옷이나 소품을 곁에 두세요. 감사한 일을 소리 내어 말하는 것이 이 기운을 키웁니다." },
     토: { name: "흙(土)", color: "노랑 · 베이지", hex: "#C9A227", num: "5 · 10", dir: "가까운 곳·중앙", place: "공원, 흙길, 조용한 카페",
       food: "단호박·고구마·잡곡 같은 뿌리 음식", habit: "식사 시간을 정하고, 식후 10분 걷기",
-      relation: "오래된 친구·가족과의 편안한 식사", health: "위장과 소화를 살피고, 저녁은 가볍게 드세요.",
+      relation: "오래된 친구·가족과 편안히 나누는 저녁", health: "위장과 소화를 살피고, 저녁은 가볍게 드세요.",
       action: "공원이나 흙길을 자주 걷고, 노란 소품 하나를 두세요. 약속 시간을 지키는 것이 이 기운을 단단하게 만듭니다." },
     금: { name: "쇠(金)", color: "흰색 · 은색", hex: "#8C97A3", num: "4 · 9", dir: "서쪽", place: "정리된 공간, 조용한 사무실",
       food: "배·무·도라지처럼 목에 좋은 음식", habit: "하루 10분 정리정돈, 물건 하나 버리기",
@@ -202,7 +202,7 @@
       action: "집 안 물건을 비우고 몸에 걸치는 것을 깔끔한 색으로 맞춰 보세요. 정리정돈이 곧 운을 여는 일입니다." },
     수: { name: "물(水)", color: "남색 · 검정", hex: "#2E4A66", num: "1 · 6", dir: "북쪽", place: "강·호수 근처, 조용한 서재",
       food: "물을 자주, 검은콩·미역·생선", habit: "잠들기 전 30분 화면 끄기, 허리와 발 따뜻하게",
-      relation: "말없이 곁을 지켜 주는 사람", health: "허리·신장·수면을 살피고, 밤중 물 마시기를 줄이세요.",
+      relation: "말없이 곁을 지켜 주는 사람과의 조용한 시간", health: "허리·신장·수면을 살피고, 밤중 물 마시기를 줄이세요.",
       action: "물을 자주 마시고 강이나 호수 근처를 걸어 보세요. 새로 배우는 일은 조용한 아침에 하면 잘 붙습니다." }
   };
 
@@ -504,9 +504,10 @@
             var list = [];
             for (var i = 0; i < sj.cycles.length; i++) {
               var c = sj.cycles[i];
+              if (c.ageFrom > 70) continue;
               if (c.tenGod === "정재" || c.tenGod === "편재" || c.tenGod === "정관" || c.tenGod === "편관") list.push(c);
             }
-            out.push(list.length ? list.slice(0, 4).map(function (c) {
+            out.push(list.length ? list.slice(0, 3).map(function (c) {
               return "<b>" + c.ageFrom + "~" + c.ageTo + "세(" + c.yearFrom + "~" + c.yearTo + ")</b> " + c.gz + " · " + c.tenGod;
             }).join("<br>") : "대운에서는 뚜렷하게 크지 않습니다. 대신 일상의 만남과 소개가 중요합니다.");
             out.push("2027년에는 <b>" + monthTxt(goodMonths(sj, 3)) + "</b>에 사람을 만나는 자리가 좋습니다. " + monthTxt(careMonths(sj, 2)) + "에는 감정적인 연락을 피하세요.");
@@ -529,8 +530,14 @@
           t: "잘 맞는 상대, 피할 상대", sub: "오래 가는 인연의 조건",
           p: function (sj) {
             var good = SPX().EL_ORDER.filter(function (e) { return e === sj.yong || e === sj.heui; });
+            var likes = [];
+            if (good.indexOf("목") >= 0) likes.push("생각이 유연하고 함께 자라려는 사람");
+            if (good.indexOf("화") >= 0) likes.push("밝고 표현이 분명한 사람");
+            if (good.indexOf("토") >= 0) likes.push("든든하고 약속을 지키는 사람");
+            if (good.indexOf("금") >= 0) likes.push("정리정돈이 되고 말이 분명한 사람");
+            if (good.indexOf("수") >= 0) likes.push("지혜롭고 조용히 곁을 지켜 주는 사람");
             return [
-              "사주에서 오래 가는 인연은 <b>부족한 기운을 채워 주는 사람</b>입니다. " + nm(sj) + "에게는 " + good.map(em).join(" · ") + "의 기운을 가진 사람이 잘 맞습니다. 구체적으로는 " + (good.indexOf("목") >= 0 ? "생각이 유연하고 성장하는 사람, " : "") + (good.indexOf("화") >= 0 ? "밝고 표현이 분명한 사람, " : "") + (good.indexOf("토") >= 0 ? "든든하고 약속을 지키는 사람, " : "") + (good.indexOf("금") >= 0 ? "정리정돈이 되고 말이 분명한 사람, " : "") + (good.indexOf("수") >= 0 ? "지혜롭고 조용히 곁을 지키는 사람, " : "") + "입니다.",
+              "사주에서 오래 가는 인연은 <b>부족한 기운을 채워 주는 사람</b>입니다. " + nm(sj) + "에게는 " + good.map(em).join(" · ") + "의 기운을 가진 사람이 잘 맞습니다. 구체적으로는 " + likes.join(", ") + "입니다.",
               "피할 상대는 <b>" + em(sj.gisin) + " 기운이 지나친 사람</b>입니다. " + C.luckEl[sj.gisin].health + " 처음엔 끌리지만 시간이 지나면 같은 문제가 반복됩니다.",
               "그리고 " + (sj.strength === "신강" ? "나를 누르려는 사람, 내 자리를 인정하지 않는 사람" : "결정을 미루고 책임을 나에게 미루는 사람") + "은 아무리 정이 가도 오래 못 갑니다.",
               "결혼을 생각한다면 조건보다 <b>대화의 속도</b>를 보세요. 말이 통하면 재물과 환경은 따라옵니다."
@@ -542,7 +549,7 @@
           p: function (sj) {
             var ds = C.dayStem[sj.dayStemName];
             return [
-              ds.love,
+              "관계에서 " + nm(sj) + "은 " + C.tenGod[sj.tgName[sj.tgRank[0]]].love,
               "다툼이 생겼을 때 " + nm(sj) + "은 " + (hasGroup(sj, "gwan") ? "맞는 말로 상대를 누르려는 습관이 있습니다. 이기고 나면 관계가 남지 않는다는 것을 기억하세요." : hasGroup(sj, "sik") ? "감정이 오르면 말이 빨라지고 날카로워집니다. 그 순간 10분만 자리를 비우세요." : "말을 아끼다가 나중에 한 번에 쏟아냅니다. 그때는 이미 상대가 방어하고 있습니다."),
               "관계를 지키는 가장 빠른 방법은 <b>고마움을 말로 남기는 것</b>입니다. " + C.dayBranch[sj.dayBranchName],
               "그리고 한 달에 한 번, 두 사람이 좋아하는 일을 함께 하세요. " + nm(sj) + "에게는 " + C.luckEl[sj.yong].place + " 같은 곳에서의 조용한 시간이 관계를 회복시킵니다."
