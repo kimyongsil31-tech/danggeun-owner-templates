@@ -274,7 +274,7 @@ body.report-body{background:#EDE4D0}
   .chapter__no{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .chapter__tt h2{font-size:17pt}
   .chapter__tt p{font-size:8.5pt}
-  .chapter__lead{font-size:10pt;padding:4mm 5mm;border-left-width:3px;page-break-inside:avoid}
+  .chapter__lead{font-size:10pt;padding:4mm 5mm;border-left-width:3px;page-break-inside:avoid;break-after:avoid;page-break-after:avoid}
   h3,.box__t{page-break-after:avoid;break-after:avoid}
   .box,.elcard,.luckitem,.mcard,.letter,.summary3 li,.won table,.dw table{
     page-break-inside:avoid;break-inside:avoid;
