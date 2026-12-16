@@ -65,15 +65,24 @@
     radial-gradient(56% 26% at 50% 16%, rgba(160,66,42,.22) 0%, rgba(160,66,42,0) 72%),
     radial-gradient(120% 58% at 50% 26%, rgba(22,19,14,.42) 0%, rgba(22,19,14,0) 72%);
 }
+/* 대문 엠블럼 — 정사각 인장 대신 가로로 긴 명패(命 ┃ SOWONDANG).
+   카톡·인스타 인앱 브라우저가 글자를 자동 확대하면 정사각 박스 밖으로 SOWONDANG이 넘쳤으므로,
+   命과 영문을 한 줄로 나란히 두고 박스 폭이 글자에 맞춰 늘어나게 합니다(고정 너비 없음). */
 .hero__seal{
-  width:86px;height:86px;margin:0 auto 16px;border-radius:20px;
-  display:grid;place-items:center;
+  display:inline-flex;align-items:center;justify-content:center;gap:11px;
+  width:auto;height:auto;min-width:150px;padding:11px 22px 11px 18px;margin:0 auto 16px;border-radius:15px;
+  vertical-align:top;flex-shrink:0;white-space:nowrap;
   background:linear-gradient(160deg,#8A2018,#5C100B);color:#FFF2E0;
-  font-family:var(--serif);font-size:30px;font-weight:900;line-height:1.1;
+  font-family:var(--serif);font-size:28px;font-weight:900;line-height:1;
   border:2px solid rgba(217,185,106,.78);
   box-shadow:0 12px 28px rgba(0,0,0,.45), 0 0 0 5px rgba(217,185,106,.06), 0 0 26px rgba(170,68,44,.22);
 }
-.hero__seal small{display:block;font-size:7px;letter-spacing:.08em;opacity:.88;color:#F3E2C2;margin-top:4px;white-space:nowrap}
+.hero__seal small{
+  display:block;flex:0 0 auto;
+  font-family:var(--serif);font-size:10.5px;font-weight:700;line-height:1;
+  letter-spacing:.2em;padding-left:11px;margin:0;border-left:1px solid rgba(217,185,106,.5);
+  opacity:.92;color:#F3E2C2;white-space:nowrap;
+}
 .hero .eyebrow{
   display:inline-block;font-size:14.5px;font-weight:800;letter-spacing:.16em;
   color:#E4C88C;background:rgba(176,137,72,.16);border:1px solid rgba(217,185,106,.26);
@@ -130,8 +139,8 @@
     url("../img/hero-hanji.jpg") center bottom / 136% auto no-repeat,
     #756D5C;
   background-blend-mode:normal,multiply,normal;}
-  .hero__seal{width:62px;height:62px;border-radius:15px;font-size:23px;margin-bottom:10px;border-width:1.5px}
-  .hero__seal small{font-size:5.5px;letter-spacing:.06em;margin-top:2px}
+  .hero__seal{min-width:132px;gap:8px;padding:8px 16px 8px 13px;border-radius:11px;font-size:22px;margin-bottom:10px;border-width:1.5px}
+  .hero__seal small{font-size:8.5px;letter-spacing:.16em;padding-left:8px}
   .hero .eyebrow{font-size:12.5px;padding:5px 13px;letter-spacing:.12em}
   .hero h1{font-size:clamp(25px,7.2vw,32px);line-height:1.28;margin-top:9px}
   .hero .lead{margin-top:8px;font-size:15.5px;line-height:1.58}
@@ -215,16 +224,18 @@
 .pv-chips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
 .pv-chips span{font-size:14.5px;font-weight:800;background:#fff;border:2px solid var(--line);border-radius:999px;padding:6px 12px;color:var(--navy)}
 
-/* 원국표 */
-.pillars{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+/* 원국표 — 4주(년·월·일·시)는 좁은 화면·인앱 큰 글씨에서도 4칸이 모두 화면 안에 들어와야 하므로
+   minmax(0,1fr)로 칸 최소폭을 풀고, 글씨는 clamp로 화면 폭에 맞춰 줄어들게 합니다. */
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:18px}
 .pillar{
-  background:#fff;border:2px solid var(--line-2);border-radius:14px;padding:10px 4px 9px;text-align:center;
+  background:#fff;border:2px solid var(--line-2);border-radius:14px;padding:10px 2px 9px;text-align:center;
+  min-width:0;
 }
-.pillar__cap{font-size:13px;font-weight:800;color:var(--muted);letter-spacing:.02em}
-.pillar__gz{font-family:var(--serif);font-size:31px;font-weight:900;line-height:1.25;letter-spacing:-.02em;margin-top:2px}
-.pillar__ko{font-size:13.5px;font-weight:800;color:var(--ink-soft);margin-top:1px}
-.pillar__tg{font-size:12.5px;font-weight:800;margin-top:5px;padding:2px 0;border-radius:6px;background:#F6F1E5;color:#6B6250}
-.pillar__me{display:inline-block;font-size:11px;font-weight:900;color:#FFF8E9;background:var(--red);border-radius:999px;padding:1px 7px;margin-top:4px}
+.pillar__cap{font-size:clamp(11px,3.4vw,13px);font-weight:800;color:var(--muted);letter-spacing:.02em}
+.pillar__gz{font-family:var(--serif);font-size:clamp(19px,7.2vw,31px);font-weight:900;line-height:1.25;letter-spacing:-.02em;margin-top:2px}
+.pillar__ko{font-size:clamp(11px,3.5vw,13.5px);font-weight:800;color:var(--ink-soft);margin-top:1px}
+.pillar__tg{font-size:clamp(10.5px,3.2vw,12.5px);font-weight:800;margin-top:5px;padding:2px 0;border-radius:6px;background:#F6F1E5;color:#6B6250}
+.pillar__me{display:inline-block;font-size:clamp(9.5px,2.9vw,11px);font-weight:900;color:#FFF8E9;background:var(--red);border-radius:999px;padding:1px 7px;margin-top:4px}
 .pillar.is-me{border-color:#E9C9C0;background:#FFFAF7}
 .el-목{color:#4A7A44}.el-화{color:#B23F2B}.el-토{color:#9A7A20}.el-금{color:#6C7885}.el-수{color:#2A4A6B}
 
