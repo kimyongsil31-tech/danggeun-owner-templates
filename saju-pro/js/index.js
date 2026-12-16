@@ -190,7 +190,7 @@
     var who = sj.input.name ? SP.esc(sj.input.name) + "님" : "고객님";
 
     $("pvHero").innerHTML =
-      '<span class="tag">무료 사주 미리보기</span>' +
+      '<span class="tag">사주 원국 미리보기</span>' +
       "<h3>" + who + "은 <em>" + sj.ilju + "일주</em></h3>" +
       '<p class="who">' + SP.birthText(sj) + "</p>" +
       '<div class="pv-chips"><span>' + ds.image + "</span><span>일간 " + ds.hanja + "(" + EL_KO[sj.dayEl] + ")</span><span>" + sj.strength + "</span><span>" + C.judge60[sj.ilju].title + "</span></div>";
@@ -312,7 +312,7 @@
   /* ---------------- 주문 ---------------- */
   function openOrder(key) {
     if (!state.sj) {
-      toast("먼저 위에서 무료로 내 사주를 확인해 주세요");
+      toast("먼저 위에서 내 사주를 확인해 주세요");
       document.getElementById("preview").scrollIntoView({ behavior: "smooth", block: "start" });
       $("year").focus();
       return;
