@@ -108,7 +108,7 @@
 }
 @media(min-width:640px){.hero__cta{flex-direction:row;justify-content:center}.hero__cta .btn{width:auto;min-width:240px}}
 /* 모바일·카톡 인앱 브라우저: 인장·간격을 다듬어 390×700대 뷰포트에서도
-   첫 CTA("무료로 내 사주 보기 →")까지 첫 화면에 들어오게 맞춥니다. */
+   첫 CTA("내 사주 보기 →")까지 첫 화면에 들어오게 맞춥니다. */
 @media(max-width:559px){
   .topbar__in{padding:7px 14px;gap:10px}
   .brand{gap:8px}
@@ -194,7 +194,7 @@
   .focus-chip,.focus-panel{transition:none}
 }
 
-/* ---------------- 무료 미리보기 ---------------- */
+/* ---------------- 미리보기 ---------------- */
 .preview{margin-top:34px;scroll-margin-top:70px}
 .preview__card{position:relative;overflow:hidden}
 .preview__head{display:flex;gap:12px;align-items:flex-start}
@@ -204,11 +204,6 @@
 }
 .preview__head h2{font-family:var(--serif);font-size:22px;font-weight:900;letter-spacing:-.035em;line-height:1.35}
 .preview__head p{font-size:15px;color:var(--muted);margin-top:4px;line-height:1.55}
-.preview__free{
-  position:absolute;right:-1px;top:0;
-  background:var(--red);color:#fff;font-size:13px;font-weight:900;letter-spacing:.02em;
-  padding:7px 14px;border-radius:0 18px 0 14px;
-}
 
 /* ---------------- 미리보기 결과 ---------------- */
 .pv-result{margin-top:22px;border-top:2px dashed var(--line);padding-top:22px}
