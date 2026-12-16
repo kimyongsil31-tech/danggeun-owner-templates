@@ -2,11 +2,12 @@
    소원당 사주 상담소 — 대표 페이지 · 관리 페이지
    ============================================================ */
 
-/* ---------------- 상단 바 ---------------- */
+/* ---------------- 상단 바 (다크 먹색 고정) ---------------- */
 .topbar{
   position:sticky;top:0;z-index:60;
-  background:rgba(247,242,230,.92);backdrop-filter:blur(8px);
-  border-bottom:1px solid var(--line-2);
+  background:rgba(27,24,19,.94);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(217,185,106,.22);
 }
 .topbar__in{
   max-width:760px;margin:0 auto;padding:10px 18px;
@@ -16,81 +17,128 @@
 .brand__seal{
   width:40px;height:40px;flex:0 0 40px;border-radius:11px;
   display:grid;place-items:center;
-  background:linear-gradient(160deg,#C2452F,#9E2E23);color:#FFF3DE;
+  background:linear-gradient(160deg,#8A2018,#5A100B);color:#FFF2E0;
   font-family:var(--serif);font-size:16px;font-weight:900;line-height:1;
-  border:1.5px solid #F2DCB4;box-shadow:0 4px 10px rgba(174,59,46,.24);
+  border:1.5px solid rgba(217,185,106,.72);box-shadow:0 4px 12px rgba(0,0,0,.35);
   letter-spacing:-.02em;
 }
-.brand__name{font-family:var(--serif);font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.2}
-.brand__sub{display:block;font-family:var(--sans);font-size:11.5px;font-weight:700;color:var(--muted);letter-spacing:.14em;margin-top:2px}
+.brand__name{font-family:var(--serif);font-size:19px;font-weight:900;letter-spacing:-.03em;line-height:1.2;color:#F5F0E6}
+.brand__sub{display:block;font-family:var(--sans);font-size:11.5px;font-weight:700;color:#BBAE94;letter-spacing:.14em;margin-top:2px}
 .topbar__cta{
-  flex:0 0 auto;font-size:15.5px;font-weight:800;color:#FFF8E9;
-  background:linear-gradient(160deg,#C08A3E,#A4702C);
-  border-radius:999px;padding:10px 16px;box-shadow:0 6px 14px rgba(160,112,44,.24);
+  flex:0 0 auto;font-size:15.5px;font-weight:800;color:#FFF5E4;white-space:nowrap;
+  background:linear-gradient(160deg,#4A2B19,#26110A);
+  border:1px solid rgba(217,185,106,.42);
+  border-radius:999px;padding:10px 16px;
+  box-shadow:0 6px 16px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,225,170,.10);
 }
 
-/* ---------------- 히어로 ---------------- */
+/* ---------------- 히어로 (다크 먹색 대문) ---------------- */
 .hero{
-  position:relative;padding:36px 18px 40px;text-align:center;max-width:760px;margin:0 auto;
-  isolation:isolate;
+  position:relative;padding:40px 18px 42px;text-align:center;max-width:760px;margin:0 auto;
+  isolation:isolate;color:#F5F0E6;
 }
-/* 한지·수묵 산수 배경 — 화면 폭 전체로 깔고,
-   위쪽은 밝은 한지 여백을 남겨 글씨를 또렷하게, 아래쪽은 본문 한지색으로 자연스럽게 잇습니다. */
+/* 어두운 먹색 바탕 — 아래쪽은 수묵 산수(hero-hanji.jpg)를 어둡게 블렌딩해 은은하게 비칩니다.
+   위쪽은 먹색 그대로 두어 밝은 글씨가 또렷하게 읽히게 합니다. */
 .hero::before{
   content:"";position:absolute;left:50%;top:0;z-index:-2;
   width:100vw;height:100%;transform:translateX(-50%);
   background:
     linear-gradient(180deg,
-      rgba(247,242,230,.97) 0%,
-      rgba(248,243,232,.90) 18%,
-      rgba(250,246,236,.66) 44%,
-      rgba(249,245,234,.60) 72%,
-      rgba(247,242,230,.92) 92%,
-      var(--hanji) 100%),
-    url("../img/hero-hanji.jpg") center 72% / cover no-repeat;
+      #1C1914 0%,
+      #1F1C16 34%,
+      rgba(31,28,22,.95) 52%,
+      rgba(30,27,21,.72) 64%,
+      rgba(29,26,20,.34) 76%,
+      rgba(28,25,19,.08) 88%,
+      rgba(27,24,18,.16) 100%),
+    url("../img/hero-hanji.jpg") center bottom / cover no-repeat,
+    #756D5C;
+  background-blend-mode:normal,multiply,normal;
+  box-shadow:0 14px 30px rgba(18,15,10,.26);
 }
-/* 가운데 글씨 뒤만 한 번 더 밝게 (산수는 가장자리로 보이게) */
+/* 인장 뒤 은은한 온기 + 가운데 글씨 가독성을 위한 어두운 중심 */
 .hero::after{
   content:"";position:absolute;left:50%;top:0;z-index:-1;
   width:100vw;height:100%;transform:translateX(-50%);pointer-events:none;
-  background:radial-gradient(118% 58% at 50% 30%, rgba(255,252,245,.90) 0%, rgba(255,252,245,.52) 56%, rgba(255,252,245,0) 100%);
+  background:
+    radial-gradient(56% 26% at 50% 16%, rgba(160,66,42,.22) 0%, rgba(160,66,42,0) 72%),
+    radial-gradient(120% 58% at 50% 26%, rgba(22,19,14,.42) 0%, rgba(22,19,14,0) 72%);
 }
 .hero__seal{
   width:86px;height:86px;margin:0 auto 16px;border-radius:20px;
   display:grid;place-items:center;
-  background:linear-gradient(160deg,#C2452F,#9E2E23);color:#FFF3DE;
+  background:linear-gradient(160deg,#8A2018,#5C100B);color:#FFF2E0;
   font-family:var(--serif);font-size:30px;font-weight:900;line-height:1.1;
-  border:2px solid #F2DCB4;box-shadow:0 12px 26px rgba(174,59,46,.28);
+  border:2px solid rgba(217,185,106,.78);
+  box-shadow:0 12px 28px rgba(0,0,0,.45), 0 0 0 5px rgba(217,185,106,.06), 0 0 26px rgba(170,68,44,.22);
 }
-.hero__seal small{display:block;font-size:7px;letter-spacing:.08em;opacity:.85;margin-top:4px;white-space:nowrap}
+.hero__seal small{display:block;font-size:7px;letter-spacing:.08em;opacity:.88;color:#F3E2C2;margin-top:4px;white-space:nowrap}
+.hero .eyebrow{
+  display:inline-block;font-size:14.5px;font-weight:800;letter-spacing:.16em;
+  color:#E4C88C;background:rgba(176,137,72,.16);border:1px solid rgba(217,185,106,.26);
+  border-radius:999px;padding:6px 16px;
+}
 .hero h1{
   font-family:var(--serif);font-size:clamp(28px,7.8vw,40px);font-weight:900;
-  line-height:1.32;letter-spacing:-.045em;margin-top:14px;
+  line-height:1.32;letter-spacing:-.045em;margin-top:14px;color:#F5F0E6;
+  text-shadow:0 2px 14px rgba(0,0,0,.28);
 }
-.hero h1 em{font-style:normal;color:var(--red)}
-.hero .lead{margin-top:14px;font-size:18px;color:var(--ink-soft);line-height:1.68}
+.hero h1 em{font-style:normal;color:#E59582}
+.hero .lead{margin-top:14px;font-size:18px;color:#DDD6C8;line-height:1.68}
+.hero .lead b{color:#FFFFFF;font-weight:800}
 .hero .hero__badges{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:20px}
 .hero .hero__badges span{
-  font-size:15.5px;font-weight:800;color:var(--navy);
-  background:#fff;border:2px solid var(--line);border-radius:999px;padding:9px 14px;
-  box-shadow:0 3px 10px rgba(58,48,28,.07);
+  font-size:15.5px;font-weight:800;color:#F0E9DC;
+  background:rgba(20,19,17,.55);border:1px solid rgba(217,185,106,.48);border-radius:999px;padding:9px 14px;
+  box-shadow:0 3px 10px rgba(0,0,0,.22);
 }
-.hero .hero__badges span.is-key{background:var(--red-soft);border-color:#F0CFC6;color:var(--red)}
+.hero .hero__badges span.is-key{background:rgba(142,36,28,.22);border-color:rgba(233,153,138,.58);color:#FFAEA0}
 .hero__cta{display:flex;flex-direction:column;gap:10px;margin-top:22px}
 .hero__cta .btn{width:100%}
+.hero .btn--red{
+  background:linear-gradient(160deg,#9E2A22,#8E241C);color:#FFF6EA;
+  border:1px solid rgba(255,180,160,.12);
+  box-shadow:0 10px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,200,170,.14);
+}
+.hero .btn--ghost{
+  background:rgba(26,24,21,.62);color:#F7F1E5;
+  border:1.5px solid rgba(217,185,106,.55);
+  box-shadow:0 6px 16px rgba(0,0,0,.25);
+}
 @media(min-width:640px){.hero__cta{flex-direction:row;justify-content:center}.hero__cta .btn{width:auto;min-width:240px}}
+/* 모바일·카톡 인앱 브라우저: 인장·간격을 다듬어 390×700대 뷰포트에서도
+   첫 CTA("무료로 내 사주 보기 →")까지 첫 화면에 들어오게 맞춥니다. */
 @media(max-width:559px){
-  .hero{padding:28px 18px 34px}
+  .topbar__in{padding:7px 14px;gap:10px}
+  .brand{gap:8px}
+  .brand__seal{width:34px;height:34px;flex:0 0 34px;border-radius:9px;font-size:13.5px}
+  .brand__name{font-size:17px}
+  .brand__sub{font-size:10.5px;letter-spacing:.1em;margin-top:1px}
+  .topbar__cta{font-size:14px;padding:8px 14px}
+
+  .hero{padding:18px 16px 26px}
   .hero::before{background:
     linear-gradient(180deg,
-      rgba(247,242,230,.99) 0%,
-      rgba(248,243,232,.96) 28%,
-      rgba(250,246,236,.86) 48%,
-      rgba(249,245,234,.34) 66%,
-      rgba(249,245,234,.04) 82%,
-      rgba(247,242,230,.28) 95%,
-      var(--hanji) 100%),
-    url("../img/hero-hanji.jpg") center bottom / 128% auto no-repeat;}
+      #1C1914 0%,
+      #1F1C16 32%,
+      rgba(31,28,22,.94) 48%,
+      rgba(30,27,21,.68) 61%,
+      rgba(29,26,20,.32) 74%,
+      rgba(28,25,19,.08) 86%,
+      rgba(27,24,18,.16) 100%),
+    url("../img/hero-hanji.jpg") center bottom / 136% auto no-repeat,
+    #756D5C;
+  background-blend-mode:normal,multiply,normal;}
+  .hero__seal{width:62px;height:62px;border-radius:15px;font-size:23px;margin-bottom:10px;border-width:1.5px}
+  .hero__seal small{font-size:5.5px;letter-spacing:.06em;margin-top:2px}
+  .hero .eyebrow{font-size:12.5px;padding:5px 13px;letter-spacing:.12em}
+  .hero h1{font-size:clamp(25px,7.2vw,32px);line-height:1.28;margin-top:9px}
+  .hero .lead{margin-top:8px;font-size:15.5px;line-height:1.58}
+  .hero .hero__badges{margin-top:12px;gap:6px}
+  .hero .hero__badges span{font-size:13.5px;padding:6px 11px}
+  .hero__cta{margin-top:14px;gap:8px}
+  .hero .btn{padding:14px 18px;font-size:17.5px;border-radius:14px}
+  .preview{scroll-margin-top:58px}
 }
 
 /* ---------------- 상담사 소개 ---------------- */
