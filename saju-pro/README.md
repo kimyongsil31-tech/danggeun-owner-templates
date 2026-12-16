@@ -22,7 +22,7 @@
 | `reviews` | 후기. `sample: true`는 화면 확인용 「예시」 표시가 붙습니다 |
 | `faq` | 자주 묻는 질문 |
 | `business` | 사업자 정보(전자상거래 표시사항). 비우면 화면에 나오지 않습니다 |
-| `orderMail` | **주문 자동 접수** — 고객이 [신청하고 결제하기]를 누르면 주문 내역이 대표님 메일로 자동 발송됩니다. `to`를 비우면 `contact.email`로 갑니다. 끄려면 `enabled: false` |
+| `orderMail` | **주문 자동 접수** — 고객이 [신청하고 결제하기]를 누르면 주문 내역이 대표님 메일(`contact.email`)로 자동 발송됩니다. 무료 중계 web3forms의 공개 키(`accessKey`)를 씁니다. 끄려면 `enabled: false` |
 
 > 고친 뒤에는 `index.html`·`report.html`·`admin.html` 아래쪽 `config.js?v=20261216m`의 **날짜를 하루 올려** 주세요.
 > 휴대폰·카톡이 예전 파일을 기억하고 있어서, 날짜를 바꿔야 새 설정이 보입니다.
