@@ -437,7 +437,7 @@
       return;
     }
     function ok() {
-      mailNote("주문 내역이 대표님께 전달되었습니다. 입금을 확인하는 대로 리포트를 보내 드립니다.", "ok");
+      mailNote("주문 내역이 대표님께 전달되었습니다. 입금을 확인하는 대로 정밀 사주 PDF 파일을 보내 드립니다.", "ok");
     }
     function fail(detail) {
       mailNote("자동 전달이 지연되고 있습니다. 아래 [메일로 보내기]를 한 번 눌러 주세요. (주문 정보를 복사해 카톡으로 보내셔도 됩니다)", "fail", detail);
@@ -533,7 +533,7 @@
       '<div class="wait">' +
       '<div class="wait__ok" aria-hidden="true">✓</div>' +
       "<h2>주문이 접수되었습니다</h2>" +
-      '<p class="lead">아래 계좌로 입금해 주시면 확인 후 리포트를 보내 드립니다.</p>' +
+      '<p class="lead">아래 계좌로 입금해 주시면, 입금을 확인한 뒤 정밀 사주 PDF 파일을 보내 드립니다.</p>' +
       '<p class="wait__auto" id="autoMailNote">주문 내역을 대표님께 전달하고 있습니다…</p>' +
       '<div class="pay-card"><dl>' +
       '<div class="pay-card__row"><dt>주문번호</dt><dd>' + esc(o.o) + "</dd></div>" +
