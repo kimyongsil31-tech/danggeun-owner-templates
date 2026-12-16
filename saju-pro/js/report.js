@@ -357,7 +357,7 @@
     return chapter(6, "10년 대운의 흐름", "인생의 판이 바뀌는 시기", "사람의 운은 10년마다 큰 판이 바뀝니다. 지금 어느 판에 서 있는지 알면, 지금 무엇을 준비해야 하는지도 보입니다.", body);
   }
 
-  /* ---------------- 7장 : 2027 월별 ---------------- */
+  /* ---------------- 7장 : 1~12월 월별 ---------------- */
   function ch7(o, sj) {
     var top = goodMonths(sj, 3), care = careMonths(sj, 2);
     var topIds = top.map(function (m) { return m.m; });
@@ -379,19 +379,19 @@
         "</div></div>";
     }).join("");
 
-    var body = box("2027년은 어떤 해인가", "歲", prose([
-      "2027년은 <b>정미년(丁未年)</b>. 천간 정(丁)은 따뜻한 불, 지지 미(未)는 마른 흙입니다. " + (sj.input.name ? esc(sj.input.name) + "님" : "고객님") + "의 일간 " + sj.dayStemName + "(" + C.dayStem[sj.dayStemName].hanja + ")에게 이 해의 천간은 <b>" + sj.seun2027.tenGod + "</b>입니다.",
+    var body = box("다가오는 한 해는 어떤 해인가", "歲", prose([
+      "다가오는 한 해는 <b>정미년(丁未年)</b>. 천간 정(丁)은 따뜻한 불, 지지 미(未)는 마른 흙입니다. " + (sj.input.name ? esc(sj.input.name) + "님" : "고객님") + "의 일간 " + sj.dayStemName + "(" + C.dayStem[sj.dayStemName].hanja + ")에게 이 해의 천간은 <b>" + sj.seun2027.tenGod + "</b>입니다.",
       C.tenGod[sj.seun2027.tenGod].nature,
       "한 해의 기운은 <b>" + C.monthByGod[sj.seun2027.tenGod].title.replace(/달$/, "해") + "</b>입니다. " + C.monthByGod[sj.seun2027.tenGod].body.replace(/달입니다/g, "흐름입니다") + " 아래 12달을 보면 어느 달에 밀고 어느 달에 쉬어야 하는지 분명해집니다."
     ])) +
       box("1월 ~ 12월 상세 운세", "曆", '<div class="months">' + cards + "</div>" +
         '<div class="months__legend"><span>점수는 내 사주와 그 달의 기운을 견준 상대값입니다</span><span>좋은 날 = 내 일지와 합이 되는 날</span><span>조심 = 부딪히는 날</span></div>') +
-      box("2027년 사용법", "策", prose([
+      box("한 해 사용법", "策", prose([
         "가장 좋은 달은 <b>" + monthTxt(top) + "</b>, 조심할 달은 <b>" + monthTxt(care) + "</b>입니다. 계약·이사·면접·큰 지출은 점수가 높은 달에, 정리와 점검은 낮은 달에 두세요.",
-        "2027년의 세운은 " + sj.seun2027.tenGod + "입니다. " + C.tenGod[sj.seun2027.tenGod].money,
+        "한 해의 세운은 " + sj.seun2027.tenGod + "입니다. " + C.tenGod[sj.seun2027.tenGod].money,
         "달의 길일·주의일은 내 일지와 그날 일진의 합·충을 기준으로 골랐습니다. 결혼·이사처럼 큰일은 상담소에 한 번 더 확인하시길 권합니다."
       ]));
-    return chapter(7, "2027 정미년 12달", "달마다 무엇이 열리고 닫히는가", "한 해의 흐름은 12개의 달로 이루어집니다. 좋은 달에 밀고, 조심할 달에 쉬는 것만으로 한 해가 달라집니다.", body);
+    return chapter(7, "1~12월 월별 흐름", "달마다 무엇이 열리고 닫히는가", "한 해의 흐름은 12개의 달로 이루어집니다. 좋은 달에 밀고, 조심할 달에 쉬는 것만으로 한 해가 달라집니다.", body);
   }
 
   /* ---------------- 8장 : 개운 ---------------- */
