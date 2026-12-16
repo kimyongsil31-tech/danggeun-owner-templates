@@ -112,7 +112,7 @@
       "입금 계좌 : " + acc,
       "",
       "입금하신 뒤 이 대화에 ‘입금했습니다’라고 한 줄만 남겨 주세요.",
-      CFG.delivery.turnaround + "에 리포트 링크와 PDF를 보내 드립니다.",
+      CFG.delivery.turnaround + "에 정밀 사주 PDF 파일을 보내 드립니다.",
       "",
       CFG.contact.hours
     ].join("\n");
