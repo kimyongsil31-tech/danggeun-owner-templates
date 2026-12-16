@@ -374,6 +374,105 @@
     return lines.join("\n");
   }
 
+  /* ---------------- 주문 자동 접수 (대표님 메일) ----------------
+     고객이 '신청하고 결제하기'를 누르면 주문 내역을 백그라운드에서
+     대표님 메일로 보냅니다. 실패해도 주문 완료 모달은 그대로 뜹니다. */
+  function mailTarget() {
+    var om = CFG.orderMail || {};
+    if (om.enabled === false) return "";
+    var to = om.to || (CFG.contact && CFG.contact.email) || "";
+    if (!to) return "";
+    var base = om.endpoint || "https://formsubmit.co/ajax/";
+    return /\/$/.test(base) ? base + to : base + "/" + to;
+  }
+
+  function mailNote(msg, kind, detail) {
+    var el = $("autoMailNote");
+    if (!el) return;
+    el.textContent = msg + (CFG._ownerView && detail ? " (" + detail + ")" : "");
+    el.className = "wait__auto" + (kind ? " is-" + kind : "");
+  }
+
+  function orderMailFields(o) {
+    var p = productByKey(o.p);
+    var inp = {
+      name: o.n, solar: o.cal === "solar", leap: !!o.leap,
+      y: o.y, m: o.m, d: o.d, hourIdx: o.h, gender: o.g
+    };
+    var sj = SP.compute(inp);
+    var d = new Date(o.t || Date.now());
+    var when = d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " +
+      SP.pad2(d.getHours()) + ":" + SP.pad2(d.getMinutes());
+    return {
+      _subject: "[주문] " + o.o + " · " + p.name + " · " + (o.n || "이름 없음"),
+      _replyto: o.e,
+      _captcha: "false",
+      "주문번호": o.o,
+      "상품": p.name + " · " + won(priceOf(p)),
+      "고객 이름": (o.n || "(이름 없음)") + " · " + (o.g === "f" ? "여성" : "남성"),
+      "생년월일시": SP.birthText(sj),
+      "email": o.e,
+      "카톡 닉네임": o.k || "(비어 있음 · 이메일로 전달)",
+      "가장 궁금한 고민": o.c || "(적지 않음)",
+      "주문 시각": when,
+      "주문 코드 (admin.html 에 붙여넣기)": SP.encodeOrder(o)
+    };
+  }
+
+  function mailForm(fields) {
+    var out = [];
+    for (var k in fields) {
+      if (Object.prototype.hasOwnProperty.call(fields, k)) {
+        out.push(encodeURIComponent(k) + "=" + encodeURIComponent(fields[k] == null ? "" : String(fields[k])));
+      }
+    }
+    return out.join("&");
+  }
+
+  function sendOrderMail(o) {
+    var url = mailTarget();
+    if (!url) {
+      mailNote("주문 내역을 아래 [메일로 보내기]로 한 번 보내 주세요.", "fail");
+      return;
+    }
+    mailNote("주문 내역을 대표님께 전달하고 있습니다…", "");
+    var payload;
+    try { payload = mailForm(orderMailFields(o)); } catch (e) {
+      mailNote("자동 전달이 되지 않았습니다. 아래 [메일로 보내기]를 한 번 눌러 주세요.", "fail");
+      return;
+    }
+    function ok() {
+      mailNote("주문 내역이 대표님께 전달되었습니다. 입금을 확인하는 대로 리포트를 보내 드립니다.", "ok");
+    }
+    function fail(detail) {
+      mailNote("자동 전달이 지연되고 있습니다. 아래 [메일로 보내기]를 한 번 눌러 주세요. (주문 정보를 복사해 카톡으로 보내셔도 됩니다)", "fail", detail);
+    }
+    function run() {
+      return fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", "Accept": "application/json" },
+        body: payload,
+        keepalive: true
+      }).then(function (r) {
+        return r.text().then(function (t) {
+          return { status: r.status, httpOk: r.ok, text: t };
+        });
+      });
+    }
+    try {
+      run().then(function (res) {
+        var j = null;
+        try { j = JSON.parse(res.text); } catch (e) { /* JSON 아님(차단·오류 페이지) */ }
+        if (res.httpOk && j && String(j.success) === "true") { ok(); return; }
+        fail("HTTP " + res.status + (j && j.message ? " · " + String(j.message).slice(0, 90) : ""));
+      }).catch(function (err) {
+        fail("전송 오류: " + (err && err.message ? String(err.message).slice(0, 80) : "network"));
+      });
+    } catch (e) {
+      fail("전송 오류");
+    }
+  }
+
   function submitOrder() {
     clearErr($("orderErr"));
     if (!state.sj) { toast("사주를 먼저 확인해 주세요"); return; }
@@ -411,6 +510,7 @@
     } catch (e) { /* 저장 실패해도 주문은 계속 */ }
 
     renderWait(o);
+    sendOrderMail(o);
   }
 
   function renderWait(o) {
@@ -441,7 +541,8 @@
       '<div class="wait">' +
       '<div class="wait__ok" aria-hidden="true">✓</div>' +
       "<h2>주문이 접수되었습니다</h2>" +
-      '<p class="lead">아래 계좌로 입금하신 뒤, <b>주문 정보를 복사해</b> 카톡이나 메일로 보내 주세요.<br>입금을 확인하면 리포트 링크와 PDF를 보내 드립니다.</p>' +
+      '<p class="lead">아래 계좌로 입금해 주시면 확인 후 리포트를 보내 드립니다.</p>' +
+      '<p class="wait__auto" id="autoMailNote">주문 내역을 대표님께 전달하고 있습니다…</p>' +
       '<div class="pay-card"><dl>' +
       '<div class="pay-card__row"><dt>주문번호</dt><dd>' + esc(o.o) + "</dd></div>" +
       '<div class="pay-card__row"><dt>상품</dt><dd>' + esc(p.name) + "</dd></div>" +

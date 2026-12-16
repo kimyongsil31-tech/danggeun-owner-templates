@@ -527,7 +527,9 @@ window.SP = (function () {
   function encodeOrder(o) { return "SP1." + toB64Url(JSON.stringify(o)); }
   function decodeOrder(code) {
     if (!code) return null;
-    var m = String(code).match(/SP1\.([A-Za-z0-9\-_]+)/);
+    /* 메일·카톡에서 줄이 바뀌거나 띄어쓰기가 끼어도 읽히도록 공백류를 먼저 지운다 */
+    var compact = String(code).replace(/[\s\u200b-\u200d\ufeff]+/g, "");
+    var m = compact.match(/SP1\.([A-Za-z0-9\-_]+)/);
     if (!m) return null;
     try { return JSON.parse(fromB64Url(m[1])); } catch (e) { return null; }
   }
