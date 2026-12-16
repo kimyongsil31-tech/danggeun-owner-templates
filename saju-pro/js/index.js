@@ -376,14 +376,15 @@
 
   /* ---------------- 주문 자동 접수 (대표님 메일) ----------------
      고객이 '신청하고 결제하기'를 누르면 주문 내역을 백그라운드에서
-     대표님 메일로 보냅니다. 실패해도 주문 완료 모달은 그대로 뜹니다. */
-  function mailTarget() {
+     대표님 메일로 보냅니다(web3forms 무료 중계). 실패해도 주문 완료
+     모달·복사·수동 메일 버튼은 그대로 동작합니다. */
+  function mailConfig() {
     var om = CFG.orderMail || {};
-    if (om.enabled === false) return "";
-    var to = om.to || (CFG.contact && CFG.contact.email) || "";
-    if (!to) return "";
-    var base = om.endpoint || "https://formsubmit.co/ajax/";
-    return /\/$/.test(base) ? base + to : base + "/" + to;
+    if (om.enabled === false) return null;
+    var url = om.endpoint || "https://api.web3forms.com/submit";
+    var key = om.accessKey || "";
+    if (!url || !key) return null;
+    return { url: url, key: key, from: om.fromName || (CFG.brand && CFG.brand.name) || "주문 접수" };
   }
 
   function mailNote(msg, kind, detail) {
@@ -393,51 +394,45 @@
     el.className = "wait__auto" + (kind ? " is-" + kind : "");
   }
 
-  function orderMailFields(o) {
+  function orderMailFields(o, mc) {
     var p = productByKey(o.p);
     var inp = {
       name: o.n, solar: o.cal === "solar", leap: !!o.leap,
       y: o.y, m: o.m, d: o.d, hourIdx: o.h, gender: o.g
     };
     var sj = SP.compute(inp);
-    var d = new Date(o.t || Date.now());
-    var when = d.getFullYear() + "년 " + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " +
-      SP.pad2(d.getHours()) + ":" + SP.pad2(d.getMinutes());
+    var dt = new Date(o.t || Date.now());
+    var when = dt.getFullYear() + "년 " + (dt.getMonth() + 1) + "월 " + dt.getDate() + "일 " +
+      SP.pad2(dt.getHours()) + ":" + SP.pad2(dt.getMinutes());
+    var code = SP.encodeOrder(o);
     return {
-      _subject: "[주문] " + o.o + " · " + p.name + " · " + (o.n || "이름 없음"),
-      _replyto: o.e,
-      _captcha: "false",
+      access_key: mc.key,
+      subject: "[주문] " + o.o + " · " + p.name + " · " + (o.n || "이름 없음"),
+      from_name: mc.from,
+      replyto: o.e,
+      email: o.e,
+      name: (o.n || "(이름 없음)") + " · " + (o.g === "f" ? "여성" : "남성"),
       "주문번호": o.o,
       "상품": p.name + " · " + won(priceOf(p)),
-      "고객 이름": (o.n || "(이름 없음)") + " · " + (o.g === "f" ? "여성" : "남성"),
       "생년월일시": SP.birthText(sj),
-      "email": o.e,
+      "받는 이메일": o.e,
       "카톡 닉네임": o.k || "(비어 있음 · 이메일로 전달)",
       "가장 궁금한 고민": o.c || "(적지 않음)",
       "주문 시각": when,
-      "주문 코드 (admin.html 에 붙여넣기)": SP.encodeOrder(o)
+      "주문 코드 (admin.html 에 붙여넣기)": code,
+      botcheck: ""
     };
   }
 
-  function mailForm(fields) {
-    var out = [];
-    for (var k in fields) {
-      if (Object.prototype.hasOwnProperty.call(fields, k)) {
-        out.push(encodeURIComponent(k) + "=" + encodeURIComponent(fields[k] == null ? "" : String(fields[k])));
-      }
-    }
-    return out.join("&");
-  }
-
   function sendOrderMail(o) {
-    var url = mailTarget();
-    if (!url) {
+    var mc = mailConfig();
+    if (!mc) {
       mailNote("주문 내역을 아래 [메일로 보내기]로 한 번 보내 주세요.", "fail");
       return;
     }
     mailNote("주문 내역을 대표님께 전달하고 있습니다…", "");
-    var payload;
-    try { payload = mailForm(orderMailFields(o)); } catch (e) {
+    var fields, payload;
+    try { fields = orderMailFields(o, mc); payload = JSON.stringify(fields); } catch (e) {
       mailNote("자동 전달이 되지 않았습니다. 아래 [메일로 보내기]를 한 번 눌러 주세요.", "fail");
       return;
     }
@@ -447,30 +442,27 @@
     function fail(detail) {
       mailNote("자동 전달이 지연되고 있습니다. 아래 [메일로 보내기]를 한 번 눌러 주세요. (주문 정보를 복사해 카톡으로 보내셔도 됩니다)", "fail", detail);
     }
-    function run() {
-      return fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8", "Accept": "application/json" },
-        body: payload,
-        keepalive: true
-      }).then(function (r) {
-        return r.text().then(function (t) {
-          return { status: r.status, httpOk: r.ok, text: t };
-        });
-      });
-    }
-    try {
-      run().then(function (res) {
-        var j = null;
-        try { j = JSON.parse(res.text); } catch (e) { /* JSON 아님(차단·오류 페이지) */ }
-        if (res.httpOk && j && String(j.success) === "true") { ok(); return; }
-        fail("HTTP " + res.status + (j && j.message ? " · " + String(j.message).slice(0, 90) : ""));
-      }).catch(function (err) {
-        fail("전송 오류: " + (err && err.message ? String(err.message).slice(0, 80) : "network"));
-      });
-    } catch (e) {
-      fail("전송 오류");
-    }
+    var ctrl = null, timer = null;
+    try { ctrl = new AbortController(); } catch (e) { ctrl = null; }
+    if (ctrl) timer = setTimeout(function () { try { ctrl.abort(); } catch (e) {} }, 12000);
+    var opts = {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      body: payload
+    };
+    if (ctrl) opts.signal = ctrl.signal;
+    fetch(mc.url, opts).then(function (r) {
+      return r.text().then(function (t) { return { status: r.status, httpOk: r.ok, text: t }; });
+    }).then(function (res) {
+      clearTimeout(timer);
+      var j = null;
+      try { j = JSON.parse(res.text); } catch (e) { /* JSON 아님 */ }
+      if (res.httpOk && j && (j.success === true || String(j.success) === "true")) { ok(); return; }
+      fail("HTTP " + res.status + (j && j.message ? " · " + String(j.message).slice(0, 80) : ""));
+    }).catch(function (err) {
+      clearTimeout(timer);
+      fail("전송 오류: " + (err && err.name === "AbortError" ? "응답 없음(12초)" : (err && err.message ? String(err.message).slice(0, 60) : "network")));
+    });
   }
 
   function submitOrder() {
