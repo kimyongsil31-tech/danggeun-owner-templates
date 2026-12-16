@@ -239,7 +239,7 @@
           ". 년주 " + (sj.pillars.y.tenGod) + " · 월주 " + sj.pillars.m.tenGod + " · 일지 " + sj.pillars.d.tenGodMain + ". 12운성 — 일지 " + sj.pillars.d.stage.key + ", 월지 " + sj.pillars.m.stage.key + ". 신살 — " + (ss.length ? ss.join(", ") : "두드러진 신살 없음") + "." },
       { t: "60갑자 일주론 — " + sj.ilju + "일주", ic: "柱", b: C.judge60[sj.ilju].body },
       { t: "용신 · 희신과 개운 처방", ic: "運", b: "이 사주의 용신은 " + EL_KO[sj.yong] + " 기운입니다. " + sj.yongWhy + " 행운의 색 " + C.luckEl[sj.yong].color + ", 숫자 " + C.luckEl[sj.yong].num + ", 방위 " + C.luckEl[sj.yong].dir + "." },
-      { t: "10년 대운과 2027년 12달", ic: "曆", b: "지금 " + sj.ageNow + "세, " + sj.curCycle.gz + " 대운(" + sj.curCycle.tenGod + "). 2027년은 " + sj.seun2027.tenGod + "의 해. 좋은 달 " + sj.months2027.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 3).sort(function (a, b) { return a.m - b.m; }).map(function (m) { return m.m + "월"; }).join("·") + ". 달마다 점수와 길일·주의일까지 리포트에 담깁니다." }
+      { t: "10년 대운과 12달 월별 흐름", ic: "曆", b: "지금 " + sj.ageNow + "세, " + sj.curCycle.gz + " 대운(" + sj.curCycle.tenGod + "). 다가오는 한 해는 " + sj.seun2027.tenGod + "의 해. 좋은 달 " + sj.months2027.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 3).sort(function (a, b) { return a.m - b.m; }).map(function (m) { return m.m + "월"; }).join("·") + ". 달마다 점수와 길일·주의일까지 리포트에 담깁니다." }
     ];
     $("pvLocks").innerHTML = locks.map(function (l) {
       return '<div class="lock-card"><div class="lock-card__t"><span aria-hidden="true">' + l.ic + "</span>" + l.t + '</div><span class="lock-card__badge">리포트에서</span><div class="lock-card__blur">' + l.b + "</div></div>";

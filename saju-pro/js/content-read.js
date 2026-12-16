@@ -224,7 +224,7 @@
       재물: function (sj) {
         return [
           "재물 고민은 <b>들어오는 돈의 크기</b>보다 <b>새는 자리</b>를 먼저 보는 것이 답입니다. " + nm(sj) + "의 사주는 " + em(sj.yong) + " 기운이 용신이고, " + (hasGroup(sj, "jae") ? "재성(" + (countGroup(sj, "jae")) + "개)이 이미 자리하고 있어 벌 수 있는 힘은 있습니다." : "재성이 뚜렷하지 않아 스스로 벌어야 재물이 붙는 구조입니다.") + " 지금 필요한 것은 수입을 늘리는 일이 아니라 들어온 돈의 일부를 <b>손대지 않는 통장</b>으로 먼저 옮기는 습관입니다.",
-          "2027년에는 " + monthTxt(goodMonths(sj, 3)) + "에 돈의 흐름이 좋고, " + monthTxt(careMonths(sj, 2)) + "에는 큰 지출과 보증을 피하는 것이 좋습니다. 큰돈이 보이는 달일수록 결정을 하루 묵히세요.",
+          "한 해에는 " + monthTxt(goodMonths(sj, 3)) + "에 돈의 흐름이 좋고, " + monthTxt(careMonths(sj, 2)) + "에는 큰 지출과 보증을 피하는 것이 좋습니다. 큰돈이 보이는 달일수록 결정을 하루 묵히세요.",
           "돈이 급할수록 지인과의 돈거래·보증은 멀리하세요. " + nm(sj) + "의 팔자는 사람 때문에 재물이 나가는 자리가 있습니다. 문서로 남기지 않은 돈은 돌아오지 않는다고 생각하시면 됩니다."
         ];
       },
@@ -232,7 +232,7 @@
         return [
           "사업은 <b>내 사주가 감당할 수 있는 크기</b>에서 시작해야 오래갑니다. " + nm(sj) + "은 " + sj.strength + " 사주로, " + (sj.strength === "신강" ? "기운이 넘쳐 밀고 나가는 힘은 좋지만 사람을 써서 굴리는 힘을 먼저 길러야 합니다." : "기운이 여려 혼자 다 짊어지면 오래 못 갑니다. 믿을 사람 한 명과 역할을 나누는 것이 사업의 첫 조건입니다."),
           "업종은 " + sj.tgName[sj.tgRank[0]] + "의 결에 맞는 쪽, 곧 " + ({ bi: "동업보다 1인 체제, 사람을 모으는 강의·모임", sik: "내 재능을 파는 요식·교육·콘텐츠", jae: "돈이 도는 유통·영업·무역", gwan: "규율과 신뢰가 중요한 전문 서비스", in: "전문성과 지식이 무기인 자문·연구·교육" })[sj.tgRank[0]] + " 쪽이 맞습니다.",
-          "2027년에 크게 벌이기보다 " + monthTxt(goodMonths(sj, 2)) + "에 손님과 구조를 점검하고, " + monthTxt(careMonths(sj, 2)) + "에는 확장을 멈추세요. 동업은 반드시 지분과 몫을 문서로 남기세요."
+          "한 해에 크게 벌이기보다 " + monthTxt(goodMonths(sj, 2)) + "에 손님과 구조를 점검하고, " + monthTxt(careMonths(sj, 2)) + "에는 확장을 멈추세요. 동업은 반드시 지분과 몫을 문서로 남기세요."
         ];
       },
       일: function (sj) {
@@ -296,7 +296,7 @@
     general: function (sj) {
       return [
         "지금 " + nm(sj) + "에게 필요한 것은 새로운 것을 더하는 일이 아니라, 이미 가진 것을 <b>정리해 끝내는 일</b>입니다. 사주의 " + sj.strength + "한 기운은 " + em(sj.yong) + "을 채울 때 가장 편안해집니다.",
-        "2027년은 " + monthTxt(goodMonths(sj, 3)) + "에 흐름이 좋고, " + monthTxt(careMonths(sj, 2)) + "에는 결정을 미루는 것이 좋습니다. 큰일은 점수가 높은 달에, 정리는 낮은 달에 하세요.",
+        "한 해는 " + monthTxt(goodMonths(sj, 3)) + "에 흐름이 좋고, " + monthTxt(careMonths(sj, 2)) + "에는 결정을 미루는 것이 좋습니다. 큰일은 점수가 높은 달에, 정리는 낮은 달에 하세요.",
         "고민이 구체적일수록 답도 구체적입니다. 리포트를 읽으며 “이 부분이 내 이야기다” 싶은 문장에 표시해 두시면, 다음 상담 때 훨씬 깊이 들어갈 수 있습니다."
       ];
     }
@@ -348,7 +348,7 @@
                 }
                 return "가까운 20년 안에는 재성의 대운이 뚜렷하게 오지 않습니다. 대신 <b>" + monthTxt(goodMonths(sj, 3)) + "</b>처럼 점수가 높은 달에 계약·수금·정산을 몰아서 하세요. 대운이 늦게 오는 만큼 달마다 챙기는 습관이 재물을 지킵니다.";
               })(),
-              "2027년에는 " + monthTxt(goodMonths(sj, 3)) + "에 돈이 움직이고, " + monthTxt(careMonths(sj, 2)) + "에는 지출을 조이세요. " + C.tenGod[sj.tgName[sj.tgRank[0]]].money
+              "한 해에는 " + monthTxt(goodMonths(sj, 3)) + "에 돈이 움직이고, " + monthTxt(careMonths(sj, 2)) + "에는 지출을 조이세요. " + C.tenGod[sj.tgName[sj.tgRank[0]]].money
             ];
           }
         },
@@ -409,72 +409,72 @@
     },
 
     new2027: {
-      name: "2027 정미년 신년운세",
+      name: "신년 · 1년 운세",
       sections: [
         {
-          t: "2027년 총평", sub: "정미년과 내 사주의 만남",
+          t: "한 해 총평", sub: "세운과 내 사주의 만남",
           p: function (sj) {
             return [
-              "2027년은 <b>정미년(丁未年)</b>, 붉은 양의 해입니다. 천간 정(丁)은 따뜻한 불, 지지 미(未)는 마른 흙입니다. " + nm(sj) + "의 일간 " + sj.dayStemName + "에게 이 해의 천간은 <b>" + sj.seun2027.tenGod + "</b>, 지지는 <b>" + sj.seun2027.relBranch + "</b>의 자리입니다.",
+              "다가오는 한 해는 <b>정미년(丁未年)</b>입니다. 천간 정(丁)은 따뜻한 불, 지지 미(未)는 마른 흙입니다. " + nm(sj) + "의 일간 " + sj.dayStemName + "에게 이 해의 천간은 <b>" + sj.seun2027.tenGod + "</b>, 지지는 <b>" + sj.seun2027.relBranch + "</b>의 자리입니다.",
               C.tenGod[sj.seun2027.tenGod].nature,
               "이 해의 기운을 한마디로 하면 <b>" + C.monthByGod[sj.seun2027.tenGod].title.replace(/달$/, "해") + "</b>입니다. " + C.monthByGod[sj.seun2027.tenGod].body,
-              "2027년의 좋은 달은 <b>" + monthTxt(goodMonths(sj, 3)) + "</b>, 조심할 달은 <b>" + monthTxt(careMonths(sj, 2)) + "</b>입니다. 이 두 묶음만 기억하셔도 한 해 계획이 훨씬 쉬워집니다."
+              "한 해의 좋은 달은 <b>" + monthTxt(goodMonths(sj, 3)) + "</b>, 조심할 달은 <b>" + monthTxt(careMonths(sj, 2)) + "</b>입니다. 이 두 묶음만 기억하셔도 한 해 계획이 훨씬 쉬워집니다."
             ];
           }
         },
         {
-          t: "2027년 재물운", sub: "돈이 들어오는 길과 새는 곳",
+          t: "한 해 재물운", sub: "돈이 들어오는 길과 새는 곳",
           p: function (sj) {
             var jaeMonths = sj.months2027.filter(function (m) { return m.tenGod === "정재" || m.tenGod === "편재"; }).map(function (m) { return m.m + "월"; });
             return [
-              "2027년 재물의 결은 " + (hasGroup(sj, "jae") ? "이미 자리한 재성 위에 세운의 기운이 더해져 <b>움직이는 만큼 들어오는</b> 구조입니다." : "재성이 약한 편이라 <b>벌리는 힘보다 새는 곳을 막는 힘</b>이 성패를 가릅니다."),
+              "한 해 재물의 결은 " + (hasGroup(sj, "jae") ? "이미 자리한 재성 위에 세운의 기운이 더해져 <b>움직이는 만큼 들어오는</b> 구조입니다." : "재성이 약한 편이라 <b>벌리는 힘보다 새는 곳을 막는 힘</b>이 성패를 가릅니다."),
               "재성의 달은 " + (jaeMonths.length ? jaeMonths.join(" · ") + "입니다. 이 달에 계약·정산·수금을 몰아서 하세요." : "뚜렷하지 않습니다. 대신 꾸준한 수입 구조를 점검하는 해로 쓰세요."),
               "주의할 것은 <b>" + em(sj.gisin) + " 기운이 강한 달</b>의 지출입니다. " + C.luckEl[sj.gisin].health + " 큰 지출은 " + monthTxt(goodMonths(sj, 2)) + "로 미루세요.",
-              "2027년에는 특히 <b>보증과 동업</b>을 조심하세요. " + C.tenGod[sj.seun2027.tenGod].money
+              "한 해에는 특히 <b>보증과 동업</b>을 조심하세요. " + C.tenGod[sj.seun2027.tenGod].money
             ];
           }
         },
         {
-          t: "2027년 일·직업운", sub: "움직여도 되는 해인가",
+          t: "한 해 일·직업운", sub: "움직여도 되는 해인가",
           p: function (sj) {
             return [
-              "2027년은 " + (sj.seun2027.tenGod === "정관" || sj.seun2027.tenGod === "편관" ? "관성의 해로, <b>자리와 책임</b>이 커집니다. 승진·이동·새 역할이 들어오기 좋은 해입니다." : sj.seun2027.tenGod === "정재" || sj.seun2027.tenGod === "편재" ? "재성의 해로, <b>성과가 돈으로 바뀌는</b> 해입니다. 애써 온 일이 인정받습니다." : sj.seun2027.tenGod === "식신" || sj.seun2027.tenGod === "상관" ? "식상의 해로, <b>내 이름을 걸고 시작하는</b> 일에 좋습니다." : "인성의 해로, <b>배우고 준비하는</b> 해입니다. 급히 움직이기보다 자격과 기반을 다지세요."),
+              "다가오는 한 해는 " + (sj.seun2027.tenGod === "정관" || sj.seun2027.tenGod === "편관" ? "관성의 해로, <b>자리와 책임</b>이 커집니다. 승진·이동·새 역할이 들어오기 좋은 해입니다." : sj.seun2027.tenGod === "정재" || sj.seun2027.tenGod === "편재" ? "재성의 해로, <b>성과가 돈으로 바뀌는</b> 해입니다. 애써 온 일이 인정받습니다." : sj.seun2027.tenGod === "식신" || sj.seun2027.tenGod === "상관" ? "식상의 해로, <b>내 이름을 걸고 시작하는</b> 일에 좋습니다." : "인성의 해로, <b>배우고 준비하는</b> 해입니다. 급히 움직이기보다 자격과 기반을 다지세요."),
               C.tenGod[sj.seun2027.tenGod].work,
               "이직·이동은 " + monthTxt(goodMonths(sj, 3)) + "이 좋습니다. " + monthTxt(careMonths(sj, 2)) + "에는 면접·계약을 피하고, 서류와 조건을 다시 확인하세요.",
-              "2027년에 새로 벌일 일은 <b>하나</b>로 정하세요. " + nm(sj) + "의 사주는 여러 개를 동시에 벌이면 마무리가 흐려집니다."
+              "한 해에 새로 벌일 일은 <b>하나</b>로 정하세요. " + nm(sj) + "의 사주는 여러 개를 동시에 벌이면 마무리가 흐려집니다."
             ];
           }
         },
         {
-          t: "2027년 인연·가족운", sub: "사람 사이의 온도",
+          t: "한 해 인연·가족운", sub: "사람 사이의 온도",
           p: function (sj) {
             return [
-              "2027년 사람의 흐름은 " + (hasGroup(sj, "bi") ? "<b>사람이 많아지는 해</b>입니다. 모임과 인연이 넓어지지만, 그 안에서 비교와 자존심 싸움이 생기기 쉽습니다." : "<b>관계가 정리되는 해</b>입니다. 억지로 붙잡기보다 남길 사람을 남기는 편이 낫습니다."),
+              "한 해 사람의 흐름은 " + (hasGroup(sj, "bi") ? "<b>사람이 많아지는 해</b>입니다. 모임과 인연이 넓어지지만, 그 안에서 비교와 자존심 싸움이 생기기 쉽습니다." : "<b>관계가 정리되는 해</b>입니다. 억지로 붙잡기보다 남길 사람을 남기는 편이 낫습니다."),
               C.dayBranch[sj.dayBranchName],
               "가족과의 큰 결정은 " + monthTxt(goodMonths(sj, 2)) + "에 모여 이야기하세요. " + monthTxt(careMonths(sj, 1)) + "에는 감정적인 말이 오가기 쉽습니다.",
-              "2027년에는 오래된 인연 하나가 다시 나타날 수 있습니다. 연락이 온다면 서두르지 말고, 상대가 무엇을 원하는지 먼저 들어보세요."
+              "이번 한 해에는 오래된 인연 하나가 다시 나타날 수 있습니다. 연락이 온다면 서두르지 말고, 상대가 무엇을 원하는지 먼저 들어보세요."
             ];
           }
         },
         {
-          t: "2027년 건강운", sub: "몸이 보내는 신호",
+          t: "한 해 건강운", sub: "몸이 보내는 신호",
           p: function (sj) {
             return [
-              "2027년의 기운은 " + em(sj.seun2027.stem ? SPX().STEM_EL[sj.seun2027.stem] : "화") + "과 " + em(SPX().BR_EL[sj.seun2027.branch]) + "이 겹칩니다. " + nm(sj) + "의 사주에서 " + em(sj.yong) + "이 약하므로, 그 기운과 반대되는 계절에 컨디션이 흔들립니다.",
+              "한 해의 기운은 " + em(sj.seun2027.stem ? SPX().STEM_EL[sj.seun2027.stem] : "화") + "과 " + em(SPX().BR_EL[sj.seun2027.branch]) + "이 겹칩니다. " + nm(sj) + "의 사주에서 " + em(sj.yong) + "이 약하므로, 그 기운과 반대되는 계절에 컨디션이 흔들립니다.",
               C.luckEl[sj.gisin].health,
               "특히 " + monthTxt(careMonths(sj, 2)) + "에는 무리한 일정을 잡지 마세요. 검진과 치과 치료는 " + monthTxt(goodMonths(sj, 2)) + "에 미리 끝내 두는 것이 좋습니다.",
-              C.luckEl[sj.yong].habit + "을 2027년의 첫 습관으로 정해 보세요."
+              C.luckEl[sj.yong].habit + "을 올해의 첫 습관으로 정해 보세요."
             ];
           }
         },
         {
-          t: "밀어붙일 선택, 미룰 선택", sub: "2027년의 판단 기준",
+          t: "밀어붙일 선택, 미룰 선택", sub: "한 해의 판단 기준",
           p: function (sj) {
             return [
               "<b>밀어붙일 것</b> — " + monthTxt(goodMonths(sj, 3)) + "의 계약, 시작, 이사, 큰 지출. 이 달들은 " + nm(sj) + "의 용신 " + em(sj.yong) + " 기운이 살아나는 때입니다.",
               "<b>미룰 것</b> — " + monthTxt(careMonths(sj, 3)) + "의 보증, 동업, 투자, 이별 통보. 감정이 오른 상태에서 결정하면 반드시 되돌아옵니다.",
               "결정이 어려우면 <b>하루 묵히기</b>를 규칙으로 두세요. " + nm(sj) + "의 사주는 급할 때 판단이 흐려지는 자리가 있습니다. 하루만 지나도 답이 보입니다.",
-              "2027년은 크게 바꾸는 해라기보다 <b>기반을 다지는 해</b>입니다. 지금의 자리를 단단히 해 두면 그다음 해에 훨씬 크게 열립니다."
+              "다가오는 한 해는 크게 바꾸는 해라기보다 <b>기반을 다지는 해</b>입니다. 지금의 자리를 단단히 해 두면 그다음 해에 훨씬 크게 열립니다."
             ];
           }
         }
@@ -497,7 +497,7 @@
           }
         },
         {
-          t: "인연이 들어오는 시기", sub: "대운과 2027년의 문",
+          t: "인연이 들어오는 시기", sub: "대운과 한 해의 문",
           p: function (sj) {
             var out = [];
             out.push("인연은 <b>대운</b>이 크게 열고, <b>세운·월운</b>이 문을 엽니다. " + nm(sj) + "의 대운 중 인연의 기운(재성·관성)이 오는 때는 다음과 같습니다.");
@@ -510,7 +510,7 @@
             out.push(list.length ? list.slice(0, 3).map(function (c) {
               return "<b>" + c.ageFrom + "~" + c.ageTo + "세(" + c.yearFrom + "~" + c.yearTo + ")</b> " + c.gz + " · " + c.tenGod;
             }).join("<br>") : "대운에서는 뚜렷하게 크지 않습니다. 대신 일상의 만남과 소개가 중요합니다.");
-            out.push("2027년에는 <b>" + monthTxt(goodMonths(sj, 3)) + "</b>에 사람을 만나는 자리가 좋습니다. " + monthTxt(careMonths(sj, 2)) + "에는 감정적인 연락을 피하세요.");
+            out.push("이번 한 해에는 <b>" + monthTxt(goodMonths(sj, 3)) + "</b>에 사람을 만나는 자리가 좋습니다. " + monthTxt(careMonths(sj, 2)) + "에는 감정적인 연락을 피하세요.");
             out.push("지금 " + nm(sj) + "은 " + sj.curCycle.gz + " 대운(" + sj.curCycle.tenGod + ") 안에 있습니다. " + C.tenGod[sj.curCycle.tenGod].love);
             return out;
           }
@@ -605,19 +605,19 @@
               "격국은 <b>" + C.gyeok[sj.gyeokKey].name + "</b>입니다. " + C.gyeok[sj.gyeokKey].body,
               biz ? "이 격은 <b>내 이름으로 세우는 일</b>에 더 잘 맞습니다. 다만 사업은 혼자 하는 것이 아니므로, " + (hasGroup(sj, "bi") ? "동업보다는 직원을 두고 내가 결정하는 구조가 안전합니다." : "믿을 사람 한 명과 역할을 나누되, 지분은 문서로 남기세요.") : "이 격은 <b>조직 안에서 자리를 잡는 쪽</b>이 안정적입니다. 다만 시키는 일만 하면 답답해지므로, 내가 주도하는 업무를 하나 맡으세요.",
               "사업을 한다면 업종은 " + ({ bi: "사람을 모으는 교육·모임·중개", sik: "재능을 파는 요식·콘텐츠·디자인", jae: "유통·영업·무역·소싱", gwan: "전문 서비스·관리·컨설팅", in: "지식·연구·자격 기반 자문" })[sj.tgRank[0]] + " 쪽이 맞습니다.",
-              "2027년에는 " + monthTxt(goodMonths(sj, 2)) + "에 손님과 구조를 점검하고, " + monthTxt(careMonths(sj, 2)) + "에는 확장을 멈추세요."
+              "한 해에는 " + monthTxt(goodMonths(sj, 2)) + "에 손님과 구조를 점검하고, " + monthTxt(careMonths(sj, 2)) + "에는 확장을 멈추세요."
             ];
           }
         },
         {
-          t: "2027년 움직일 달", sub: "취업·이직·확장의 시기",
+          t: "움직이기 좋은 달", sub: "취업·이직·확장의 시기",
           p: function (sj) {
             var mv = sj.months2027.slice().sort(function (a, b) { return b.score - a.score; }).slice(0, 4);
             return [
-              "2027년에 움직이기 좋은 달은 <b>" + mv.map(function (m) { return m.m + "월(" + m.score + "점)"; }).join(" · ") + "</b>입니다. 이 달에 지원서·계약·개업·확장을 두세요.",
+              "움직이기 좋은 달은 <b>" + mv.map(function (m) { return m.m + "월(" + m.score + "점)"; }).join(" · ") + "</b>입니다. 이 달에 지원서·계약·개업·확장을 두세요.",
               "반대로 " + monthTxt(careMonths(sj, 2)) + "은 결정을 미루는 것이 좋습니다. 이 달의 계약은 조건을 다시 읽고, 하루 묵혀서 서명하세요.",
               "이직은 <b>서류보다 면접·계약 달</b>이 중요합니다. 서류는 미리 내고, 면접을 좋은 달로 맞추세요.",
-              "2027년의 세운은 " + sj.seun2027.tenGod + "입니다. " + C.tenGod[sj.seun2027.tenGod].work
+              "한 해의 세운은 " + sj.seun2027.tenGod + "입니다. " + C.tenGod[sj.seun2027.tenGod].work
             ];
           }
         },
@@ -654,7 +654,7 @@
     var top = sj.tgName[sj.tgRank[0]] || "비견";
     out.push("타고난 결 — " + sj.ilju + "일주, " + C.dayStem[sj.dayStemName].one + "의 사람. 가장 강한 힘은 <b>" + top + "</b>(" + C.tenGod[top].kw + ")입니다.");
     out.push("지금의 흐름 — " + sj.ageNow + "세, " + sj.curCycle.gz + " 대운(" + sj.curCycle.tenGod + "). 10년의 주제는 <b>" + C.tenGod[sj.curCycle.tenGod].kw + "</b>입니다.");
-    out.push("2027년 — " + sj.seun2027.tenGod + "의 해. 좋은 달 " + monthTxt(goodMonths(sj, 3)) + ", 조심할 달 " + monthTxt(careMonths(sj, 2)) + ".");
+    out.push("한 해 — " + sj.seun2027.tenGod + "의 해. 좋은 달 " + monthTxt(goodMonths(sj, 3)) + ", 조심할 달 " + monthTxt(careMonths(sj, 2)) + ".");
     return out;
   };
 
