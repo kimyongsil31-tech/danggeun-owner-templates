@@ -18,6 +18,10 @@
     return topName(sj);
   }
   function hasGroup(sj, g) { return sj.tgCount[g] > 0; }
+  /* 십성 그룹 키(bi·sik·jae·gwan·in)를 화면에 보이는 말로 */
+  function gname(k) {
+    return ({ bi: "비견·겁재", sik: "식상", jae: "재성", gwan: "관성", in: "인성" })[k] || k;
+  }
   function countGroup(sj, g) { return sj.tgCount[g] || 0; }
   function needEl(sj) { return sj.yong; }
   function cur(sj) { return sj.curCycle; }
@@ -415,7 +419,7 @@
           t: "한 해 총평", sub: "세운과 내 사주의 만남",
           p: function (sj) {
             return [
-              "다가오는 한 해는 <b>정미년(丁未年)</b>입니다. 천간 정(丁)은 따뜻한 불, 지지 미(未)는 마른 흙입니다. " + nm(sj) + "의 일간 " + sj.dayStemName + "에게 이 해의 천간은 <b>" + sj.seun2027.tenGod + "</b>, 지지는 <b>" + sj.seun2027.relBranch + "</b>의 자리입니다.",
+              "다가오는 한 해는 <b>정미년(丁未年)</b>입니다. 천간 정(丁)은 따뜻한 불, 지지 미(未)는 마른 흙입니다. " + nm(sj) + "의 일간 " + sj.dayStemName + "에게 이 해의 천간은 <b>" + sj.seun2027.tenGod + "</b>, 지지는 <b>" + gname(sj.seun2027.relBranch) + "</b>의 자리입니다.",
               C.tenGod[sj.seun2027.tenGod].nature,
               "이 해의 기운을 한마디로 하면 <b>" + C.monthByGod[sj.seun2027.tenGod].title.replace(/달$/, "해") + "</b>입니다. " + C.monthByGod[sj.seun2027.tenGod].body,
               "한 해의 좋은 달은 <b>" + monthTxt(goodMonths(sj, 3)) + "</b>, 조심할 달은 <b>" + monthTxt(careMonths(sj, 2)) + "</b>입니다. 이 두 묶음만 기억하셔도 한 해 계획이 훨씬 쉬워집니다."
