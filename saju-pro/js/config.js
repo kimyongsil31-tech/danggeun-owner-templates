@@ -37,7 +37,8 @@ window.SAJU_PRO_CONFIG = {
   /* ---------- 고객 연락처 ---------- */
   contact: {
     email: "kimyongsil31@gmail.com",  // 입금 확인·문의 메일
-    kakaoId: "",                      // 카톡 1:1 아이디 (예: sang76767) — 비우면 카톡 버튼 숨김
+    kakaoId: "",                      // 카톡 1:1 아이디 (예: sang76767) — 비우면 카톡 1:1 표시 숨김
+    kakaoUrl: "https://invite.kakao.com/tc/BmC3T9Aqv8",  // 카카오톡 오픈채팅(단톡방) 초대 링크 — 채우면 '카카오톡 오픈채팅(단톡방) 바로가기' 버튼이 나옵니다
     phone: "",                        // 전화 문의 (비우면 숨김)
     hours: "평일 10:00~18:00 · 주말·공휴일은 다음 영업일에 답변"
   },

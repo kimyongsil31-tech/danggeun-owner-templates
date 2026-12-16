@@ -14,6 +14,18 @@
   var HAS = { y: "년", m: "월", d: "일", h: "시" };
   var esc = function (s) { return SP.esc(s); };
 
+  /* 카카오톡 오픈채팅(단톡방) 링크 — 주소는 config.js의 contact.kakaoUrl 한 곳에서만 관리 */
+  var KAKAO_LABEL = "카카오톡 오픈채팅(단톡방) 바로가기";
+  function kakaoUrl() {
+    var u = (CFG.contact && CFG.contact.kakaoUrl) ? String(CFG.contact.kakaoUrl).trim() : "";
+    return /^https?:\/\//i.test(u) ? u : "";
+  }
+  function kakaoLink(cls, label) {
+    var u = kakaoUrl();
+    if (!u) return "";
+    return '<a class="' + (cls || "kakao-link") + '" href="' + esc(u) + '" target="_blank" rel="noopener">' + esc(label || KAKAO_LABEL) + "</a>";
+  }
+
   var toastTimer = null;
   function toast(msg) {
     var t = $("toast");
@@ -91,10 +103,11 @@
     $("coverBrand").textContent = CFG.brand.name + " · 사주명리 상담소";
     $("footName").textContent = CFG.brand.name + " · 사주명리 상담소";
     var bits = [];
-    if (CFG.contact.email) bits.push("문의 " + CFG.contact.email);
-    if (CFG.contact.kakaoId) bits.push("카톡 " + CFG.contact.kakaoId);
-    if (CFG.contact.hours) bits.push(CFG.contact.hours);
-    $("footContact").textContent = bits.join(" · ");
+    if (CFG.contact.email) bits.push(esc("문의 " + CFG.contact.email));
+    if (CFG.contact.kakaoId) bits.push(esc("카톡 " + CFG.contact.kakaoId));
+    if (CFG.contact.hours) bits.push(esc(CFG.contact.hours));
+    var kk = kakaoLink("kakao-link", KAKAO_LABEL);
+    $("footContact").innerHTML = bits.join(" · ") + (kk ? (bits.length ? "<br>" : "") + kk : "");
     document.title = who + " 사주 리포트 | " + CFG.brand.name + " 사주 상담소";
   }
 
@@ -430,11 +443,14 @@
   /* ---------------- 9장 : 편지 ---------------- */
   function ch9(o, sj) {
     var letter = '<div class="letter">' + C.letter(sj).map(function (p) { return "<p>" + p + "</p>"; }).join("") + "</div>";
+    var hasKakao = !!kakaoUrl();
+    var askVia = hasKakao ? "카카오톡 오픈채팅(단톡방)이나 상담소 메일" : (CFG.contact.kakaoId ? "카톡 " + CFG.contact.kakaoId : "상담소 연락처");
+    var askLink = hasKakao ? '<p class="ask-kakao">' + kakaoLink("kakao-link", KAKAO_LABEL) + "</p>" : "";
     var body = letter + box("다시 상담하실 때", "問", prose([
-      "리포트를 읽다가 “이 부분은 내 이야기가 아닌데” 싶은 문장이 있다면, 그 부분을 알려 주세요. 같은 사주라도 사는 환경과 나이에 따라 읽는 각도가 달라집니다. " + (CFG.contact.kakaoId ? "카톡 " + CFG.contact.kakaoId : "상담소 연락처") + "로 문의하시면 더 깊이 봐 드립니다.",
+      "리포트를 읽다가 “이 부분은 내 이야기가 아닌데” 싶은 문장이 있다면, 그 부분을 알려 주세요. 같은 사주라도 사는 환경과 나이에 따라 읽는 각도가 달라집니다. " + askVia + "로 문의하시면 더 깊이 봐 드립니다.",
       "이 리포트는 결제하신 상품(" + productByKey(o.p).name + ") 기준으로 작성되었습니다. 다른 주제(재회·재물·신년)가 궁금하시면 같은 사주 정보로 이어서 볼 수 있습니다.",
       "건강·재산에 관한 결정은 이 리포트만으로 하지 마시고, 전문가와 상의하세요."
-    ]));
+    ]) + askLink);
     return chapter(9, "마지막 편지", "사주는 정해진 운명이 아닙니다", "", body);
   }
 

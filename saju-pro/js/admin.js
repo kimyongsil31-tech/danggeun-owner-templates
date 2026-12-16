@@ -74,7 +74,8 @@
     var bad = [];
     var bank = CFG.bank || {};
     if (!bank.account || !bank.holder) bad.push("<b>입금 계좌</b> — <code>bank.bankName · bank.account · bank.holder</code>가 비어 있어 고객 화면에 ‘설정 자리’로 보입니다.");
-    if (!CFG.contact.kakaoId) bad.push("<b>카톡 아이디</b> — <code>contact.kakaoId</code>가 비어 있어 카톡 문의 안내가 나오지 않습니다(이메일로는 안내됩니다).");
+    var hasKakao = !!(CFG.contact.kakaoId || (CFG.contact.kakaoUrl && String(CFG.contact.kakaoUrl).trim()));
+    if (!hasKakao) bad.push("<b>카톡 연결</b> — <code>contact.kakaoId</code>(카톡 1:1 아이디) 또는 <code>contact.kakaoUrl</code>(카카오톡 오픈채팅 단톡방 링크)이 비어 있어 카톡 문의 안내가 나오지 않습니다(이메일로는 안내됩니다).");
     if (!(CFG.business || {}).regNo) bad.push("<b>사업자 정보</b> — <code>business</code> 항목을 채우면 페이지 하단에 표시됩니다. (아직 사업자가 없으면 비워 두셔도 됩니다)");
     if ((CFG.reviews || []).some(function (r) { return r.sample; })) bad.push("<b>후기</b> — 아직 「예시 후기」가 표시됩니다. 실제 후기가 들어오면 <code>reviews</code>에서 바꿔 주세요.");
     var el = $("setupCheck");
