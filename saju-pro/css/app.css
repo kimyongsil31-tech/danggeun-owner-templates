@@ -84,12 +84,13 @@
   .hero::before{background:
     linear-gradient(180deg,
       rgba(247,242,230,.99) 0%,
-      rgba(248,243,232,.96) 30%,
-      rgba(250,246,236,.82) 50%,
-      rgba(249,245,234,.58) 72%,
-      rgba(247,242,230,.62) 90%,
+      rgba(248,243,232,.96) 28%,
+      rgba(250,246,236,.88) 48%,
+      rgba(249,245,234,.45) 66%,
+      rgba(249,245,234,.10) 82%,
+      rgba(247,242,230,.35) 95%,
       var(--hanji) 100%),
-    url("../img/hero-hanji.jpg") center bottom / 148% auto no-repeat;}
+    url("../img/hero-hanji.jpg") center bottom / 128% auto no-repeat;}
 }
 
 /* ---------------- 상담사 소개 ---------------- */
