@@ -74,6 +74,62 @@
     ct.textContent = bits.join(" · ");
   }
 
+  /* ---------------- 상담사 전문 분야 탭 ---------------- */
+  var FOCUS = {
+    young: {
+      a: "연애 · 재회 · 취업",
+      b: "이직 집중 풀이",
+      desc: "연애와 재회, 취업과 이직의 갈림길에서 지금 움직여야 할 때와 멈춰야 할 때를 명리학으로 짚어 드립니다."
+    },
+    senior: {
+      a: "재물 · 사업 · 가족",
+      b: "인생 후반 집중 풀이",
+      desc: "사업과 재물의 흐름, 가족과의 인연, 인생 후반의 큰 결정을 전통 명리학으로 차분하게 짚어 드립니다."
+    }
+  };
+
+  function initMasterFocus() {
+    var tabs = Array.prototype.slice.call(document.querySelectorAll(".focus-chip"));
+    var panel = $("focusPanel"), ta = $("focusTitleA"), tb = $("focusTitleB"), descEl = $("focusDesc");
+    if (!tabs.length || !panel || !ta || !tb || !descEl) return;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var timer = null;
+
+    function paint(key) {
+      var data = FOCUS[key];
+      if (!data) return;
+      tabs.forEach(function (btn) {
+        var on = btn.getAttribute("data-focus") === key;
+        btn.classList.toggle("is-on", on);
+        btn.setAttribute("aria-selected", on ? "true" : "false");
+        btn.tabIndex = on ? 0 : -1;
+        if (on) panel.setAttribute("aria-labelledby", btn.id);
+      });
+      function swap() {
+        ta.textContent = data.a;
+        tb.textContent = data.b;
+        descEl.textContent = data.desc;
+        panel.classList.remove("is-swap");
+      }
+      clearTimeout(timer);
+      if (reduce) { swap(); return; }
+      panel.classList.add("is-swap");
+      timer = setTimeout(swap, 150);
+    }
+
+    tabs.forEach(function (btn, i) {
+      btn.addEventListener("click", function () { paint(btn.getAttribute("data-focus")); });
+      btn.addEventListener("keydown", function (e) {
+        var dir = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : (e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0);
+        if (!dir) return;
+        e.preventDefault();
+        var next = tabs[(i + dir + tabs.length) % tabs.length];
+        next.focus();
+        paint(next.getAttribute("data-focus"));
+      });
+    });
+  }
+
   /* ---------------- 입력 폼 ---------------- */
   var HOURS = ["자시 (23:30~01:30)", "축시 (01:30~03:30)", "인시 (03:30~05:30)", "묘시 (05:30~07:30)",
     "진시 (07:30~09:30)", "사시 (09:30~11:30)", "오시 (11:30~13:30)", "미시 (13:30~15:30)",
@@ -460,6 +516,7 @@
 
   /* ---------------- 시작 ---------------- */
   applyConfig();
+  initMasterFocus();
   initSelects();
   syncDays();
   renderProducts();

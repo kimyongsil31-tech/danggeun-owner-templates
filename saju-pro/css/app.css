@@ -67,7 +67,47 @@
 }
 .master__body b{display:block;font-size:17.5px;letter-spacing:-.02em}
 .master__body span{display:block;font-size:14.5px;color:var(--muted);font-weight:700;margin-top:2px}
-.master__body p{margin-top:10px;font-size:16.5px;color:var(--ink-soft);line-height:1.7}
+.master__tag .tag-dot{display:inline}
+.master__body > p{margin-top:10px;font-size:16.5px;color:var(--ink-soft);line-height:1.7}
+
+/* 연령대 전문 분야 탭 (20~30 · 40~60) */
+.master__focus{margin-top:12px}
+.master__tabs{display:flex;flex-wrap:wrap;gap:8px}
+.focus-chip{
+  -webkit-appearance:none;appearance:none;font-family:var(--sans);
+  font-size:15px;font-weight:900;letter-spacing:-.01em;line-height:1;
+  padding:10px 17px;border-radius:999px;cursor:pointer;
+  color:var(--red);background:#fff;border:2px solid #E7C9C0;
+  box-shadow:0 2px 6px rgba(58,48,28,.07);
+  transition:background .16s,color .16s,border-color .16s,box-shadow .16s;
+}
+.focus-chip:hover{border-color:var(--red)}
+.focus-chip.is-on{
+  background:var(--red);color:#fff;border-color:var(--red);
+  box-shadow:0 4px 12px rgba(168,58,44,.3);
+}
+.focus-chip:focus-visible{outline:3px solid var(--gold-2);outline-offset:2px}
+.focus-panel{
+  margin-top:10px;padding:12px 14px;border-radius:14px;
+  background:#FBEBE6;border:2px solid #F0D8D1;border-left:4px solid var(--red);
+  transition:opacity .18s;
+}
+.focus-panel b{display:block;font-size:16px;font-weight:900;color:var(--red);letter-spacing:-.02em;line-height:1.42}
+.focus-panel__t span{display:inline}
+.focus-panel .focus-join{white-space:pre}
+.master__body .focus-panel p{margin-top:5px;font-size:15.5px;color:var(--ink-soft);line-height:1.62}
+.focus-panel.is-swap{opacity:0}
+@media(min-width:560px){
+  .focus-chip{font-size:15.5px;padding:11px 20px}
+}
+/* 좁은 화면에서는 제목을 두 줄로 깔끗하게 나눕니다 */
+@media(max-width:559px){
+  .br-sm{display:inline}
+  .master__tag .tag-dot,.focus-panel .focus-join{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .focus-chip,.focus-panel{transition:none}
+}
 
 /* ---------------- 무료 미리보기 ---------------- */
 .preview{margin-top:34px;scroll-margin-top:70px}
