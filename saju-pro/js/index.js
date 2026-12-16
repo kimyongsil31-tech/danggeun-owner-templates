@@ -19,6 +19,18 @@
     for (var i = 0; i < CFG.products.length; i++) if (CFG.products[i].key === k) return CFG.products[i];
     return CFG.products[0];
   }
+  /* 카카오톡 오픈채팅(단톡방) 링크 — 주소는 config.js의 contact.kakaoUrl 한 곳에서만 관리 */
+  var KAKAO_LABEL = "카카오톡 오픈채팅(단톡방) 바로가기";
+  function kakaoUrl() {
+    var u = (CFG.contact && CFG.contact.kakaoUrl) ? String(CFG.contact.kakaoUrl).trim() : "";
+    return /^https?:\/\//i.test(u) ? u : "";
+  }
+  function kakaoLink(cls, label) {
+    var u = kakaoUrl();
+    if (!u) return "";
+    return '<a class="' + (cls || "kakao-link") + '" href="' + SP.esc(u) + '" target="_blank" rel="noopener">' + SP.esc(label || KAKAO_LABEL) + "</a>";
+  }
+
   var toastTimer = null;
   function toast(msg) {
     var t = $("toast");
@@ -67,11 +79,12 @@
     }
     var ct = $("footContact");
     var bits = [];
-    if (CFG.contact.email) bits.push("문의 " + CFG.contact.email);
-    if (CFG.contact.kakaoId) bits.push("카톡 " + CFG.contact.kakaoId);
-    if (CFG.contact.phone) bits.push("전화 " + CFG.contact.phone);
-    if (CFG.contact.hours) bits.push(CFG.contact.hours);
-    ct.textContent = bits.join(" · ");
+    if (CFG.contact.email) bits.push(SP.esc("문의 " + CFG.contact.email));
+    if (CFG.contact.kakaoId) bits.push(SP.esc("카톡 " + CFG.contact.kakaoId));
+    if (CFG.contact.phone) bits.push(SP.esc("전화 " + CFG.contact.phone));
+    if (CFG.contact.hours) bits.push(SP.esc(CFG.contact.hours));
+    var kk = kakaoLink("kakao-link", KAKAO_LABEL);
+    ct.innerHTML = bits.join(" · ") + (kk ? (bits.length ? "<br>" : "") + kk : "");
   }
 
   /* ---------------- 상담사 전문 분야 탭 ---------------- */
@@ -545,6 +558,7 @@
       "<pre id=\"orderInfoText\">" + esc(info) + "</pre></div>" +
       '<div class="wait__btns">' +
       (mailTo ? '<a class="btn btn--gold" href="' + mailTo + '">메일로 보내기</a>' : "") +
+      kakaoLink("kakao-link kakao-link--block", KAKAO_LABEL) +
       '<button class="btn btn--ghost" type="button" id="waitClose">닫기</button>' +
       "</div>" +
       '<p class="wait__fine">' + esc(CFG.delivery.turnaround) + "<br>" + esc(CFG.delivery.channel) + "</p>" +
