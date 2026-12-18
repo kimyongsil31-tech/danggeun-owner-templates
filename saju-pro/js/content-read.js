@@ -1,5 +1,5 @@
 /* ============================================================
-   소원당 사주 상담소 — 풀이 문장 데이터 (십성·12운성·신살·격국·상품별 심층)
+   명리도가 사주 상담소 — 풀이 문장 데이터 (십성·12운성·신살·격국·상품별 심층)
    window.SAJU_PRO_CONTENT 에 이어 붙입니다.
    ============================================================ */
 (function () {
@@ -670,7 +670,7 @@
       "이 리포트에서 한 가지만 가져가신다면 <b>" + em(sj.yong) + " 기운을 채우는 생활</b>을 권합니다. " + C.luckEl[sj.yong].action,
       "그리고 한 가지 더. " + C.dayStem[sj.dayStemName].habit,
       "운은 크게 바뀌지 않지만, 매일의 작은 선택이 쌓여 10년을 바꿉니다. " + nm(sj) + "의 앞으로의 10년이 지금보다 조금 더 편안하기를 바랍니다.",
-      "— " + (window.SAJU_PRO_CONFIG && window.SAJU_PRO_CONFIG.brand.master ? window.SAJU_PRO_CONFIG.brand.master : "소원당") + " 드림"
+      "— " + (window.SAJU_PRO_CONFIG && window.SAJU_PRO_CONFIG.brand.master ? window.SAJU_PRO_CONFIG.brand.master : "명리도가") + " 드림"
     ];
   };
 })();
